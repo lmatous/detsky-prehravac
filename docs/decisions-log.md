@@ -10,3 +10,4 @@ změna rozhodnutí = nový řádek.
 - 2026-12-23 12:56 · uživatel · nová položka (Nápady): detsky-prehravac 019 – sloučení změn při souběhu · běh přehrávače
 - 2026-12-23 12:56 · uživatel · nová položka (Nápady): detsky-prehravac 020 – náhled YouTube ve vyšší kvalitě · běh přehrávače
 - 2026-12-23 12:56 · uživatel · nová položka (Nápady): detsky-prehravac 021 – katalog z rodičovského pohledu a záloha… · běh přehrávače
+- 2026-12-23 13:09 · uživatel · nová položka (Nápady): detsky-prehravac 022 – slyšené i na počítači · běh přehrávače

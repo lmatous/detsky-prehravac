@@ -2,11 +2,11 @@
 Stav: běží
 Režim: silent
 Oznámení: 15
-Naposledy: 12:56
+Naposledy: 13:09
 Pracuje: Claude Code
 
 ## Tabule
-▶ detsky-prehravac · příběhy, zarážky a plán · 8 z 13
+▶ detsky-prehravac · čas a vzhled · 11 z 13
 
 ## Zadání
 Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až detsky-prehravac 013 – večerní vzhled) schválený uživatelem po zkoušce na tabletu, plus oprava detsky-prehravac 017 – starý text chyby.
@@ -25,9 +25,9 @@ Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až de
 - [x] 006 motor Spotify — commit bd65788 · přineslo: alba a playlisty Spotify ve stránce, bez přihlášení zámeček na dlaždici · vyzkoušej: v kategorii s kytarou pusť obě alba; se zámečkem podrž zámek v rohu a ťukni Přihlásit ke Spotify
 - [x] 007 rodičovský pohled za PINem — commit 078bb06 · přineslo: zámek vpravo dole, PIN, vložení odkazu s názvem a obrázkem, kategorie, skrýt a vrátit · vyzkoušej: na počítači podrž zámek vpravo dole, nastav PIN, vlož odkaz na video, ťukni Písničky a Přidat dlaždici
 - [x] 008 uložení katalogu do GitHubu — commit cd95d3c · přineslo: tlačítko Uložit do GitHubu, tablet si katalog načte sám · vyzkoušej: po vložení klíče skryj dlaždici, Uložit do GitHubu, po pár minutách obnov stránku na tabletu
-- [ ] 009 slyšený příběh zmizí
-- [ ] 010 zarážka položky
-- [ ] 011 plán dne
+- [x] 009 slyšený příběh zmizí — commit 46ec6f9 · přineslo: dohraná pohádka zmizí z dětské nabídky, rodič ji vrátí · vyzkoušej: nech dohrát pohádku, zmizí; v rodičovském pohledu u štítku slyšená ťukni Vrátit dítěti
+- [x] 010 zarážka položky — commit 0ab1620 · přineslo: u dlaždice zarážka bez zarážky, dohrát a konec, nebo minuty · vyzkoušej: u pohádky zvol pět minut, pusť ji – po pěti minutách se zastaví
+- [x] 011 plán dne — commit c07a142 · přineslo: plán dne v rodičovském pohledu, dítě ho najde jako první obrázek vlevo · vyzkoušej: v Plánu dne přidej pohádku s pěti minutami a album dohrát a konec, ťukni Spustit plán teď
 - [ ] 012 celkový čas a Konec
 - [ ] 013 večerní vzhled
 - [ ] vydání
@@ -43,6 +43,8 @@ Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až de
 - 12:56 vydání v0.4.0 (průběžné)
 - 12:56 dávka rodič a uložení hotová: detsky-prehravac 007 – rodičovský pohled za PINem, detsky-prehravac 008 – uložení katalogu do GitHubu (testy prošly, audit shoda); klíč GitHubu do balíku, nápady detsky-prehravac 019 – sloučení změn při souběhu, detsky-prehravac 020 – náhled YouTube ve vyšší kvalitě, detsky-prehravac 021 – katalog z rodičovského pohledu a záloha
 - čas: 007+008 · odhad M+M · skutečně 20 min · selftest ano
+- 13:09 dávka příběhy, zarážky a plán hotová: detsky-prehravac 009 – slyšený příběh zmizí, detsky-prehravac 010 – zarážka položky, detsky-prehravac 011 – plán dne (testy prošly, audit shoda; konec alba Spotify a plán se zhasnutou obrazovkou na tabletu neověřeno)
+- čas: 009+010+011 · odhad S+S+S · skutečně 20 min · selftest ano
 
 ## Oznámení
 

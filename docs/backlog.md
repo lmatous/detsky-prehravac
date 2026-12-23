@@ -14,6 +14,7 @@ Běh, Průvodce ani počty Nápady a Ke schválení nevidí. Přesuny: `backlog-
 - [ ] 019 change: sloučení změn při souběhu – když se katalog mezitím změnil jinde, vzít moje skrytí a přidání do nové verze samo, místo volby jedno, nebo druhé · z: běh 2026-12-23 · z: běh přehrávače 2026-12-23
 - [ ] 020 change: náhled YouTube ve vyšší kvalitě – na velké dlaždici hq720 se zálohou na menší · z: běh 2026-12-23 · z: běh přehrávače 2026-12-23
 - [ ] 021 fix: katalog z rodičovského pohledu a záloha kódu – uložení z přehrávače dělá commit přímo na GitHubu, běh a push.sh ho musí před pushem stáhnout, jinak záloha kódu narazí · z: běh 2026-12-23 · z: běh přehrávače 2026-12-23
+- [ ] 022 change: slyšené i na počítači – rodič na počítači uvidí, co dítě na tabletu doposlechlo, a vrátí to odtud (sdílení přes katalog) · z: běh 2026-12-23 · z: běh přehrávače 2026-12-23
 
 ## Ke schválení
 
