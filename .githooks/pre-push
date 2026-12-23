@@ -1,0 +1,25 @@
+#!/bin/sh
+# hook systému dev-lifecycle – značka pro Nasaď konfiguraci; hook bez ní je vlastní hook aplikace a nepřepíše se
+# pre-push – kontrola úniku před každým pushem (`dev-lifecycle` 053 – Git v aplikacích jednotně; nasazuje dev-config,
+# aktivní přes git config core.hooksPath .githooks). Nález v check.sh = push se neudělá.
+# Pushovaný commit se souborem z data/ = push se neudělá (`dev-lifecycle` 068 – data/ Claude smí číst).
+root=$(git rev-parse --show-toplevel) || exit 1
+cd "$root" || exit 1
+while read -r lref loid rref roid; do
+  case "$loid" in *[!0]*) ;; *) continue ;; esac
+  case "$roid" in
+    *[!0]*) if git cat-file -e "$roid" 2>/dev/null; then f=$(git log --format= --name-only "$roid..$loid" -- data | grep . | sort -u | head -10)
+            else f=$(git log --format= --name-only "$loid" --not --remotes -- data | grep . | sort -u | head -10); fi ;;
+    *) f=$(git log --format= --name-only "$loid" --not --remotes -- data | grep . | sort -u | head -10) ;;
+  esac
+  if [ -n "$f" ]; then
+    echo "pre-push: commit obsahuje soubory z data/ – data nesmí na GitHub, push zastaven:" >&2
+    printf '%s\n' "$f" | sed 's/^/  /' >&2
+    exit 1
+  fi
+done
+if [ -f tools/dev/check.sh ]; then exec bash tools/dev/check.sh; fi
+c="${DEV_LIFECYCLE_TOOLS:-$HOME/.claude/dev-lifecycle/tools}/check.sh"
+if [ -f "$c" ]; then exec bash "$c"; fi
+echo "pre-push: check.sh nenalezen (nainstaluj dev-lifecycle) – push zastaven" >&2
+exit 1

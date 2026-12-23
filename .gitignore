@@ -1,0 +1,12 @@
+# data, logy, balíčky, prostředí
+data/
+logs/
+dist/
+.venv/
+# tajemství
+*.secret*
+.env
+# místní nastavení Claude Code
+.claude/settings.local.json
+.claude/*.local.md
+node_modules/
