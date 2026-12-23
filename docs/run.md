@@ -2,11 +2,11 @@
 Stav: běží
 Režim: silent
 Oznámení: 15
-Naposledy: 12:35
+Naposledy: 12:56
 Pracuje: Claude Code
 
 ## Tabule
-▶ detsky-prehravac · rodič a uložení · 6 z 13
+▶ detsky-prehravac · příběhy, zarážky a plán · 8 z 13
 
 ## Zadání
 Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až detsky-prehravac 013 – večerní vzhled) schválený uživatelem po zkoušce na tabletu, plus oprava detsky-prehravac 017 – starý text chyby.
@@ -23,8 +23,8 @@ Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až de
 - [x] 004 motor vlastní zvuk — commit 272320f · přineslo: pohádky a MP3 s obrazovkou Právě hraje, pauza i ze zamčené obrazovky · vyzkoušej: pusť pohádku s měsícem, ťukni na velký obrázek, zhasni tablet a pusť ji tlačítkem na zamčené obrazovce
 - [x] 005 motor YouTube — commit f6452b2 · přineslo: video ve stránce pod štítem, z videa se nedá odejít · vyzkoušej: pusť hvězdu, ťukni doprostřed videa i do rohů – YouTube se neotevře
 - [x] 006 motor Spotify — commit bd65788 · přineslo: alba a playlisty Spotify ve stránce, bez přihlášení zámeček na dlaždici · vyzkoušej: v kategorii s kytarou pusť obě alba; se zámečkem podrž zámek v rohu a ťukni Přihlásit ke Spotify
-- [ ] 007 rodičovský pohled za PINem
-- [ ] 008 uložení katalogu do GitHubu
+- [x] 007 rodičovský pohled za PINem — commit 078bb06 · přineslo: zámek vpravo dole, PIN, vložení odkazu s názvem a obrázkem, kategorie, skrýt a vrátit · vyzkoušej: na počítači podrž zámek vpravo dole, nastav PIN, vlož odkaz na video, ťukni Písničky a Přidat dlaždici
+- [x] 008 uložení katalogu do GitHubu — commit cd95d3c · přineslo: tlačítko Uložit do GitHubu, tablet si katalog načte sám · vyzkoušej: po vložení klíče skryj dlaždici, Uložit do GitHubu, po pár minutách obnov stránku na tabletu
 - [ ] 009 slyšený příběh zmizí
 - [ ] 010 zarážka položky
 - [ ] 011 plán dne
@@ -40,6 +40,9 @@ Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až de
 - 12:35 vydání v0.3.0 (průběžné)
 - 12:35 dávka motory hotová: detsky-prehravac 004 – motor vlastní zvuk, detsky-prehravac 005 – motor YouTube, detsky-prehravac 006 – motor Spotify (testy prošly, audit shoda; Spotify z nového kódu na tabletu zatím nezkoušeno)
 - čas: 004+005+006 · odhad S+S+M · skutečně 15 min · selftest ano
+- 12:56 vydání v0.4.0 (průběžné)
+- 12:56 dávka rodič a uložení hotová: detsky-prehravac 007 – rodičovský pohled za PINem, detsky-prehravac 008 – uložení katalogu do GitHubu (testy prošly, audit shoda); klíč GitHubu do balíku, nápady detsky-prehravac 019 – sloučení změn při souběhu, detsky-prehravac 020 – náhled YouTube ve vyšší kvalitě, detsky-prehravac 021 – katalog z rodičovského pohledu a záloha
+- čas: 007+008 · odhad M+M · skutečně 20 min · selftest ano
 
 ## Oznámení
 
