@@ -7,6 +7,7 @@ import {
 } from './pkce.js';
 import { AudioEngine, YouTubeEngine, SpotifyEngine } from './engines.js';
 import { ICONS, BADGES } from './icons.js';
+import { resultDetail } from './playing.js';
 
 const $ = (id) => document.getElementById(id);
 const store = window.localStorage;
@@ -23,7 +24,12 @@ function setResult(tileId, field, value) {
 function onState(tileId, status, detail) {
   const prev = results.tiles[tileId] || {};
   if (prev.status !== status) setResult(tileId, 'status', status);
-  if (detail) { setResult(tileId, 'detail', detail); notice(detail); }
+  // Hraje: starý text chyby zmizí, místo něj co hraje (Spotify: píseň a album).
+  const next = resultDetail(status, detail);
+  if (next !== null && next !== (prev.detail || '')) {
+    setResult(tileId, 'detail', next);
+    notice(next);
+  }
   updateControls();
 }
 

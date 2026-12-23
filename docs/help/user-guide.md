@@ -12,7 +12,8 @@ dlaždic, na kterých vyzkoušíš, co na tabletu opravdu hraje. Podle výsledku
   - měsíc – pohádka MP3 (Český rozhlas, Klasické pohádky),
   - rádio – podcast Klasické pohádky, vždy nejnovější díl,
   - hvězda a rybka – dvě dětská videa z YouTube,
-  - dvě noty – dvě alba Svěráka a Uhlíře na Spotify (jen s Premium).
+  - dvě noty – dvě alba Svěráka a Uhlíře na Spotify (jen s Premium). Dlaždice je celé album, ne jedna píseň:
+    hraje od první písně alba. V tabulce u stavu „hraje“ uvidíš, která píseň a které album právě hraje.
 - Dole velké tlačítko hraj/pauza a stop.
 - Výsledek se zapisuje sám (hraje / chyba) a zůstává jen v tomto prohlížeči. Opravit ho jde tlačítky v tabulce.
 

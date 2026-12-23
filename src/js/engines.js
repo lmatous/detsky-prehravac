@@ -2,6 +2,7 @@
 // Společné rozhraní: play(tile), pause(), resume(), stop(), position() → sekundy, playing.
 // Hlášení stavu přes onState(tileId, 'hraje' | 'chyba', detail).
 import { feedEnclosures, youtubeId, spotifyUri } from './trial.js';
+import { spotifyNowPlaying } from './playing.js';
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
@@ -153,7 +154,7 @@ export class SpotifyEngine {
         player.addListener('player_state_changed', (state) => {
           if (!state) return;
           this.paused = state.paused;
-          if (!state.paused && this.tile) this.onState(this.tile.id, 'hraje', '');
+          if (!state.paused && this.tile) this.onState(this.tile.id, 'hraje', spotifyNowPlaying(state));
         });
         this.player = player;
         player.connect().then((ok) => { if (!ok) reject(new Error('nepřipojeno')); });

@@ -1,9 +1,9 @@
 // Service worker: instalace na plochu a otevření stránky i bez internetu.
 // Vlastní soubory stránky: nejdřív síť (nová verze hned), bez sítě z mezipaměti. Cizí adresy (zvuk, YouTube, Spotify) neřeší.
-const CACHE = 'prehravac-v1';
+const CACHE = 'prehravac-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
-  'js/app.js', 'js/trial.js', 'js/pkce.js', 'js/engines.js', 'js/icons.js', 'js/catalog.js',
+  'js/app.js', 'js/trial.js', 'js/pkce.js', 'js/engines.js', 'js/icons.js', 'js/catalog.js', 'js/playing.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
 ];
 
