@@ -1,7 +1,7 @@
 # detsky-prehravac – index
 
 <!-- Píše tools/index.sh (`dev-lifecycle` 172 – společný index aplikace), obnovuje ho vydání; ručně neupravuj. -->
-Mapa aplikace pro Clauda i pro tebe: čti ji místo procházení souborů. Verze 0.3.0.
+Mapa aplikace pro Clauda i pro tebe: čti ji místo procházení souborů. Verze 0.4.0.
 
 ## Co to je
 Druh: aplikace Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md` (návrh z chatu 2026-12-23, platná verze nahoře).
@@ -31,17 +31,18 @@ Druh: aplikace Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac
   - podsložky: `workflows/`
 - `docs/` – dokumenty: zadání, produkt, pravidla, běhy, rozbory · souborů: 16
   - podsložky: `architecture/`, `help/`, `product/`, `reviews/`, `runs/`, `specs/`
-- `src/` – zdrojový kód · souborů: 17
+- `src/` – zdrojový kód · souborů: 18
   - podsložky: `css/`, `icons/`, `js/`
   - `catalog.json`
   - `index.html` – Dětský přehrávač
   - `manifest.webmanifest`
   - `sw.js` – Service worker: instalace na plochu a otevření stránky i bez internetu.
-- `tests/` – testy · souborů: 7
+- `tests/` – testy · souborů: 8
   - podsložky: `data/`
   - `catalog.test.js` – Zkoušky katalogu: node --test (bez knihoven). Data jsou vymyšlená.
   - `kids.test.js` – Zkoušky dětské obrazovky: logika výběru a stránek (node --test) a kontrola stránky bez textu a s velkými cíli.
   - `pkce.test.js` – Zkoušky pomocných funkcí přihlášení PKCE: node --test (bez knihoven). Data jsou vymyšlená.
+  - `player.test.js` – Zkoušky přehrávání na dětské obrazovce (player.js): obrazovka, ťuknutí, proužek a popis pro systém.
   - `playing.test.js` – Zkoušky textu „co hraje“: node --test (bez knihoven). Data jsou vymyšlená.
   - `pwa.test.js` – Zkoušky instalace na plochu: manifest, ikony a soubory service workeru existují. node --test, bez knihoven.
   - `trial.test.js` – Zkoušky katalogu zkoušky a uložení výsledků: node --test (bez knihoven). Data jsou vymyšlená.
