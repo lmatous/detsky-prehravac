@@ -22,7 +22,11 @@ připnutí aplikace), notebooku i dalších počítačích v prohlížeči.
 Hotovo zatím: zkušební stránka šesti dlaždic (etapa 1) s výsledkem zkoušky pro rodiče, instalací na plochu
 a připraveným nasazením na GitHub Pages. Návod zkoušky: `docs/help/user-guide.md`.
 Dětská obrazovka Velké dlaždice (rozložení A): vlevo kategorie obrázkem, šest velkých dlaždic se šipkami stránek,
-dole hraj/pauza a další, zámek v rohu (podržení otevře místo pro rodiče se zkouškou; PIN přidá rodičovský pohled).
+dole hraj/pauza a další, zámek v pravém dolním rohu mimo dlaždice (podržení asi 3 s a PIN otevře rodičovský pohled).
+Rodičovský pohled za PINem (přes celou obrazovku): vložený odkaz YouTube, Spotify, MP3 nebo podcastu dotáhne název
+a obrázek sám (oEmbed YouTube a Spotify, obrázek kanálu z RSS) a s volbou kategorie a druhu přidá dlaždici; dlaždice
+skrýt, vrátit, smazat; kategorie přidat, přejmenovat, obrázek, pořadí, smazat prázdnou. Změny se drží v prohlížeči
+jako neuložený koncept (dítě je hned vidí na tomto zařízení); v rodičovském pohledu je i nastavení Spotify a zkouška.
 Katalog a kategorie: stránka čte kategorie a dlaždice z `src/catalog.json` (zatím tři kategorie se šesti
 zkušebními dlaždicemi a zástupnými obrázky); chybný katalog ohlásí rodiči a dětská část jede s posledním dobrým.
 Motor vlastní zvuk: MP3 a podcast (nejnovější díl) hrají prvkem audio, obrazovka Právě hraje (velký obrázek dlaždice,
@@ -30,7 +34,7 @@ Motor vlastní zvuk: MP3 a podcast (nejnovější díl) hrají prvkem audio, obr
 Motor YouTube: video hraje ve stránce (youtube-nocookie, bez ovládání, celé obrazovky a cizích návrhů) pod štítem,
 který odkazy ve videu nepustí; ťuknutí na video = pauza, po dohrání se vrátí dlaždice dřív, než YouTube nabídne další videa.
 Motor Spotify: album, playlist i skladba hrají ve stránce (Web Playback SDK, přihlášení PKCE, Client ID a přihlášení jen
-v prohlížeči); bez přihlášení mají dlaždice Spotify zámeček a po ťuknutí se zatřesou, místo pro rodiče nabídne přihlášení.
+v prohlížeči); bez přihlášení mají dlaždice Spotify zámeček a po ťuknutí se zatřesou, rodičovský pohled nabídne přihlášení.
 
 - Dětská obrazovka jen z obrázků: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu.
 - Tři motory přehrávání: vlastní zvuk (prvek audio), YouTube (IFrame Player), Spotify (Web Playback SDK, přihlášení PKCE).

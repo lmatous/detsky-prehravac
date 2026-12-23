@@ -6,15 +6,18 @@ Nápověda: `docs/help/user-guide.md` (návod pro rodiče) · co umí a pro koho
 
 ## Co umí
 - Dětská obrazovka Velké dlaždice: vlevo kategorie obrázkem, šest velkých dlaždic (víc = šipky), dole hraj/pauza
-  a další, zámek v rohu; bez textu, cíle dotyku aspoň 120 CSS px.
+  a další, zámek v pravém dolním rohu mimo dlaždice; bez textu, cíle dotyku aspoň 120 CSS px.
+- Rodičovský pohled za zámkem (podržet asi 3 s) a PINem: vložený odkaz (YouTube, Spotify, MP3, podcast) dotáhne
+  název a obrázek sám a přidá dlaždici; dlaždice skrýt, vrátit, smazat; kategorie přidat, přejmenovat, obrázek,
+  pořadí. Změny jsou neuložené v prohlížeči (dítě je vidí hned na tomto zařízení).
 - Vlastní zvuk (MP3, podcast – nejnovější díl): obrazovka Právě hraje s velkým obrázkem a proužkem, hraje i se
   zhasnutou obrazovkou (pauza a další i ze zamčené obrazovky a sluchátek), po dohrání zpět dlaždice.
 - YouTube: video ve stránce pod štítem (žádný odkaz ven), ťuknutí = pauza, po dohrání zpět dlaždice bez návrhů dalších videí.
 - Spotify (Premium rodiče): album, playlist i skladba ve stránce, obrazovka Právě hraje; bez přihlášení zámeček na dlaždici
   a nabídka přihlášení v místě pro rodiče (Client ID a přihlášení jen v prohlížeči).
-- Zkouška šesti dlaždic za zámkem (podržet): 2× pohádka (MP3 a podcast), 2× YouTube, 2× Spotify; výsledek zkoušky
+- Zkouška šesti dlaždic v rodičovském pohledu: 2× pohádka (MP3 a podcast), 2× YouTube, 2× Spotify; výsledek zkoušky
   pro rodiče (co hraje, hraje-li se zhasnutou obrazovkou) a nastavení Spotify (Client ID jen v prohlížeči).
-- Katalog `src/catalog.json`: kategorie (zástupné obrázky) a dlaždice; chybný katalog ohlásí rodiči v pruhu Zkouška
+- Katalog `src/catalog.json`: kategorie (zástupné obrázky) a dlaždice; chybný katalog ohlásí rodiči v rodičovském pohledu
   a dětská část jede s posledním dobrým.
 - Instalace na plochu (manifest, service worker, vlastní ikony), otevře se i bez internetu.
 - Nasazení na GitHub Pages přes GitHub Actions (`.github/workflows/pages.yml`), až bude repozitář veřejný.

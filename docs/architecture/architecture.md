@@ -30,8 +30,14 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
   dlaždici, proužek přehrání, popis pro zamčenou obrazovku a Bluetooth (Media Session), nastavení a stavy YouTube,
   tělo žádosti Spotify „pusť“ (album a playlist jako context_uri, skladba jako uris) a odpověď (401 přihlásit, 404 připojit znovu).
 - `src/js/app.js` – vstup stránky: dětská obrazovka Velké dlaždice (kreslí kategorie a dlaždice z katalogu, obrazovku
-  Právě hraje, hraj/pauza i ze zamčené obrazovky, další, šipky stránek, zámek v rohu – podržení otevře místo pro rodiče), místo pro rodiče (zkouška, Spotify), měření zhasnuté
+  Právě hraje, hraj/pauza i ze zamčené obrazovky, další, šipky stránek, zámek v pravém dolním rohu – podržení asi 3 s a PIN otevře rodičovský pohled), rodičovský pohled (`parent-ui.js`, Spotify, zkouška), měření zhasnuté
   obrazovky (`visibilitychange`: posun přehrávání během skrytí), registrace service workeru.
+- `src/js/parent.js` – čisté funkce rodičovského pohledu: PIN (otisk SHA-256 se solí, `checkPin`), rozpoznání vloženého
+  odkazu (`detectLink`: YouTube, Spotify, MP3, RSS), název a obrázek (`metaUrl`, `metaFrom`, `fetchMeta` s předaným fetch:
+  oEmbed YouTube a Spotify, kanál z RSS), úpravy katalogu (`addLink`, `setHidden`, `removeItem`, kategorie) a koncept
+  v `localStorage` (`loadDraft`, `saveDraft`). Každá úprava vrací nový katalog prošlý `validateCatalog`.
+- `src/js/parent-ui.js` – kreslení rodičovského pohledu (PIN velkými tlačítky, přidat odkaz, seznamy dlaždic a kategorií);
+  stav katalogu drží `app.js` (dítě vidí koncept, jinak soubor).
 - `src/js/trial.js` – čisté funkce: šest zkušebních dlaždic, rozbor odkazů (YouTube, Spotify, RSS), výsledky v `localStorage`.
 - `src/js/pkce.js` – čisté funkce přihlášení Spotify (PKCE): ověřovač, challenge, adresy a těla žádostí, záznam tokenu,
   stav přihlášení (`loginState`: ok, obnovit, přihlásit, nastavit).
@@ -49,7 +55,7 @@ Aplikace nemá `data/`. V Gitu jen kód, veřejný katalog a vymyšlená testova
 | Kde | Obsah | V Gitu |
 |---|---|---|
 | `src/catalog.json` | katalog: kategorie a dlaždice (veřejný, bez osobních údajů) | ano |
-| `localStorage` prohlížeče | PIN, Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), klíč GitHubu, slyšené, odpočet, nastavení času | ne |
+| `localStorage` prohlížeče | otisk PINu (`dp.parent.pin`), odemčení na 10 minut (`dp.parent.until`), neuložený koncept katalogu (`dp.catalog.draft`), Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), klíč GitHubu, slyšené, odpočet, nastavení času | ne |
 
 ## Logování
 Žádné logy na disk (stránka v prohlížeči); chyby jen do konzole prohlížeče, bez tajemství.

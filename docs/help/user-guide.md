@@ -2,7 +2,8 @@
 Version: 0.4.0
 Updated: 2026-12-23
 
-Hotová je dětská obrazovka Velké dlaždice s obsahem z katalogu a za zámkem zkouška šesti dlaždic
+Hotová je dětská obrazovka Velké dlaždice s obsahem z katalogu a za zámkem a PINem rodičovský pohled: přidáš
+v něm odkaz, upravíš kategorie a dlaždice, nastavíš Spotify a najdeš zkoušku šesti dlaždic
 (detsky-prehravac 001 – zkušební stránka šesti dlaždic), na které vyzkoušíš, co na tabletu opravdu hraje.
 
 ## Co na stránce je
@@ -17,19 +18,36 @@ Hotová je dětská obrazovka Velké dlaždice s obsahem z katalogu a za zámkem
     zamčené obrazovky tabletu a z tlačítek sluchátek či reproduktoru;
   - Spotify hraje stejně přes Právě hraje. Má-li dlaždice Spotify uprostřed **zámeček**, Spotify není přihlášené (nebo
     přihlášení vypršelo): dlaždice se po ťuknutí jen zatřese. Podrž zámek v rohu a v nastavení Spotify ťukni zeleně
-    svítící **Přihlásit ke Spotify**;
+    svítící **Přihlásit ke Spotify** (v rodičovském pohledu);
   - u videa se místo dlaždic ukáže video; ťuknutí na video = pauza a znovu hraj (na odkazy ve videu ťuknout nejde),
     ťuknutí na kategorii ho zastaví a vrátí dlaždice. Po dohrání se vrátí dlaždice dřív, než YouTube nabídne další videa.
 - Dlaždice teď: měsíc – pohádka MP3 (Český rozhlas, Klasické pohádky), rádio – podcast Klasické pohádky (vždy
   nejnovější díl), hvězda a rybka – dvě dětská videa z YouTube, dvě noty – dvě alba Svěráka a Uhlíře na Spotify
   (jen s Premium). Dlaždice Spotify je celé album, ne jedna píseň: hraje od první písně alba. V tabulce u stavu
   „hraje“ uvidíš, která píseň a které album právě hraje.
-- **Zámek v pravém horním rohu**: podrž ho asi 2 s, nahoře se otevře pruh **Zkouška** pro tebe (PIN přibude
-  s rodičovským pohledem). V něm: kolik dlaždic hraje a kolik hrálo se zhasnutou obrazovkou, tabulka výsledků
-  (tlačítko **pustit** u každé zkušební dlaždice, opravy výsledku ručně), **Zastavit přehrávání**, nastavení Spotify
-  a chyby katalogu. **Zavřít pro děti** pruh zase schová.
-- Výsledek se zapisuje sám (hraje / chyba) a zůstává jen v tomto prohlížeči.
-- Chybný katalog stránku neshodí: pruh Zkouška ukáže chybu a dětská část jede s posledním dobrým katalogem.
+- **Zámek v pravém dolním rohu** (malé šedé kolečko vedle ovládání, mimo dlaždice): podrž ho asi 3 s a zadej PIN.
+  Otevře se **rodičovský pohled** přes celou obrazovku (víc v části „Rodičovský pohled“). **Zavřít pro děti** ho
+  zase zamkne; po zavření chce zámek znovu PIN.
+- Chybný katalog stránku neshodí: rodičovský pohled nahoře ukáže chybu a dětská část jede s posledním dobrým katalogem.
+
+## Rodičovský pohled
+- **PIN** (4 číslice): poprvé ho nastavíš (zadat a zopakovat), pak ho stránka chce při každém otevření. V prohlížeči
+  zůstane jen otisk, ne PIN. Chrání před dětmi, ne před dospělým. Zapomenutý PIN: v Chrome Nastavení → Nastavení webu
+  → tato stránka → Vymazat data (smaže i přihlášení Spotify a neuložené změny).
+- **Přidat odkaz** (asi 20 s): zkopíruj odkaz (YouTube video, Spotify album, playlist nebo skladba, MP3 soubor,
+  podcast RSS) a vlož ho do pole nahoře. Název a obrázek se dotáhnou samy (podcast: obrázek kanálu; MP3: název
+  ze jména souboru a zástupný obrázek). Ťukni kategorii, zvol **Hudba** (zůstává) nebo **Příběh** (po poslechu
+  zmizí) a **Přidat dlaždici**. Nejde-li název dotáhnout, napiš ho sám. Kategorie se pamatuje pro další odkaz.
+- **Dlaždice**: u každé **Skrýt** (dítě ji nevidí, zůstane v katalogu), **Vrátit** a **Smazat** (z katalogu pryč).
+  U kategorie vidíš, kolik dlaždic dítě vidí.
+- **Kategorie**: název (jen pro tebe, dítě vidí obrázek), obrázek (kresba ze seznamu, nebo adresa obrázku https://…),
+  pořadí šipkami ↑ ↓, **Přidat kategorii**, smazat jde jen prázdná.
+- **Uložit**: změny jsou zatím **neuložené** (nahoře štítek „neuložené změny“) – dítě je hned vidí na tomhle zařízení,
+  ostatní zařízení zatím ne. **Zahodit neuložené změny** vrátí katalog ze souboru.
+- **Spotify**: Client ID a přihlášení (část 3).
+- **Zkouška** (rozbal): kolik dlaždic hraje a kolik hrálo se zhasnutou obrazovkou, tabulka výsledků (tlačítko
+  **pustit** u každé zkušební dlaždice, opravy výsledku ručně), **Kopírovat výsledek**, **Zastavit přehrávání**.
+  Výsledek se zapisuje sám (hraje / chyba) a zůstává jen v tomto prohlížeči.
 
 ## 1. Připrav tablet (jednou)
 1. Tablet: Nastavení → Zamykací obrazovka → Typ zámku obrazovky → **PIN** (bez něj připnutí aplikace nejde zamknout).
@@ -47,7 +65,7 @@ Hotová je dětská obrazovka Velké dlaždice s obsahem z katalogu a za zámkem
    stránka ukazuje v nastavení Spotify (např. `https://<účet>.github.io/detsky-prehravac/`), zaškrtni **Web Playback SDK**
    a **Web API**, ulož.
 3. V nastavení aplikace zkopíruj **Client ID** (32 znaků). Client Secret nepotřebuješ a nikam ho nedávej.
-4. Na tabletu ve stránce: podrž zámek v rohu → pruh Zkouška → pole **Client ID** → vlož → **Uložit Client ID** → **Přihlásit ke Spotify**
+4. Na tabletu ve stránce: podrž zámek v rohu → PIN → rodičovský pohled → Spotify → pole **Client ID** → vlož → **Uložit Client ID** → **Přihlásit ke Spotify**
    → povol přístup. Stránka se vrátí a ukáže „Stav: přihlášeno“.
    Neotevře-li se po přihlášení zpátky aplikace z plochy, ale Chrome, nevadí: přihlášení platí pro obě.
 5. Přihlas se stejným účtem, kterým jsi aplikaci ve Spotify pro vývojáře založil (jiný účet přidej v User Management).
@@ -71,7 +89,7 @@ Na každou dlaždici ťukni a nech chvíli hrát; v tabulce uvidíš „hraje“
    co potřebuje síť).
 
 ## 5. Kam napsat výsledek
-Podrž zámek v rohu a v pruhu Zkouška ťukni **Kopírovat výsledek** a vlož ho do chatu s Claudem, třeba „Výsledek zkoušky přehrávače: …“,
+Podrž zámek v rohu, zadej PIN, rozbal **Zkouška** a ťukni **Kopírovat výsledek** a vlož ho do chatu s Claudem, třeba „Výsledek zkoušky přehrávače: …“,
 a připiš, co ses dozvěděl v bodech 2–7 (reproduktor, připnutí, tah z okraje, odkazy ve videu, restart, bez internetu).
 Podle toho se rozhodne, jak postavit Spotify a zbytek přehrávače.
 

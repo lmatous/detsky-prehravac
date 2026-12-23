@@ -10,9 +10,9 @@ Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`.
 - FR-03: Dlaždice přehraje video z YouTube ve stránce (IFrame Player). Ověření: ručně.
 - FR-04: Dlaždice přehraje Spotify ve stránce přes Web Playback SDK s přihlášením PKCE (bez tajného klíče); Client ID je jen v prohlížeči rodiče. Ověření: ručně na tabletu.
 - FR-05: Katalog (kategorie a dlaždice) je jeden soubor `src/catalog.json`, který stránka při načtení zkontroluje; chybný katalog stránku neshodí. Ověření: test.
-- FR-06: Rodičovský pohled je za PINem (vstup podržením zámku v rohu). Ověření: test a ručně.
-- FR-07: V rodičovském pohledu přidá rodič dlaždici vložením odkazu; obrázek a název se dotáhnou samy, celé do ≈ 20 s. Ověření: ručně se stopkami.
-- FR-08: Rodič v rodičovském pohledu mění kategorie, skrývá a vrací dlaždice. Ověření: test.
+- FR-06: Rodičovský pohled je za PINem (vstup podržením zámku v rohu asi 3 s, zámek mimo dlaždice; v prohlížeči jen otisk PINu). Ověření: test (`tests/parent.test.js`) a ručně.
+- FR-07: V rodičovském pohledu přidá rodič dlaždici vložením odkazu; obrázek a název se dotáhnou samy, celé do ≈ 20 s. Ověření: test rozpoznání odkazu (`tests/parent.test.js`) a ručně se stopkami.
+- FR-08: Rodič v rodičovském pohledu mění kategorie (název, obrázek, pořadí), skrývá, vrací a maže dlaždice. Ověření: test (`tests/parent.test.js`).
 - FR-09: Rodičovský pohled uloží katalog do úložiště na GitHubu (přístupový klíč jen v prohlížeči rodiče); tablet si změnu načte sám. Ověření: ručně.
 - FR-10: Slyšený příběh (druh story) po doposlechnutí zmizí z dětské nabídky; rodič ho vrátí nebo skryje napořád; hudba zůstává. Ověření: test.
 - FR-11: Zarážka položky: N minut, nebo „dohrát a konec“. Ověření: test.
