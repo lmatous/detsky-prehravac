@@ -90,3 +90,14 @@ export function categoryItems(catalog, categoryId) {
   if (!catalog || !Array.isArray(catalog.items)) return [];
   return catalog.items.filter((it) => it.category === categoryId && !it.hidden);
 }
+
+// Tablet si katalog stáhne znovu po 10 minutách nečinnosti (nic nehraje, rodičovský pohled zavřený).
+export const REFRESH_MS = 10 * 60 * 1000;
+export function needsRefresh(lastLoad, now, busy) {
+  return !busy && now - lastLoad >= REFRESH_MS;
+}
+
+// Adresa katalogu bez mezipaměti: proměnná v adrese obejde i mezipaměť GitHub Pages (asi 10 minut).
+export function freshCatalogUrl(now) {
+  return `${CATALOG_URL}?v=${now}`;
+}
