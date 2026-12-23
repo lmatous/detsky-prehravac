@@ -1,0 +1,43 @@
+// Přehrávání na dětské obrazovce: co ukázat, co udělat po ťuknutí a co poslat systému (zamčená obrazovka, Bluetooth).
+// Čisté funkce bez prohlížeče, aby šly zkoušet v Node (node --test). Kreslí app.js, hrají motory v engines.js.
+
+// Co je vidět místo dlaždic: video (YouTube), Právě hraje (vlastní zvuk, Spotify), jinak dlaždice.
+export function screenFor(tile) {
+  if (!tile) return 'tiles';
+  return tile.source === 'youtube' ? 'video' : 'now';
+}
+
+// Ťuknutí na dlaždici: hraje-li právě ona, jen se ukáže její obrazovka (nezačne znovu); jinak se pustí.
+// Skončila-li chybou (failed), zkusí se znovu.
+export function tapAction(current, tile, failed = false) {
+  return current && tile && current.id === tile.id && !failed ? 'show' : 'start';
+}
+
+// Obrázek dlaždice: z katalogu (image), u dlaždice zkoušky vlastní kresba (icon).
+export function tileImage(tile) {
+  if (!tile) return null;
+  if (tile.image) return tile.image;
+  return tile.icon ? `icon:${tile.icon}` : null;
+}
+
+// Kolik je přehráno (0–1) pro proužek na obrazovce Právě hraje. Neznámá délka (stream) = 0.
+export function progress(position, duration) {
+  if (!(duration > 0) || !(position > 0)) return 0;
+  return Math.min(1, position / duration);
+}
+
+// Popis pro systém (zamčená obrazovka, oznámení, Bluetooth): název, poznámka a obrázek.
+// Vlastní kresba (icon:) se v systému neukáže, místo ní ikona stránky. base = adresa stránky.
+export function mediaInfo(tile, base) {
+  const img = tileImage(tile) || '';
+  let src = 'icons/icon-512.png';
+  if (/^https:\/\//.test(img)) src = img;
+  else if (img && !img.startsWith('icon:')) src = img;
+  let artwork = src;
+  try { artwork = new URL(src, base).href; } catch { /* bez adresy stránky zůstane relativní */ }
+  return {
+    title: (tile && tile.title) || '',
+    artist: (tile && tile.note) || '',
+    artwork: [{ src: artwork, sizes: '512x512' }],
+  };
+}

@@ -120,7 +120,7 @@ body { height: 100dvh; overflow: hidden; }
   grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
-.tiles[hidden], .stage[hidden] { display: none; }
+.tiles[hidden], .stage[hidden], .now[hidden] { display: none; }
 .tile {
   position: relative;
   min-width: 120px;
@@ -147,6 +147,44 @@ body { height: 100dvh; overflow: hidden; }
   opacity: .85;
 }
 .badge svg { width: 100%; height: 100%; }
+
+/* Právě hraje: velký obrázek hrající dlaždice, když hraje, jemně „dýchá“; pod ním proužek přehrání */
+.now {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 0;
+}
+.now-art {
+  position: relative;
+  width: min(62vmin, 100%);
+  aspect-ratio: 1;
+  min-width: 120px;
+  border: none;
+  border-radius: 40px;
+  background: var(--tile);
+  color: var(--tile);
+  padding: 12%;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, .18);
+  overflow: hidden;
+}
+.now-art svg { width: 100%; height: 100%; }
+.now-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.now.playing .now-art { animation: breathe 2.4s ease-in-out infinite; }
+.now:not(.playing) .now-art { opacity: .7; }
+@keyframes breathe { 50% { transform: scale(1.04); } }
+.now-bar {
+  width: min(62vmin, 100%);
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, .12);
+  overflow: hidden;
+}
+#now-fill { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 9px; transition: width 1s linear; }
+@media (prefers-reduced-motion: reduce) { .now.playing .now-art { animation: none; } }
 
 .stage {
   flex: 1;

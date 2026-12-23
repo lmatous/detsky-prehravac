@@ -1,0 +1,48 @@
+// Zkoušky přehrávání na dětské obrazovce (player.js): obrazovka, ťuknutí, proužek a popis pro systém.
+// Data jsou vymyšlená.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { screenFor, tapAction, tileImage, progress, mediaInfo } from '../src/js/player.js';
+
+const song = { id: 'a1', source: 'audio', title: 'Ukolébavka', note: 'Vymyšlený autor', image: 'icon:moon' };
+const video = { id: 'v1', source: 'youtube', image: 'icon:star' };
+
+test('vlastní zvuk a Spotify mají obrazovku Právě hraje, YouTube video, nic dlaždice', () => {
+  assert.equal(screenFor(song), 'now');
+  assert.equal(screenFor({ id: 's1', source: 'spotify' }), 'now');
+  assert.equal(screenFor(video), 'video');
+  assert.equal(screenFor(null), 'tiles');
+});
+
+test('ťuknutí na hrající dlaždici ji jen ukáže, jiná nebo po chybě se pustí', () => {
+  assert.equal(tapAction(song, { ...song }), 'show');
+  assert.equal(tapAction(song, video), 'start');
+  assert.equal(tapAction(null, song), 'start');
+  assert.equal(tapAction(song, song, true), 'start');
+});
+
+test('obrázek dlaždice z katalogu i ze zkoušky', () => {
+  assert.equal(tileImage(song), 'icon:moon');
+  assert.equal(tileImage({ id: 'x', icon: 'fish' }), 'icon:fish');
+  assert.equal(tileImage({ id: 'x' }), null);
+  assert.equal(tileImage(null), null);
+});
+
+test('proužek přehrání 0–1, neznámá délka = 0', () => {
+  assert.equal(progress(30, 120), 0.25);
+  assert.equal(progress(200, 120), 1);
+  assert.equal(progress(30, 0), 0);
+  assert.equal(progress(30, NaN), 0);
+  assert.equal(progress(-1, 100), 0);
+});
+
+test('popis pro zamčenou obrazovku: název, poznámka, obrázek jako celá adresa', () => {
+  const base = 'https://example.org/prehravac/';
+  assert.deepEqual(mediaInfo(song, base), {
+    title: 'Ukolébavka', artist: 'Vymyšlený autor',
+    artwork: [{ src: 'https://example.org/prehravac/icons/icon-512.png', sizes: '512x512' }],
+  });
+  assert.equal(mediaInfo({ ...song, image: 'img/a.png' }, base).artwork[0].src, 'https://example.org/prehravac/img/a.png');
+  assert.equal(mediaInfo({ ...song, image: 'https://example.com/b.jpg' }, base).artwork[0].src, 'https://example.com/b.jpg');
+  assert.equal(mediaInfo({ id: 'x' }, base).title, '');
+});

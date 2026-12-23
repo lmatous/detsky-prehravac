@@ -25,6 +25,8 @@ Dětská obrazovka Velké dlaždice (rozložení A): vlevo kategorie obrázkem, 
 dole hraj/pauza a další, zámek v rohu (podržení otevře místo pro rodiče se zkouškou; PIN přidá rodičovský pohled).
 Katalog a kategorie: stránka čte kategorie a dlaždice z `src/catalog.json` (zatím tři kategorie se šesti
 zkušebními dlaždicemi a zástupnými obrázky); chybný katalog ohlásí rodiči a dětská část jede s posledním dobrým.
+Motor vlastní zvuk: MP3 a podcast (nejnovější díl) hrají prvkem audio, obrazovka Právě hraje (velký obrázek dlaždice,
+ťuknutí = pauza, proužek přehrání), pauza a další i ze zamčené obrazovky; po dohrání se vrátí dlaždice.
 
 - Dětská obrazovka jen z obrázků: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu.
 - Tři motory přehrávání: vlastní zvuk (prvek audio), YouTube (IFrame Player), Spotify (Web Playback SDK, přihlášení PKCE).

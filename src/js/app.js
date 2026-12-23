@@ -10,13 +10,15 @@ import { AudioEngine, YouTubeEngine, SpotifyEngine } from './engines.js';
 import { ICONS, BADGES, iconSvg } from './icons.js';
 import { resultDetail } from './playing.js';
 import { initialView, selectCategory, turnPage, pageItems, pageCount, nextItem } from './kids.js';
+import { screenFor, tapAction, tileImage, progress, mediaInfo } from './player.js';
 
 const $ = (id) => document.getElementById(id);
 const store = window.localStorage;
 let results = loadResults(store);
-let current = null; // { tile, engine }
+let current = null; // { tile, engine, failed }
 let catalog = { version: 1, categories: [], items: [] };
 let view = { category: null, page: 0 }; // vybraná kategorie a stránka dlaždic
+let screen = 'tiles'; // co je vidět: dlaždice, Právě hraje (now), video
 
 // --- Výsledky ---
 function setResult(tileId, field, value) {
@@ -26,6 +28,10 @@ function setResult(tileId, field, value) {
 }
 
 function onState(tileId, status, detail) {
+  if (status === 'chyba' && current && current.tile.id === tileId) current.failed = true;
+  if (status === 'hraje' && current && current.tile.id === tileId) current.failed = false;
+  if (status === 'konec') { if (current && current.tile.id === tileId) finished(); return; }
+  if (status === 'pauza') { updateControls(); return; }
   if (!isTrialTile(tileId)) { if (detail) notice(detail); updateControls(); return; }
   const prev = results.tiles[tileId] || {};
   if (prev.status !== status) setResult(tileId, 'status', status);
@@ -213,8 +219,9 @@ function renderCategories() {
     b.classList.toggle('active', c.id === view.category);
     b.innerHTML = picture(c.image);
     b.addEventListener('click', () => {
-      // Z videa zpátky na dlaždice: ťuknutí na kategorii video zastaví.
-      if (!$('stage').hidden) stopAll();
+      // Z videa zpátky na dlaždice: ťuknutí na kategorii video zastaví. Zvuk hraje dál, ukážou se dlaždice.
+      if (screen === 'video') stopAll();
+      else showScreen('tiles');
       view = selectCategory(view, c.id);
       renderCategories();
       renderTiles();
@@ -235,30 +242,80 @@ function renderTiles() {
     b.dataset.id = t.id;
     b.setAttribute('aria-label', `${t.title || t.id} (${SOURCE_NAMES[t.source]})`);
     b.classList.toggle('active', !!(current && current.tile.id === t.id));
-    b.innerHTML = `${picture(t.image)}<span class="badge">${BADGES[t.source]}</span>`;
+    b.innerHTML = `${picture(tileImage(t))}<span class="badge">${BADGES[t.source]}</span>`;
     b.addEventListener('click', () => start(t));
     box.appendChild(b);
   }
   // Šipky stránek jen při víc než šesti dlaždicích a jen nad dlaždicemi (ne nad videem).
   const pages = pageCount(items.length);
-  const onTiles = $('stage').hidden;
+  const onTiles = screen === 'tiles';
   $('page-prev').classList.toggle('off', !onTiles || pages < 2);
   $('page-next').classList.toggle('off', !onTiles || pages < 2);
   $('page-prev').disabled = view.page === 0;
   $('page-next').disabled = view.page >= pages - 1;
 }
 
+// Obrazovka: dlaždice, Právě hraje (velký obrázek hrající dlaždice a proužek) nebo video.
+function showScreen(name) {
+  screen = name;
+  $('tiles').hidden = name !== 'tiles';
+  $('now').hidden = name !== 'now';
+  $('stage').hidden = name !== 'video';
+  if (name === 'now') renderNow();
+  renderTiles();
+}
+
+function renderNow() {
+  if (!current) return;
+  const art = $('now-art');
+  art.style.setProperty('--tile', current.tile.color || '#ffa726');
+  art.innerHTML = picture(tileImage(current.tile));
+  tickNow();
+}
+
+// Proužek přehrání a „dýchání“ obrázku, když hraje; běží jen na obrazovce Právě hraje.
+async function tickNow() {
+  if (screen !== 'now' || !current) return;
+  const { engine } = current;
+  const share = progress(await engine.position(), await engine.duration());
+  $('now-fill').style.width = `${Math.round(share * 1000) / 10}%`;
+  $('now').classList.toggle('playing', engine.playing);
+}
+setInterval(tickNow, 1000);
+
+// Popis pro zamčenou obrazovku a Bluetooth (název a obrázek dlaždice).
+function setMediaSession(tile) {
+  if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+  navigator.mediaSession.metadata = new MediaMetadata(mediaInfo(tile, location.href));
+}
+
+function setupMediaSession() {
+  if (!('mediaSession' in navigator)) return;
+  const on = (action, fn) => { try { navigator.mediaSession.setActionHandler(action, fn); } catch { /* prohlížeč akci nezná */ } };
+  on('play', () => { if (current) { current.engine.resume(); setTimeout(updateControls, 300); } });
+  on('pause', () => { if (current) { current.engine.pause(); setTimeout(updateControls, 300); } });
+  on('nexttrack', playNext);
+}
+
+// Dohráno: dlaždice se vrátí, hraj/pauza zhasne.
+function finished() {
+  current = null;
+  showScreen('tiles');
+  updateControls();
+}
+
 function start(tile) {
   if (!tile) return;
+  if (tapAction(current && current.tile, tile, current && current.failed) === 'show') { showScreen(screenFor(tile)); return; }
   if (current && current.engine !== engines[tile.source]) current.engine.stop();
   current = { tile, engine: engines[tile.source] };
-  $('stage').hidden = tile.source !== 'youtube';
-  $('tiles').hidden = tile.source === 'youtube';
+  $('now-fill').style.width = '0%';
+  setMediaSession(tile);
+  showScreen(screenFor(tile));
   if (tile.source === 'spotify') {
     // Bez přihlášení: otevře se místo pro rodiče s nastavením Spotify.
     getToken().then((t) => { if (!t) showParent(); });
   }
-  renderTiles();
   current.engine.play(tile);
   setTimeout(updateControls, 500);
 }
@@ -266,9 +323,7 @@ function start(tile) {
 function stopAll() {
   if (current) current.engine.stop();
   current = null;
-  $('stage').hidden = true;
-  $('tiles').hidden = false;
-  renderTiles();
+  showScreen('tiles');
   updateControls();
 }
 
@@ -277,6 +332,7 @@ function updateControls() {
   $('toggle').innerHTML = playing ? ICONS.pause : ICONS.play;
   $('toggle').disabled = !current;
   $('next').disabled = !current;
+  $('now').classList.toggle('playing', playing);
 }
 
 // Další: dlaždice za právě hrající v její kategorii (za poslední zase první).
@@ -321,11 +377,14 @@ function setupControls() {
   $('next').addEventListener('click', playNext);
   $('page-prev').addEventListener('click', () => { view = turnPage(view, -1, categoryItems(catalog, view.category).length); renderTiles(); });
   $('page-next').addEventListener('click', () => { view = turnPage(view, 1, categoryItems(catalog, view.category).length); renderTiles(); });
-  $('toggle').addEventListener('click', () => {
+  const toggle = () => {
     if (!current) return;
     if (current.engine.playing) current.engine.pause(); else current.engine.resume();
     setTimeout(updateControls, 300);
-  });
+  };
+  $('toggle').addEventListener('click', toggle);
+  // Ťuknutí na velký obrázek Právě hraje = hraj/pauza.
+  $('now-art').addEventListener('click', toggle);
   $('stop').addEventListener('click', stopAll);
   $('copy').addEventListener('click', async () => {
     const text = resultText(results, navigator.userAgent);
@@ -369,6 +428,7 @@ async function startApp() {
   setupLock();
   setupSpotify();
   setupScreenOff();
+  setupMediaSession();
   renderResults();
   updateControls();
   await finishLogin();

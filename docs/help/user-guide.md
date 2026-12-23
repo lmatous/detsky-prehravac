@@ -11,6 +11,10 @@ Hotová je dětská obrazovka Velké dlaždice s obsahem z katalogu a za zámkem
   - vpravo šest velkých dlaždic vybrané kategorie (malý znak v rohu říká motor). Je-li jich víc, objeví se dole
     po stranách fialové šipky na další a předchozí dlaždice;
   - dole velké hraj/pauza a **další** (pustí další dlaždici téže kategorie);
+  - pohádka nebo písnička: místo dlaždic obrazovka **Právě hraje** – velký obrázek dlaždice (když hraje, jemně se
+    nadechuje; ťuknutí na něj = pauza) a pod ním žlutý proužek, kolik je přehráno. Ťuknutí na kategorii ukáže dlaždice
+    a hraje dál; ťuknutí na hrající dlaždici vrátí Právě hraje. Po dohrání se vrátí dlaždice. Pauza a další jdou i ze
+    zamčené obrazovky tabletu a z tlačítek sluchátek či reproduktoru;
   - u videa se místo dlaždic ukáže video; ťuknutí na kategorii ho zastaví a vrátí dlaždice.
 - Dlaždice teď: měsíc – pohádka MP3 (Český rozhlas, Klasické pohádky), rádio – podcast Klasické pohádky (vždy
   nejnovější díl), hvězda a rybka – dvě dětská videa z YouTube, dvě noty – dvě alba Svěráka a Uhlíře na Spotify

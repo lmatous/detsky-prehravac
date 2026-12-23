@@ -1,6 +1,6 @@
-// Tři motory přehrávání pro zkušební stránku: vlastní zvuk (audio), YouTube (IFrame Player), Spotify (Web Playback SDK).
-// Společné rozhraní: play(tile), pause(), resume(), stop(), position() → sekundy, playing.
-// Hlášení stavu přes onState(tileId, 'hraje' | 'chyba', detail).
+// Tři motory přehrávání: vlastní zvuk (audio), YouTube (IFrame Player), Spotify (Web Playback SDK).
+// Společné rozhraní: play(tile), pause(), resume(), stop(), position() a duration() → sekundy, playing.
+// Hlášení stavu přes onState(tileId, 'hraje' | 'pauza' | 'konec' | 'chyba', detail).
 import { feedEnclosures, youtubeId, spotifyUri } from './trial.js';
 import { spotifyNowPlaying } from './playing.js';
 
@@ -23,6 +23,9 @@ export class AudioEngine {
     this.el.preload = 'none';
     this.tile = null;
     this.el.addEventListener('playing', () => this.tile && this.onState(this.tile.id, 'hraje', ''));
+    this.el.addEventListener('pause', () => this.tile && !this.el.ended && this.onState(this.tile.id, 'pauza', ''));
+    // Dohráno: dětská obrazovka se vrátí k dlaždicím.
+    this.el.addEventListener('ended', () => this.tile && this.onState(this.tile.id, 'konec', ''));
     this.el.addEventListener('error', () => this.tile && this.onState(this.tile.id, 'chyba', `audio: chyba ${this.el.error ? this.el.error.code : ''}`.trim()));
   }
 
@@ -44,9 +47,6 @@ export class AudioEngine {
       const url = await this.resolveUrl(tile);
       if (this.tile !== tile) return;
       this.el.src = url;
-      if ('mediaSession' in navigator) {
-        navigator.mediaSession.metadata = new MediaMetadata({ title: tile.title, artist: tile.note });
-      }
       await this.el.play();
     } catch (e) {
       this.onState(tile.id, 'chyba', String(e.message || e));
@@ -57,6 +57,7 @@ export class AudioEngine {
   resume() { this.el.play().catch(() => {}); }
   stop() { this.el.pause(); this.el.removeAttribute('src'); this.el.load(); this.tile = null; }
   async position() { return this.el.currentTime || 0; }
+  async duration() { return Number.isFinite(this.el.duration) ? this.el.duration : 0; }
 }
 
 // --- YouTube ---
@@ -117,6 +118,7 @@ export class YouTubeEngine {
   resume() { if (this.player && this.player.playVideo) this.player.playVideo(); }
   stop() { if (this.player && this.player.stopVideo) this.player.stopVideo(); this.tile = null; }
   async position() { return this.player && this.player.getCurrentTime ? this.player.getCurrentTime() : 0; }
+  async duration() { return this.player && this.player.getDuration ? this.player.getDuration() : 0; }
 }
 
 // --- Spotify ---
@@ -193,5 +195,10 @@ export class SpotifyEngine {
     if (!this.player) return 0;
     const s = await this.player.getCurrentState();
     return s ? s.position / 1000 : 0;
+  }
+  async duration() {
+    if (!this.player) return 0;
+    const s = await this.player.getCurrentState();
+    return s ? s.duration / 1000 : 0;
   }
 }

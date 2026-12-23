@@ -48,6 +48,11 @@
     <nav id="cats" class="cats" aria-label="Kategorie"></nav>
     <section class="board">
       <div id="tiles" class="tiles"></div>
+      <!-- Právě hraje (vlastní zvuk, Spotify): velký obrázek hrající dlaždice (ťuknutí = hraj/pauza) a proužek přehrání. -->
+      <div id="now" class="now" hidden>
+        <button type="button" id="now-art" class="now-art" aria-label="Hraj nebo pauza"></button>
+        <div class="now-bar" aria-hidden="true"><span id="now-fill"></span></div>
+      </div>
       <div id="stage" class="stage" hidden>
         <div id="yt"></div>
         <!-- Štít přes video: dítě neťukne na odkazy ve videu (únik ze stránky). -->
