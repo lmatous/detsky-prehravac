@@ -3,7 +3,7 @@
 const CACHE = 'prehravac-v6';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'catalog.json',
-  'js/app.js', 'js/trial.js', 'js/pkce.js', 'js/engines.js', 'js/icons.js', 'js/catalog.js', 'js/playing.js', 'js/kids.js', 'js/player.js', 'js/parent.js', 'js/parent-ui.js', 'js/github.js', 'js/heard.js',
+  'js/app.js', 'js/trial.js', 'js/pkce.js', 'js/engines.js', 'js/icons.js', 'js/catalog.js', 'js/playing.js', 'js/kids.js', 'js/player.js', 'js/parent.js', 'js/parent-ui.js', 'js/github.js', 'js/heard.js', 'js/timer.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
 ];
 

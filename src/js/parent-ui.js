@@ -2,11 +2,12 @@
 // Logika je v parent.js (čisté funkce s testy); tady jen kreslení a události. Stav katalogu drží app.js.
 import {
   PIN_LENGTH, PIN_KEY, UNLOCK_KEY, UNLOCK_MS, loadPinRecord, makePinRecord, checkPin, randomSalt, stillUnlocked,
-  detectLink, fetchMeta, addLink, setHidden, removeItem, addCategory, renameCategory, setCategoryImage,
+  detectLink, fetchMeta, addLink, setHidden, setStop, removeItem, addCategory, renameCategory, setCategoryImage,
   moveCategory, removeCategory,
 } from './parent.js';
 import { isHeard, isStory, heardItems, unhear, visibleItems } from './heard.js';
 import { SOURCE_NAMES } from './trial.js';
+import { STOP_END, STOP_MINUTES, stopLabel, stopFromChoice } from './timer.js';
 
 const $ = (id) => document.getElementById(id);
 const LAST_CAT_KEY = 'dp.parent.category';
@@ -22,6 +23,17 @@ const el = (tag, props = {}, ...kids) => {
   for (const k of kids) if (k != null) e.append(k);
   return e;
 };
+// Výběr zarážky: bez zarážky, dohrát a konec, N minut (jiný počet minut z katalogu zůstane ve výběru).
+export function stopSelect(value, onPick, { none = true } = {}) {
+  const pick = el('select', { className: 'stop' });
+  pick.setAttribute('aria-label', 'Zarážka');
+  const choices = [...(none ? [null] : []), STOP_END, ...STOP_MINUTES];
+  if (Number.isInteger(value) && !STOP_MINUTES.includes(value)) choices.push(value);
+  for (const c of choices) pick.append(el('option', { value: c === null ? '' : String(c), textContent: stopLabel(c), selected: c === (value ?? null) }));
+  pick.addEventListener('change', () => onPick(stopFromChoice(pick.value)));
+  return pick;
+}
+
 const btn = (text, onClick, cls = '') => {
   const b = el('button', { type: 'button', textContent: text, className: cls });
   b.addEventListener('click', onClick);
@@ -216,6 +228,7 @@ export function createParentUi(deps) {
           pic,
           el('span', { className: 'name', textContent: it.title || it.id }),
           el('span', { className: 'tag', textContent: `${SOURCE_NAMES[it.source]} · ${it.kind === 'story' ? 'příběh' : 'hudba'}${it.hidden ? ' · skrytá' : wasHeard ? ' · slyšená' : ''}` }),
+          stopSelect(it.stop, (stop) => apply(setStop(deps.getCatalog(), it.id, stop))),
           wasHeard
             ? btn('Vrátit dítěti', () => deps.setHeard(unhear(deps.getHeard(), it.id)))
             : btn(it.hidden ? 'Vrátit' : 'Skrýt', () => {

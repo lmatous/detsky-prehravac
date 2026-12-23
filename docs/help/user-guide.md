@@ -44,6 +44,10 @@ v něm odkaz, upravíš kategorie a dlaždice, nastavíš Spotify a najdeš zkou
   dlaždic má štítek „slyšená“: **Vrátit dítěti** ji vrátí, **Skrýt napořád** ji skryje (i pro tablet po uložení).
   **Vrátit všechny slyšené** vrátí všechny najednou. Slyšené se pamatují v zařízení, kde dítě poslouchalo (tablet):
   vracej je tam. Zastavený nebo nedohraný příběh nezmizí.
+- **Zarážka** (výběr u každé dlaždice): **bez zarážky**, **dohrát a konec**, nebo **5–60 min**. Počítá se jen čas,
+  kdy hraje (pauza ne). Po zarážce se přehrávání zastaví a vrátí se dlaždice. Na obrazovce Právě hraje ukazuje žlutý
+  proužek, kolik ze zarážky uběhlo. Obnovení stránky ani nové ťuknutí na tutéž dlaždici odpočet nevynuluje; jiná
+  dlaždice začne svůj. Zarážka je v katalogu: ulož ji do GitHubu, ať platí i na tabletu.
 - **Kategorie**: název (jen pro tebe, dítě vidí obrázek), obrázek (kresba ze seznamu, nebo adresa obrázku https://…),
   pořadí šipkami ↑ ↓, **Přidat kategorii**, smazat jde jen prázdná.
 - **Uložit** (hned pod Přidat odkaz): změny jsou nejdřív **neuložené** (nahoře štítek „neuložené změny“) – dítě je

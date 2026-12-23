@@ -41,6 +41,9 @@ v prohlížeči); bez přihlášení mají dlaždice Spotify zámeček a po ťuk
 Slyšený příběh: doposlechnutá dlaždice druhu příběh zmizí z dětské nabídky (hudba zůstává; konec alba Spotify se pozná
 ze stavu přehrávače); pamatuje se v zařízení, kde dítě poslouchalo. Rodič ji v rodičovském pohledu vrátí dítěti
 (i všechny najednou), nebo skryje napořád.
+Zarážka položky: rodič u dlaždice zvolí N minut (počítá se jen přehrávání) nebo „dohrát a konec“; po zarážce se
+přehrávání zastaví a vrátí se dlaždice. Se zarážkou v minutách ukazuje proužek na obrazovce Právě hraje, kolik z ní
+uběhlo; odpočet přežije obnovení stránky i nové ťuknutí na tutéž dlaždici.
 
 - Dětská obrazovka jen z obrázků: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu.
 - Tři motory přehrávání: vlastní zvuk (prvek audio), YouTube (IFrame Player), Spotify (Web Playback SDK, přihlášení PKCE).

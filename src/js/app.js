@@ -16,6 +16,9 @@ import { screenFor, tapAction, tileImage, progress, mediaInfo } from './player.j
 import { loadDraft, saveDraft, clearDraft } from './parent.js';
 import { createParentUi } from './parent-ui.js';
 import { loadHeard, saveHeard, markHeard, visibleItems } from './heard.js';
+import {
+  normalizeStop, beginSession, tickSession, sessionDue, sessionShare, loadSession, saveSession,
+} from './timer.js';
 
 const $ = (id) => document.getElementById(id);
 const store = window.localStorage;
@@ -32,6 +35,7 @@ let parentUi = null;
 let view = { category: null, page: 0 }; // vybraná kategorie a stránka dlaždic
 let screen = 'tiles'; // co je vidět: dlaždice, Právě hraje (now), video
 let heard = loadHeard(store); // slyšené příběhy na tomto zařízení (dítě je nevidí)
+let session = loadSession(store); // puštěná dlaždice a odpočet její zarážky (přežije obnovení stránky)
 
 // --- Výsledky ---
 function setResult(tileId, field, value) {
@@ -474,7 +478,9 @@ function renderNow() {
 async function tickNow() {
   if (screen !== 'now' || !current) return;
   const { engine } = current;
-  const share = progress(await engine.position(), await engine.duration());
+  // Se zarážkou v minutách ukazuje proužek, kolik z ní uběhlo; jinak kolik je přehráno.
+  const timed = session && session.itemId === current.tile.id ? sessionShare(session) : null;
+  const share = timed !== null ? timed : progress(await engine.position(), await engine.duration());
   $('now-fill').style.width = `${Math.round(share * 1000) / 10}%`;
   $('now').classList.toggle('playing', engine.playing);
 }
@@ -508,8 +514,36 @@ function setHeard(next) {
   if (parentUi) parentUi.render();
 }
 
+// Odpočet zarážky: každou sekundu, počítá se jen přehrávání. Zarážka v minutách dosažená = konec položky.
+// Tady bude měřit i celkový čas na den (detsky-prehravac 012 – celkový čas a Konec).
+function tickTime() {
+  if (!current || !session || session.itemId !== current.tile.id) return;
+  session = tickSession(session, Date.now(), current.engine.playing);
+  saveSession(store, session);
+  if (sessionDue(session)) stopReached();
+}
+setInterval(tickTime, 1000);
+
+function setSession(next) {
+  session = next;
+  saveSession(store, session);
+}
+
+// Zarážka dosažená: přehrávání se zastaví a vrátí se dlaždice; nové ťuknutí začne nový odpočet.
+function stopReached() {
+  setSession(null);
+  stopAll();
+}
+
+// Zarážka dlaždice z katalogu (dlaždice ze zkoušky žádnou nemá).
+function itemStop(tile) {
+  const item = catalog.items.find((it) => it.id === tile.id);
+  return normalizeStop(item ? item.stop : tile.stop);
+}
+
 // Dohráno: dlaždice se vrátí, hraj/pauza zhasne (Spotify po albu sám pokračuje jinou hudbou: zastavit).
 function finished() {
+  if (current && session && session.itemId === current.tile.id) setSession(null);
   if (current) current.engine.stop();
   current = null;
   showScreen('tiles');
@@ -521,6 +555,7 @@ function start(tile) {
   if (tapAction(current && current.tile, tile, current && current.failed) === 'show') { showScreen(screenFor(tile)); return; }
   if (current && current.engine !== engines[tile.source]) current.engine.stop();
   current = { tile, engine: engines[tile.source] };
+  setSession(beginSession(session, { itemId: tile.id, stop: itemStop(tile) }));
   $('now-fill').style.width = '0%';
   setMediaSession(tile);
   showScreen(screenFor(tile));

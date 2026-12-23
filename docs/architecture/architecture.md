@@ -44,6 +44,10 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
 - `src/js/heard.js` – čisté funkce slyšených příběhů: doposlechnutý příběh (`markHeard`, jen druh story), co vidí dítě
   (`visibleItems`: bez skrytých a slyšených), vrácení (`unhear`), záznam v `localStorage` (`dp.heard`). Konec alba Spotify
   pozná `spotifyProgress` v `player.js` (Spotify ho samo nehlásí).
+- `src/js/timer.js` – čisté funkce času: zarážka (`isValidStop`: 'end' nebo 1–240 minut, `stopMs`, `stopLabel`), měřák
+  času přehrávání (`accrue`: počítá jen, když hraje, mezeru po spánku nejvýš 2 minuty) a sezení puštěné dlaždice
+  (`beginSession`, `tickSession`, `sessionDue`, `dp.session`: stejná dlaždice pokračuje v odpočtu). Měřák je základ
+  i pro celkový čas na den. `app.js` měří každou sekundu (`tickTime`).
 - `src/js/trial.js` – čisté funkce: šest zkušebních dlaždic, rozbor odkazů (YouTube, Spotify, RSS), výsledky v `localStorage`.
 - `src/js/pkce.js` – čisté funkce přihlášení Spotify (PKCE): ověřovač, challenge, adresy a těla žádostí, záznam tokenu,
   stav přihlášení (`loginState`: ok, obnovit, přihlásit, nastavit).
@@ -55,14 +59,15 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
 - Tok: rodič uloží katalog (GitHub, `github.js`) → Pages nasadí → tablet při načtení a po 10 minutách nečinnosti stáhne
   `catalog.json?v=<čas>` (bez mezipaměti prohlížeče i Pages; service worker ho drží jednou pod `catalog.json`) →
   dětská obrazovka. Stav poslechu, odpočet a nastavení zařízení jen v `localStorage` prohlížeče.
-- Logika času a plánu půjde do čistých modulů (`js/timer.js`, `js/plan.js`), obrazovky jen kreslí.
+- Logika času a plánu je v čistých modulech (`js/timer.js`, `js/plan.js`), obrazovky jen kreslí. Zarážka dlaždice
+  je v katalogu (pole `stop`), aby ji rodič nastavil z počítače a tablet ji dostal s katalogem.
 
 ## Data
 Aplikace nemá `data/`. V Gitu jen kód, veřejný katalog a vymyšlená testovací data.
 | Kde | Obsah | V Gitu |
 |---|---|---|
 | `src/catalog.json` | katalog: kategorie a dlaždice (veřejný, bez osobních údajů) | ano |
-| `localStorage` prohlížeče | otisk PINu (`dp.parent.pin`), odemčení na 10 minut (`dp.parent.until`), neuložený koncept katalogu (`dp.catalog.draft`), klíč GitHubu (`dp.github.token`, jen na počítači rodiče), Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), slyšené příběhy (`dp.heard`), odpočet, nastavení času | ne |
+| `localStorage` prohlížeče | otisk PINu (`dp.parent.pin`), odemčení na 10 minut (`dp.parent.until`), neuložený koncept katalogu (`dp.catalog.draft`), klíč GitHubu (`dp.github.token`, jen na počítači rodiče), Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), slyšené příběhy (`dp.heard`), odpočet zarážky (`dp.session`), odpočet dne, nastavení času | ne |
 
 ## Logování
 Žádné logy na disk (stránka v prohlížeči); chyby jen do konzole prohlížeče, bez tajemství.

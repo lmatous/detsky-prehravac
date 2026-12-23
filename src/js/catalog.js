@@ -1,5 +1,6 @@
 // Katalog přehrávače: načtení a kontrola jednoho sdíleného souboru (catalog.json).
 // Čisté funkce bez prohlížeče, aby šly zkoušet v Node (node --test).
+import { isValidStop } from './timer.js';
 
 export const SOURCES = ['audio', 'youtube', 'spotify'];
 export const KINDS = ['music', 'story'];
@@ -49,6 +50,7 @@ export function validateCatalog(data) {
     const podcast = it.source === 'audio' && it.url === undefined && it.feed !== undefined;
     if (podcast ? !isHttps(it.feed) : !isHttps(it.url)) errors.push(`položka ${it.id}: odkaz musí začínat https://`);
     if (!imageOf(it.image)) errors.push(`položka ${it.id}: chybí obrázek`);
+    if (it.stop !== undefined && !isValidStop(it.stop)) errors.push(`položka ${it.id}: zarážka je „end“ nebo 1–240 minut`);
   });
   return errors;
 }

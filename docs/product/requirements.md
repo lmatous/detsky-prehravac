@@ -15,7 +15,7 @@ Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`.
 - FR-08: Rodič v rodičovském pohledu mění kategorie (název, obrázek, pořadí), skrývá, vrací a maže dlaždice. Ověření: test (`tests/parent.test.js`).
 - FR-09: Rodičovský pohled uloží katalog do úložiště na GitHubu (přístupový klíč jen v prohlížeči rodiče; změnu jinde mezitím nepřepíše potichu); tablet si změnu načte sám (při načtení a po 10 minutách nečinnosti). Ověření: test (`tests/github.test.js`, podvržená odpověď) a ručně.
 - FR-10: Slyšený příběh (druh story) po doposlechnutí zmizí z dětské nabídky; rodič ho vrátí nebo skryje napořád; hudba zůstává. Ověření: test (`tests/heard.test.js`, konec Spotify `tests/player.test.js`) a ručně.
-- FR-11: Zarážka položky: N minut, nebo „dohrát a konec“. Ověření: test.
+- FR-11: Zarážka položky: N minut přehrávání, nebo „dohrát a konec“; po zarážce se přehrávání zastaví, odpočet přežije obnovení stránky. Ověření: test (`tests/timer.test.js`) a ručně.
 - FR-12: Plán dne: položky v pořadí, každá se zarážkou; po zarážce naskočí další. Ověření: test.
 - FR-13: Celkový čas na den; zbývající čas ukazují puntíky; odpočet přežije obnovení stránky. Ověření: test.
 - FR-14: Minutu před koncem času přesýpací hodiny („Ještě chvilka“), pak ztišení a obrazovka Konec, kterou odemkne jen PIN rodiče. Ověření: test a ručně.

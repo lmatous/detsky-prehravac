@@ -202,6 +202,15 @@ export function setHidden(catalog, id, hidden) {
   return done(next);
 }
 
+// Zarážka dlaždice: 'end' = dohrát a konec, číslo = minuty; null = bez zarážky.
+export function setStop(catalog, id, stop) {
+  const next = clone(catalog);
+  const it = next.items.find((i) => i.id === id);
+  if (!it) return { ok: false, catalog: null, errors: [`dlaždice ${id} není v katalogu`] };
+  if (stop === null || stop === undefined) delete it.stop; else it.stop = stop;
+  return done(next);
+}
+
 export function removeItem(catalog, id) {
   const next = clone(catalog);
   next.items = next.items.filter((i) => i.id !== id);
