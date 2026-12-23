@@ -25,24 +25,39 @@ body {
   min-height: 100dvh;
 }
 
-/* --- Místo pro rodiče --- */
+/* --- Rodičovský pohled: přes celou obrazovku, za PINem --- */
 .parent {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
   background: var(--panel);
-  border-bottom: 3px solid var(--accent);
   font-size: 17px;
   line-height: 1.4;
   user-select: text;
 }
-.parent summary {
+.parent[hidden] { display: none; }
+.parent-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 8px 14px;
-  cursor: pointer;
+  border-bottom: 3px solid var(--accent);
 }
+.parent-head strong { font-size: 19px; }
+.parent-head #parent-close { margin-left: auto; }
+.draft-line { background: #fff3c4; border-radius: 6px; padding: 2px 8px; font-size: 15px; }
 .parent-title { font-weight: 700; }
 .parent-body {
-  padding: 4px 14px 14px;
-  max-height: 70dvh;
+  flex: 1;
   overflow: auto;
+  padding: 6px 14px 24px;
 }
+.parent-body[hidden], .pin[hidden] { display: none; }
+.box { border: 1px solid #e6dcc4; border-radius: 10px; margin: 10px 0; padding: 8px 12px 12px; }
+.box legend { font-weight: 700; padding: 0 4px; }
+.trial summary { cursor: pointer; padding: 4px 0; }
 .notice {
   background: #fff3c4;
   border-left: 5px solid #f9a825;
@@ -57,15 +72,61 @@ body {
 .results tr.st-nehraje td:nth-child(3),
 .results tr.st-chyba td:nth-child(3) { color: #b3261e; font-weight: 700; }
 .results button { margin: 2px 4px 2px 0; font-size: 14px; padding: 4px 8px; }
-.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
 .parent button { font-size: 16px; padding: 8px 12px; border-radius: 8px; border: 1px solid #c9b98f; background: #fffdf5; color: var(--fg); }
 .parent button.primary { background: #1db954; border-color: #168d40; color: #fff; font-weight: 700; }
-.spotify { border: 1px solid #e6dcc4; border-radius: 10px; margin-top: 10px; }
-.spotify input { font-size: 16px; padding: 6px 8px; width: min(100%, 26em); font-family: ui-monospace, monospace; }
+.parent button.on { background: var(--accent); border-color: #c9a400; font-weight: 700; }
+.parent button:disabled { opacity: .45; }
+.parent input, .parent select { font-size: 16px; padding: 6px 8px; border: 1px solid #c9b98f; border-radius: 6px; }
+.spotify input { width: min(100%, 26em); font-family: ui-monospace, monospace; }
 .spotify code { user-select: all; background: #f4efe2; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
 .hint { color: #6b5b3e; font-size: 15px; }
 
-.parent[hidden] { display: none; }
+/* PIN: velká tlačítka s číslicemi */
+.pin { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px; overflow: auto; }
+.pin-title { font-size: 22px; font-weight: 700; margin: 0; }
+.pin-dots { display: flex; gap: 14px; height: 22px; }
+.pin-dots span { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #c9b98f; }
+.pin-dots span.full { background: var(--fg); border-color: var(--fg); }
+.pin.wrong .pin-dots { animation: nope .5s; }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 84px); gap: 12px; }
+.parent .pin-pad button { height: 84px; font-size: 32px; border-radius: 50%; padding: 0; }
+.pin .hint { max-width: 32em; text-align: center; }
+
+/* Přidat odkaz: vložit → obrázek a název se dotáhnou → kategorie, druh → Přidat */
+.add #add-url { width: 100%; font-size: 18px; padding: 10px; }
+.add-form { display: flex; gap: 14px; margin-top: 10px; align-items: flex-start; }
+.add-form[hidden] { display: none; }
+.add-fields { flex: 1; min-width: 0; }
+.add-fields label input { width: min(100%, 30em); }
+.mini {
+  flex: none;
+  display: inline-block;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--tile, #ffa726);
+  color: var(--tile, #ffa726);
+  padding: 6px;
+  overflow: hidden;
+  vertical-align: middle;
+}
+.mini.big { width: 120px; height: 120px; border-radius: 22px; padding: 16px; }
+.mini svg { width: 100%; height: 100%; }
+.mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.parent .catpick { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; }
+.parent .catpick .mini { width: 34px; height: 34px; padding: 4px; border-radius: 8px; }
+
+/* Seznamy dlaždic a kategorií */
+.ed-group { margin: 6px 0 12px; }
+.ed-group h3 { font-size: 16px; margin: 6px 0; display: flex; align-items: center; gap: 8px; }
+.ed-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; border-bottom: 1px solid #f0e8d4; flex-wrap: wrap; }
+.ed-row .name { flex: 1; min-width: 10em; }
+.ed-row.off .name, .ed-row.off .mini { opacity: .45; }
+.ed-row .tag { font-size: 14px; color: #6b5b3e; }
+.ed-row input.cat-title { flex: 1; min-width: 10em; }
+.ed-row .cat-url { width: 14em; }
 
 /* --- Dětská obrazovka Velké dlaždice: jen obrázky, cíle dotyku aspoň 120 CSS px, bez posouvání stránky --- */
 body { height: 100dvh; overflow: hidden; }
@@ -214,14 +275,13 @@ body { height: 100dvh; overflow: hidden; }
 .stage iframe, #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .shield { position: absolute; inset: 0; z-index: 2; }
 
-/* Zámek v rohu: jen pro rodiče (podržet), malý a nenápadný */
+/* Zámek pro rodiče: malý a nenápadný v pravém dolním rohu vedle ovládání, mimo dlaždice (podržet asi 3 s) */
 .lock {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  z-index: 3;
+  flex: none;
+  align-self: flex-end;
   width: 52px;
   height: 52px;
+  margin-left: 4px;
   border: none;
   border-radius: 50%;
   background: #bcaaa4;
@@ -230,7 +290,7 @@ body { height: 100dvh; overflow: hidden; }
   opacity: .5;
 }
 .lock svg { width: 100%; height: 100%; }
-.lock.holding { opacity: 1; animation: hold 1.5s linear; }
+.lock.holding { opacity: 1; animation: hold 3s linear; }
 @keyframes hold { from { box-shadow: 0 0 0 0 var(--accent); } to { box-shadow: 0 0 0 14px var(--accent); } }
 
 /* Dole hraj/pauza a další, po stranách šipky stránek */

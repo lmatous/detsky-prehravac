@@ -11,24 +11,68 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Místo pro rodiče: výsledek zkoušky, chyby katalogu a nastavení Spotify. Otevře se podržením zámku v rohu. -->
-  <details id="parent" class="parent" hidden>
-    <summary><span class="parent-title">Zkouška</span> <span id="summary-line"></span></summary>
-    <div class="parent-body">
+  <!-- Rodičovský pohled: otevře se podržením zámku v rohu (asi 3 s) a PINem. Přes celou obrazovku, děti ho nevidí. -->
+  <section id="parent" class="parent" hidden aria-label="Pro rodiče">
+    <div class="parent-head">
+      <strong>Pro rodiče</strong>
+      <span id="draft-line" class="draft-line" hidden>neuložené změny</span>
+      <button type="button" id="parent-close">Zavřít pro děti</button>
+    </div>
+
+    <!-- PIN: číslice velkými tlačítky; poprvé se PIN nastaví. V prohlížeči zůstane jen otisk. -->
+    <div id="pin" class="pin">
+      <p id="pin-title" class="pin-title">Zadej PIN</p>
+      <div id="pin-dots" class="pin-dots" aria-live="polite"></div>
+      <div id="pin-pad" class="pin-pad"></div>
+      <p class="hint">Zapomenutý PIN: v Chrome Nastavení → Nastavení webu → tato stránka → Vymazat data (smaže i přihlášení a neuložené změny).</p>
+    </div>
+
+    <div id="parent-body" class="parent-body" hidden>
       <p id="catalog-notice" class="notice" role="alert" hidden></p>
       <p id="notice" class="notice" role="status" hidden></p>
-      <table class="results">
-        <thead><tr><th>Dlaždice</th><th>Motor</th><th>Hraje?</th><th>Zhasnutá obrazovka</th><th>Ručně</th></tr></thead>
-        <tbody id="results"></tbody>
-      </table>
-      <p class="hint">Hraje se zvuk? Zhasni tablet tlačítkem na 30 s a zase rozsviť: sloupec „Zhasnutá obrazovka“ se vyplní sám.</p>
-      <div class="row">
-        <button type="button" id="copy">Kopírovat výsledek</button>
-        <button type="button" id="reset">Smazat výsledky</button>
-        <button type="button" id="stop">Zastavit přehrávání</button>
-        <button type="button" id="parent-close">Zavřít pro děti</button>
-      </div>
-      <fieldset class="spotify">
+
+      <fieldset class="box add">
+        <legend>Přidat odkaz</legend>
+        <input id="add-url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+          placeholder="Vlož odkaz: YouTube, Spotify, MP3 nebo podcast (RSS)">
+        <p id="add-msg" class="hint" hidden></p>
+        <div id="add-form" class="add-form" hidden>
+          <span id="add-art" class="mini big"></span>
+          <div class="add-fields">
+            <label>Název <input id="add-title" autocomplete="off" maxlength="80"></label>
+            <div class="row" id="add-cats" role="group" aria-label="Kategorie"></div>
+            <div class="row" role="group" aria-label="Druh">
+              <button type="button" class="kind" data-kind="music">Hudba (zůstává)</button>
+              <button type="button" class="kind" data-kind="story">Příběh (po poslechu zmizí)</button>
+            </div>
+            <button type="button" id="add-go" class="primary">Přidat dlaždici</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>Dlaždice</legend>
+        <div id="ed-items"></div>
+      </fieldset>
+
+      <fieldset class="box">
+        <legend>Kategorie</legend>
+        <div id="ed-cats"></div>
+        <div class="row">
+          <input id="cat-new" autocomplete="off" maxlength="40" placeholder="Název nové kategorie (dítě ho nevidí)">
+          <button type="button" id="cat-add">Přidat kategorii</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="box" id="save-box">
+        <legend>Uložit</legend>
+        <p id="draft-status">Žádné neuložené změny.</p>
+        <div class="row">
+          <button type="button" id="draft-drop">Zahodit neuložené změny</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="box spotify">
         <legend>Spotify</legend>
         <p>Stav: <strong id="sp-status">nepřihlášeno</strong></p>
         <label>Client ID <input id="sp-client" autocomplete="off" spellcheck="false" inputmode="latin" maxlength="40" placeholder="32 znaků ze Spotify pro vývojáře"></label>
@@ -40,8 +84,22 @@
         </div>
         <p class="hint">Client ID a přihlášení zůstanou jen v tomto prohlížeči, nikam se neposílají ani neukládají do souboru.</p>
       </fieldset>
+
+      <details class="box trial">
+        <summary><span class="parent-title">Zkouška</span> <span id="summary-line"></span></summary>
+        <table class="results">
+          <thead><tr><th>Dlaždice</th><th>Motor</th><th>Hraje?</th><th>Zhasnutá obrazovka</th><th>Ručně</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+        <p class="hint">Hraje se zvuk? Zhasni tablet tlačítkem na 30 s a zase rozsviť: sloupec „Zhasnutá obrazovka“ se vyplní sám.</p>
+        <div class="row">
+          <button type="button" id="copy">Kopírovat výsledek</button>
+          <button type="button" id="reset">Smazat výsledky</button>
+          <button type="button" id="stop">Zastavit přehrávání</button>
+        </div>
+      </details>
     </div>
-  </details>
+  </section>
 
   <!-- Dětská obrazovka Velké dlaždice: jen obrázky, žádný text nutný k ovládání. -->
   <main id="app" class="kids" aria-label="Dětský přehrávač">
@@ -59,7 +117,6 @@
         <div id="shield" class="shield"></div>
       </div>
     </section>
-    <button type="button" id="lock" class="lock" aria-label="Pro rodiče: podrž"></button>
   </main>
 
   <nav class="controls" aria-label="Ovládání">
@@ -67,6 +124,8 @@
     <button type="button" id="toggle" class="ctl" aria-label="Hraj nebo pauza"></button>
     <button type="button" id="next" class="ctl" aria-label="Další"></button>
     <button type="button" id="page-next" class="ctl page" aria-label="Další dlaždice"></button>
+    <!-- Zámek pro rodiče: v pravém dolním rohu vedle ovládání, ne přes dlaždice; podržet asi 3 s. -->
+    <button type="button" id="lock" class="lock" aria-label="Pro rodiče: podrž"></button>
   </nav>
 
   <script type="module" src="js/app.js"></script>

@@ -67,7 +67,7 @@ test('rozpoznání odkazu: YouTube, Spotify, MP3, RSS, neznámý', () => {
 test('název a obrázek: adresy oEmbed a rozbor odpovědí', () => {
   const yt = detectLink('https://www.youtube.com/watch?v=AbCdEfGhIjK');
   assert.match(metaUrl(yt), /^https:\/\/www\.youtube\.com\/oembed\?format=json&url=https%3A%2F%2Fwww\.youtube\.com/);
-  const m = metaFrom(yt, { title: 'Písnička o slonovi', author_name: 'Kanál pro děti', thumbnail_url: 'https://i.ytimg.com/vi/AbCdEfGhIjK/hqdefault.jpg' });
+  const m = metaFrom(yt, { title: 'Písnička o slonovi | Pro děti | Kanál', author_name: 'Kanál pro děti', thumbnail_url: 'https://i.ytimg.com/vi/AbCdEfGhIjK/hqdefault.jpg' });
   assert.deepEqual(m, { title: 'Písnička o slonovi', note: 'Kanál pro děti', image: 'https://i.ytimg.com/vi/AbCdEfGhIjK/mqdefault.jpg' });
 
   const sp = detectLink('https://open.spotify.com/playlist/1234567890abcdefghijkl');

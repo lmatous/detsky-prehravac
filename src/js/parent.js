@@ -125,6 +125,8 @@ export function metaFrom(link, body) {
     if (m.title) out.title = m.title;
     if (m.image) out.image = m.image;
   }
+  // YouTube: název bývá „Píseň | Kanál | Pro děti“ – stačí první část.
+  if (link.source === 'youtube' && out.title.includes(' | ')) out.title = out.title.split(' | ')[0].trim() || out.title;
   out.title = out.title.slice(0, 80);
   out.note = out.note.slice(0, 80);
   return out;

@@ -1,5 +1,5 @@
 // Vstup stránky: dětská obrazovka Velké dlaždice (kategorie a dlaždice z katalogu, hraj/pauza, další, zámek)
-// a místo pro rodiče za zámkem: zkouška šesti dlaždic (výsledky v localStorage), chyby katalogu, nastavení Spotify.
+// a rodičovský pohled za zámkem a PINem: úpravy katalogu (parent-ui.js), nastavení Spotify, zkouška šesti dlaždic.
 import { TRIAL_TILES, SOURCE_NAMES, loadResults, saveResults, recordResult, summarize, resultText, isTrialTile } from './trial.js';
 import { CATALOG_URL, LAST_KEY, chooseCatalog, imageOf, categoryItems } from './catalog.js';
 import {
@@ -12,12 +12,17 @@ import { ICONS, BADGES, iconSvg } from './icons.js';
 import { resultDetail } from './playing.js';
 import { initialView, selectCategory, turnPage, pageItems, pageCount, nextItem } from './kids.js';
 import { screenFor, tapAction, tileImage, progress, mediaInfo } from './player.js';
+import { loadDraft, saveDraft, clearDraft } from './parent.js';
+import { createParentUi } from './parent-ui.js';
 
 const $ = (id) => document.getElementById(id);
 const store = window.localStorage;
 let results = loadResults(store);
 let current = null; // { tile, engine, failed }
-let catalog = { version: 1, categories: [], items: [] };
+let catalog = { version: 1, categories: [], items: [] }; // co vidí dítě: koncept rodiče, jinak soubor
+let fileCatalog = catalog; // katalog ze souboru (nebo poslední dobrý)
+let draft = null; // { base, catalog }: neuložené změny rodiče v tomto prohlížeči
+let parentUi = null;
 let view = { category: null, page: 0 }; // vybraná kategorie a stránka dlaždic
 let screen = 'tiles'; // co je vidět: dlaždice, Právě hraje (now), video
 
@@ -244,12 +249,44 @@ async function loadCatalog() {
   } catch { text = null; }
   const pick = chooseCatalog(text, store.getItem(LAST_KEY));
   if (pick.source === 'file') store.setItem(LAST_KEY, text);
-  catalog = pick.catalog;
+  fileCatalog = pick.catalog;
+  draft = loadDraft(store);
+  catalog = draft ? draft.catalog : fileCatalog;
   if (pick.errors.length) {
     const how = pick.source === 'last' ? 'dětská část jede s posledním dobrým katalogem' : 'dětská část je zatím prázdná';
     catalogNotice(`Katalog: ${pick.errors.slice(0, 5).join('; ')}${pick.errors.length > 5 ? ' …' : ''} – ${how}.`);
   }
   view = initialView(catalog, view);
+}
+
+// Změna z rodičovského pohledu: drží se jako koncept v prohlížeči a dítě ji hned vidí na tomto zařízení.
+function setCatalog(next) {
+  draft = { base: draft ? draft.base : null, catalog: next };
+  saveDraft(store, draft);
+  showCatalog(next);
+}
+
+function dropDraft() {
+  clearDraft(store);
+  draft = null;
+  showCatalog(fileCatalog);
+}
+
+function showCatalog(next) {
+  catalog = next;
+  view = initialView(catalog, view);
+  renderCategories();
+  renderTiles();
+  renderDraft();
+  if (parentUi) parentUi.render();
+}
+
+function renderDraft() {
+  $('draft-line').hidden = !draft;
+  $('draft-status').textContent = draft
+    ? 'Neuložené změny: zatím jen v tomto prohlížeči (dítě je vidí jen tady).'
+    : 'Žádné neuložené změny.';
+  $('draft-drop').disabled = !draft;
 }
 
 function catalogNotice(text) {
@@ -395,15 +432,13 @@ function playNext() {
   if (next) start(next);
 }
 
-// --- Zámek v rohu: podržet 1,5 s = místo pro rodiče (PIN přidá rodičovský pohled) ---
-const HOLD_MS = 1500;
+// --- Zámek v rohu: podržet asi 3 s = rodičovský pohled (PIN) ---
+const HOLD_MS = 3000;
 function showParent() {
-  $('parent').hidden = false;
-  $('parent').open = true;
+  parentUi.open();
 }
 function hideParent() {
-  $('parent').open = false;
-  $('parent').hidden = true;
+  parentUi.close();
 }
 function setupLock() {
   const lock = $('lock');
@@ -471,8 +506,25 @@ function setupScreenOff() {
   });
 }
 
+function setupParent() {
+  parentUi = createParentUi({
+    store,
+    picture,
+    getCatalog: () => catalog,
+    getCategory: () => view.category,
+    setCatalog,
+    notice,
+    onUnlock: () => { renderDraft(); renderResults(); },
+  });
+  $('draft-drop').addEventListener('click', () => {
+    if (confirm('Zahodit neuložené změny katalogu v tomto prohlížeči?')) { dropDraft(); notice('Neuložené změny zahozené.'); }
+  });
+}
+
 async function startApp() {
+  setupParent();
   await loadCatalog();
+  renderDraft();
   renderCategories();
   renderTiles();
   setupControls();

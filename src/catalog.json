@@ -1,9 +1,9 @@
 {
   "version": 1,
   "categories": [
-    { "id": "pohadky", "image": "icon:cat-stories", "color": "#7e57c2" },
-    { "id": "videa", "image": "icon:cat-videos", "color": "#ef5350" },
-    { "id": "pisnicky", "image": "icon:cat-music", "color": "#66bb6a" }
+    { "id": "pohadky", "title": "Pohádky", "image": "icon:cat-stories", "color": "#7e57c2" },
+    { "id": "videa", "title": "Videa", "image": "icon:cat-videos", "color": "#ef5350" },
+    { "id": "pisnicky", "title": "Písničky", "image": "icon:cat-music", "color": "#66bb6a" }
   ],
   "items": [
     {
