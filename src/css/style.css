@@ -1,0 +1,20 @@
+/* Dětský přehrávač – výchozí světlý vzhled. Večerní vzhled přidá vlastní položka backlogu. */
+:root {
+  --bg: #fff8e1;
+  --fg: #3a2e1f;
+  --accent: #ffd23f;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, sans-serif;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+#app {
+  min-height: 100%;
+}

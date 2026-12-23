@@ -1,0 +1,12 @@
+{
+  "name": "Dětský přehrávač",
+  "short_name": "Přehrávač",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#fff8e1",
+  "theme_color": "#ffd23f",
+  "icons": []
+}

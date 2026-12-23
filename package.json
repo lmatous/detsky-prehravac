@@ -1,0 +1,9 @@
+{
+  "name": "detsky-prehravac",
+  "private": true,
+  "type": "module",
+  "description": "Obrázkový přehrávač pro děti, statická stránka bez buildu; package.json jen kvůli ES modulům v testech (node --test).",
+  "scripts": {
+    "test": "bash tools/dev/test.sh"
+  }
+}
