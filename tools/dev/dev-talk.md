@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.43.0 (docs/help/dev-talk.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.45.0 (docs/help/dev-talk.md) – neupravuj. -->
 # Jak mluvíš s uživatelem
 ## 1. Obecně
 - **STRIKTNÍ PRAVIDLO č. 1 – číslo položky nikdy samo.** Položka vždy `<aplikace> NNN – <2–4 slova, o co jde>`,
@@ -88,6 +88,8 @@ jako živý přehled, Ctrl+Shift+V).
 - Fáze položky jsou pevné: **rozbor · úprava N/M · testy · kontrola** (kontrola = `dev-owner`); úpravu si
   `dev-worker` dělí na 2–6 částí (oddíl 3). Běžící a čekající položka je rozbalená, hotová a nezačatá na jeden
   řádek; běžící smí být na jednom řádku (`✔ rozbor · ▶ úprava 2/5 · …`), je-li tabule dlouhá.
+- Dávka (víc položek jedním agentem, dohoda D34) má v tabuli řádek `▶ <aplikace> NNN – název` za každou rozdělanou
+  položku, ne jen název dávky (`dev-lifecycle` 227 – položky dávky v Tabuli).
 - **Tvůj krok** je fáze uvnitř položky se značkou `⏸`: co přesně (kde → co → odkaz nebo text k vložení)
   a `pak:` co bude dál. Položka s `⏸` čeká, ostatní běží dál (silent kvůli tomu nezastaví běh).
 - **Potvrzení:** napíšeš `hotovo` (nebo `hotovo <aplikace> NNN`) v okně běhu nebo v projektu v Claude AI; zapíše
@@ -202,6 +204,11 @@ Další krok: `Průvodce`
   a „napiš Průvodce“.
 - **POTOM** = rozhodnutí a vyzkoušení. **MŮŽE POČKAT** = zbytek. Prázdný oddíl se vynechá.
 - **Další krok** = jediná věc, kterou jde spustit hned, jako příkaz k vložení; nabídka, ne otázka.
+- **Čekající položka** `- [?]` (`dev-lifecycle` 229 – spěch u čekající položky; tvar `dev-formats.md`, oddíl 1): kdo ji nechává
+  čekat (běh, `dev-add`, projekt v Claude AI), připíše `· zásah: <Schválit | Rozhodnout | Dodat | Udělat | Vyzkoušet | Doplnit zadání>
+  · spěch: <blokuje | RRRR-MM-DD | jiný> · kde: <místo> · vlož: „<přesný text k vložení>“ · pak: <co bude dál> · krok: <kolik to zabere>`,
+  vždy jedna věta kde → co; bez spěchu = až budeš chtít. Ve Stavu, Menu, zprávě běhu i balíku ke schválení stejné slovo
+  zásahu na začátku kroku („Dodat: <aplikace> NNN – název · kde → vlož · pak“), spěch blokuje = NUTNÉ TEĎ, s datem = POTOM, jinak MŮŽE POČKAT.
 - **Krok v průvodci** (`dev-resolve`), jeden krok jednou zprávou:
   ```
   Krok N z M · <aplikace> NNN

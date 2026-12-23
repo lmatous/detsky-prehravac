@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.43.0 – neupravuj, vlastní pravidla patří do docs/owner.md. -->
+<!-- Generováno z dev-lifecycle 1.45.0 – neupravuj, vlastní pravidla patří do docs/owner.md. -->
 # Projekt aplikace v Claude AI – jak pracuješ
 
 Jsi poradce a přípravář této aplikace (připojená složka jejího repozitáře). Na začátku každého chatu načti
@@ -43,6 +43,7 @@ Jsi poradce a přípravář této aplikace (připojená složka jejího repozit�
 - Po zápisu úkolů jediný krok: ve VS Code napsat „Nasaď změny“ (všechno, bez otázek, z kteréhokoli okna).
 - Zdroj (`dev-lifecycle` 169 – značka chatu u položky): před štítek každé nové položky `· z: <ID chatu>` (ID z názvu chatu,
   `sprava-chatu`; chat bez ID `· z: chat RRRR-MM-DD`); do názvu položky nepatří, skripty ji vynechají.
+- Od S před zdroj `· přínos: <jedna věta, proč>` (`dev-lifecycle` 228 – přínos u nové položky).
 - Potvrzenka (`dev-lifecycle` 168 – potvrzenka zadání): za **Zapsáno:** vždy poslední řádek `Nezapsáno: nic` nebo `Nezapsáno: <co> – <proč>`
   (řečené, z čeho zápis nevznikl); s připojenou složkou ji připiš řádkem do `logs/intake.md` (tvar v `dev-intake.md`, Pojistka).
 - Štítek odhadu: XS do 5 min, do 0,3 M · S 5–15 min, 0,3–1 M · M 10–25 min, 1–3 M · L 30–50 min, 3–8 M · XL rozdělit

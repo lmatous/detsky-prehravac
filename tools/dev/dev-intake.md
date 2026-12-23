@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.43.0 (docs/help/dev-intake.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.45.0 (docs/help/dev-intake.md) – neupravuj. -->
 # Co kam
 ## Klíč
 | Co v textu je | Kam |
@@ -96,6 +96,11 @@ Nezapsáno: nic
   z čeho zápis nevznikl (dotaz, už zapsané, zamítnuté, nejde zapsat).
 - Každá nová položka nese zdroj před štítkem: `· z: <ID chatu>` (projekt v Claude AI; bez ID `· z: chat RRRR-MM-DD`) nebo
   `· z: VS Code RRRR-MM-DD` (`dev-add`); skripty ho do názvu nedávají (`dev-lifecycle` 169 – značka chatu u položky).
+- Od stupně S nese nová položka před zdrojem i `· přínos: <jedna věta, proč se dělá>` (co uživateli přinese, ne jak; XS bez něj;
+  `dev-add` i projekt v Claude AI; `dev-lifecycle` 228 – přínos u nové položky).
+- Položka, která čeká na uživatele (`- [?]`), nese za textem `· zásah: <Schválit | Rozhodnout | Dodat | Udělat | Vyzkoušet | Doplnit zadání>
+  · spěch: <blokuje | RRRR-MM-DD | jiný> · kde: <místo> · vlož: „<přesný text k vložení>“ · pak: <co bude dál> · krok: <kolik to zabere>`
+  (bez spěchu = až bude chtít; jedna věta kde → co; tvar `dev-formats.md`, oddíl 1; `dev-lifecycle` 229 – spěch u čekající položky).
 - Hlídání cíle (`dev-lifecycle` 124 – byznys oddělení: posouzení aplikací): u nové položky od M připiš pod ni do Zapsáno jeden
   řádek `Cíl: přispívá k <cíl>` nebo `⚠ mimo cíle aplikace – <proč>` podle oddílu „Cíle a přínos“ v `docs/product/product.md`;
   neptej se, neblokuj, jen ukaž. XS a S nic; aplikace bez cílů `Cíl: cíle nejsou zapsané (Posuď <aplikace>)`.
