@@ -1,5 +1,5 @@
 # Dětský přehrávač – návod pro rodiče
-Version: 0.2.1
+Version: 0.3.0
 Updated: 2026-12-23
 
 Hotová je dětská obrazovka Velké dlaždice s obsahem z katalogu a za zámkem zkouška šesti dlaždic
