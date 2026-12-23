@@ -19,7 +19,7 @@ Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až de
 ## Položky
 - [x] 017 starý text chyby — commit cf943f7 · přineslo: u hrající dlaždice zmizí starý text chyby, u Spotify je vidět píseň a album · vyzkoušej: pusť dlaždici Spotify, v pruhu Zkouška u „hraje“ je název písně a alba
 - [x] 002 katalog a kategorie — commit b92ac39 · přineslo: kategorie a dlaždice ze souboru katalogu, chybný katalog nezastaví dětskou část · vyzkoušej: ťukni vlevo na knihu, televizi a kytaru – pokaždé jiné dlaždice
-- [x] 003 dětská obrazovka Velké dlaždice — commit df2c54c · přineslo: kategorie vlevo, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu, žádný text · vyzkoušej: podrž zámek vpravo nahoře asi dvě sekundy – otevře se pruh Zkouška
+- [x] 003 dětská obrazovka Velké dlaždice — commit df2c54c · přineslo: kategorie vlevo, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu, žádný text · vyzkoušej: dlaždice velké, bez textu; zámek je vpravo dole (podržet asi tři sekundy, pak PIN)
 - [x] 004 motor vlastní zvuk — commit 272320f · přineslo: pohádky a MP3 s obrazovkou Právě hraje, pauza i ze zamčené obrazovky · vyzkoušej: pusť pohádku s měsícem, ťukni na velký obrázek, zhasni tablet a pusť ji tlačítkem na zamčené obrazovce
 - [x] 005 motor YouTube — commit f6452b2 · přineslo: video ve stránce pod štítem, z videa se nedá odejít · vyzkoušej: pusť hvězdu, ťukni doprostřed videa i do rohů – YouTube se neotevře
 - [x] 006 motor Spotify — commit bd65788 · přineslo: alba a playlisty Spotify ve stránce, bez přihlášení zámeček na dlaždici · vyzkoušej: v kategorii s kytarou pusť obě alba; se zámečkem podrž zámek v rohu a ťukni Přihlásit ke Spotify
@@ -48,6 +48,7 @@ Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až de
 - 13:21 vydání v0.5.0 (průběžné)
 - 13:21 dávka čas a vzhled hotová: detsky-prehravac 012 – celkový čas a Konec, detsky-prehravac 013 – večerní vzhled (testy prošly, audit shoda; ztišení se skutečným zvukem ověří tablet)
 - čas: 012+013 · odhad M+S · skutečně 15 min · selftest ano
+- 13:21 přejímka dev-owner: přijato s výhradou (zastaralý popis zámku v záznamu běhu – opraveno)
 
 ## Oznámení
 
