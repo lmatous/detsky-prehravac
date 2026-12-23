@@ -1,7 +1,7 @@
 # detsky-prehravac – index
 
 <!-- Píše tools/index.sh (`dev-lifecycle` 172 – společný index aplikace), obnovuje ho vydání; ručně neupravuj. -->
-Mapa aplikace pro Clauda i pro tebe: čti ji místo procházení souborů. Verze 0.2.0.
+Mapa aplikace pro Clauda i pro tebe: čti ji místo procházení souborů. Verze 0.2.1.
 
 ## Co to je
 Druh: aplikace Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md` (návrh z chatu 2026-12-23, platná verze nahoře).
@@ -11,7 +11,7 @@ Druh: aplikace Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac
 - Co aplikace je a umí: `docs/product/product.md`, `docs/product/requirements.md`
 - Pravidla: `CLAUDE.md`, `docs/owner.md`
 - Stavba a rozhodnutí: `docs/architecture/architecture.md`, `docs/decisions-log.md`
-- Běhy: `docs/run.md`
+- Běhy: `docs/runs/`
 - Nápověda: `README.md`, `docs/help/`
 - Testy a nastavení: `tools/dev/dev.conf`, `tests/`
 - Verze a změny: `VERSION`, `CHANGELOG.md`
@@ -29,14 +29,15 @@ Druh: aplikace Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac
 - `.github/` – nastavení GitHubu · souborů: 1
   - podsložky: `workflows/`
 - `docs/` – dokumenty: zadání, produkt, pravidla, běhy, rozbory · souborů: 14
-  - podsložky: `architecture/`, `help/`, `product/`, `specs/`
+  - podsložky: `architecture/`, `help/`, `product/`, `runs/`, `specs/`
 - `src/` – zdrojový kód · souborů: 15
   - podsložky: `css/`, `icons/`, `js/`
   - `catalog.json`
   - `index.html` – Dětský přehrávač
   - `manifest.webmanifest`
   - `sw.js` – Service worker: instalace na plochu a otevření stránky i bez internetu.
-- `tests/` – testy · souborů: 4
+- `tests/` – testy · souborů: 5
+  - podsložky: `data/`
   - `catalog.test.js` – Zkoušky katalogu: node --test (bez knihoven). Data jsou vymyšlená.
   - `pkce.test.js` – Zkoušky pomocných funkcí přihlášení PKCE: node --test (bez knihoven). Data jsou vymyšlená.
   - `pwa.test.js` – Zkoušky instalace na plochu: manifest, ikony a soubory service workeru existují. node --test, bez knihoven.
