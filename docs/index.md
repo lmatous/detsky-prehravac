@@ -1,7 +1,7 @@
 # detsky-prehravac – index
 
 <!-- Píše tools/index.sh (`dev-lifecycle` 172 – společný index aplikace), obnovuje ho vydání; ručně neupravuj. -->
-Mapa aplikace pro Clauda i pro tebe: čti ji místo procházení souborů. Verze 0.5.0.
+Mapa aplikace pro Clauda i pro tebe: čti ji místo procházení souborů. Verze 0.6.0.
 
 ## Co to je
 Druh: aplikace Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md` (návrh z chatu 2026-12-23, platná verze nahoře).

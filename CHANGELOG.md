@@ -4,6 +4,10 @@ Formát: Keep a Changelog. Čísla verzí: Semantic Versioning (MAJOR.MINOR.PATC
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-23
+### Added
+- večerní vzhled – od hodiny, kterou rodič zvolí v části Čas (výchozí 19:00), je dětská obrazovka sama tmavá a klidnější, ráno v 6:00 zase světlá (013)
+- celkový čas a Konec – rodič zvolí čas na den, dítě vidí zbývající čas jako puntíky, minutu předem přesýpací hodiny „Ještě chvilka“, pak se zvuk ztiší a ukáže se obrazovka Konec, kterou zavře jen PIN rodiče s přidaným časem; odpočet přežije obnovení stránky a další den začne znovu (012)
 ## [0.5.0] - 2026-12-23
 ### Added
 - plán dne – rodič seřadí dlaždice se zarážkami a vidí, kolik minut plán zabere; dítě ho najde vlevo jako první obrázek, po zarážce nebo dohrání jedné naskočí další, po poslední se přehrávání zastaví; Spustit plán teď z rodičovského pohledu (011)
