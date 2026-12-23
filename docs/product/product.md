@@ -27,6 +27,9 @@ Rodičovský pohled za PINem (přes celou obrazovku): vložený odkaz YouTube, S
 a obrázek sám (oEmbed YouTube a Spotify, obrázek kanálu z RSS) a s volbou kategorie a druhu přidá dlaždici; dlaždice
 skrýt, vrátit, smazat; kategorie přidat, přejmenovat, obrázek, pořadí, smazat prázdnou. Změny se drží v prohlížeči
 jako neuložený koncept (dítě je hned vidí na tomto zařízení); v rodičovském pohledu je i nastavení Spotify a zkouška.
+Uložení do GitHubu: tlačítko Uložit do GitHubu zapíše `src/catalog.json` přes rozhraní GitHubu (klíč jemně omezený na
+repozitář, jen v prohlížeči rodiče); změnil-li se soubor mezitím jinde, nic nepřepíše a nabídne uložit přes novou verzi,
+nebo ji vzít. Tablet stáhne katalog bez mezipaměti při načtení a po 10 minutách nečinnosti.
 Katalog a kategorie: stránka čte kategorie a dlaždice z `src/catalog.json` (zatím tři kategorie se šesti
 zkušebními dlaždicemi a zástupnými obrázky); chybný katalog ohlásí rodiči a dětská část jede s posledním dobrým.
 Motor vlastní zvuk: MP3 a podcast (nejnovější díl) hrají prvkem audio, obrazovka Právě hraje (velký obrázek dlaždice,

@@ -42,9 +42,13 @@ v něm odkaz, upravíš kategorie a dlaždice, nastavíš Spotify a najdeš zkou
   U kategorie vidíš, kolik dlaždic dítě vidí.
 - **Kategorie**: název (jen pro tebe, dítě vidí obrázek), obrázek (kresba ze seznamu, nebo adresa obrázku https://…),
   pořadí šipkami ↑ ↓, **Přidat kategorii**, smazat jde jen prázdná.
-- **Uložit**: změny jsou zatím **neuložené** (nahoře štítek „neuložené změny“) – dítě je hned vidí na tomhle zařízení,
-  ostatní zařízení zatím ne. **Zahodit neuložené změny** vrátí katalog ze souboru.
-- **Spotify**: Client ID a přihlášení (část 3).
+- **Uložit** (hned pod Přidat odkaz): změny jsou nejdřív **neuložené** (nahoře štítek „neuložené změny“) – dítě je
+  hned vidí na tomhle zařízení, ostatní ne. **Uložit do GitHubu** je zapíše do katalogu na GitHubu (potřebuje klíč,
+  část „Klíč GitHubu“). Stránka se pak sama nasadí asi za 1–2 minuty a tablet si nový katalog stáhne sám po 10 minutách,
+  kdy nic nehraje, nebo hned po obnovení stránky. **Zahodit neuložené změny** vrátí katalog ze souboru.
+- Změnil-li někdo katalog mezitím jinde (jiný počítač), nic se nepřepíše: stránka nabídne **Uložit moje změny přes
+  novou verzi** (to, co se změnilo jinde, zmizí) nebo **Vzít novou verzi** (tvoje neuložené změny zmizí).
+- **Spotify**: Client ID a přihlášení (část 4).
 - **Zkouška** (rozbal): kolik dlaždic hraje a kolik hrálo se zhasnutou obrazovkou, tabulka výsledků (tlačítko
   **pustit** u každé zkušební dlaždice, opravy výsledku ručně), **Kopírovat výsledek**, **Zastavit přehrávání**.
   Výsledek se zapisuje sám (hraje / chyba) a zůstává jen v tomto prohlížeči.
@@ -59,7 +63,23 @@ v něm odkaz, upravíš kategorie a dlaždice, nastavíš Spotify a najdeš zkou
 2. Menu Chrome (⋮) → **Přidat na plochu** → **Instalovat**. Na ploše přibude žlutá ikona s oranžovým kolečkem.
 3. Dál otevírej přehrávač z ikony na ploše (běží bez lišty prohlížeče).
 
-## 3. Spotify (jednou, na počítači a pak na tabletu)
+## 3. Klíč GitHubu (jednou, jen na počítači, kde upravuješ katalog)
+Klíč dovolí stránce zapsat katalog do repozitáře přehrávače na GitHubu – a nic jiného. Tablet ho nepotřebuje.
+1. Na počítači otevři `https://github.com/settings/personal-access-tokens/new` (GitHub → tvůj obrázek vpravo nahoře →
+   Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → **Generate new token**).
+2. **Token name**: Dětský přehrávač · **Expiration**: 1 rok (pak vytvoříš nový) · **Resource owner**: tvůj účet.
+3. **Repository access** → **Only select repositories** → vyber jen **detsky-prehravac**.
+4. **Permissions** → **Repository permissions** → **Contents**: **Read and write**. Nic dalšího nezapínej
+   (Metadata: Read-only se přidá samo).
+5. **Generate token** a klíč (začíná `github_pat_`) hned zkopíruj – GitHub ho ukáže jen jednou.
+6. V přehrávači: podrž zámek v rohu → PIN → **Uložit** → rozbal **Klíč GitHubu** → vlož → **Uložit klíč**. Stránka
+   ho hned zkusí a napíše „Klíč funguje“.
+7. Klíč zůstane jen v tomto prohlížeči, nikdy v souboru ani v katalogu. **Smazat klíč** ho z prohlížeče odstraní;
+   při ztrátě počítače klíč na GitHubu na stejné stránce smaž (**Delete**).
+
+Tablet uvidí uložený katalog, až bude stránka na GitHub Pages zapnutá (repozitář veřejný, Pages ze zdroje GitHub Actions).
+
+## 4. Spotify (jednou, na počítači a pak na tabletu)
 1. Na počítači otevři `https://developer.spotify.com/dashboard`, přihlas se svým účtem Spotify a dej **Create app**.
 2. Vyplň: název (např. Dětský přehrávač), popis libovolný, **Redirect URI** = adresa stránky přesně tak, jak ji
    stránka ukazuje v nastavení Spotify (např. `https://<účet>.github.io/detsky-prehravac/`), zaškrtni **Web Playback SDK**
@@ -71,7 +91,7 @@ v něm odkaz, upravíš kategorie a dlaždice, nastavíš Spotify a najdeš zkou
 5. Přihlas se stejným účtem, kterým jsi aplikaci ve Spotify pro vývojáře založil (jiný účet přidej v User Management).
 6. Client ID i přihlášení zůstanou jen v tomto prohlížeči. „Odhlásit a smazat Client ID“ je odstraní.
 
-## 4. Co vyzkoušet
+## 5. Co vyzkoušet
 Na každou dlaždici ťukni a nech chvíli hrát; v tabulce uvidíš „hraje“ nebo chybu.
 1. **Zhasnutá obrazovka**: když hraje, zhasni tablet tlačítkem, počkej aspoň 30 s, rozsviť. Sloupec
    „Zhasnutá obrazovka“ se vyplní sám (ano = hrálo dál). Zkus u každého motoru (zvuk, YouTube, Spotify).
@@ -88,12 +108,15 @@ Na každou dlaždici ťukni a nech chvíli hrát; v tabulce uvidíš „hraje“
 7. **Bez internetu**: zapni režim Letadlo a otevři přehrávač z plochy. Stránka se má otevřít (hrát nebude nic,
    co potřebuje síť).
 
-## 5. Kam napsat výsledek
+## 6. Kam napsat výsledek
 Podrž zámek v rohu, zadej PIN, rozbal **Zkouška** a ťukni **Kopírovat výsledek** a vlož ho do chatu s Claudem, třeba „Výsledek zkoušky přehrávače: …“,
 a připiš, co ses dozvěděl v bodech 2–7 (reproduktor, připnutí, tah z okraje, odkazy ve videu, restart, bez internetu).
 Podle toho se rozhodne, jak postavit Spotify a zbytek přehrávače.
 
 ## Když něco nejde
+- Uložení: „klíč GitHubu neplatí“ = vypršel nebo je špatně zkopírovaný (vytvoř nový, část 3); „klíč nesmí zapisovat“
+  = u klíče chybí Contents: Read and write; „repozitář nenalezen“ = klíč nemá vybraný repozitář detsky-prehravac.
+  Neuložené změny zůstávají v prohlížeči, nic se neztratí.
 - Spotify ukáže „účet bez Premium“ nebo „prohlížeč nepodporuje“: to je výsledek zkoušky, zapiš ho.
 - Spotify „přihlášení se nepovedlo“: zkontroluj, že Redirect URI ve Spotify pro vývojáře je přesně adresa ze stránky
   (i s lomítkem na konci).

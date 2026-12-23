@@ -38,6 +38,9 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
   v `localStorage` (`loadDraft`, `saveDraft`). Každá úprava vrací nový katalog prošlý `validateCatalog`.
 - `src/js/parent-ui.js` – kreslení rodičovského pohledu (PIN velkými tlačítky, přidat odkaz, seznamy dlaždic a kategorií);
   stav katalogu drží `app.js` (dítě vidí koncept, jinak soubor).
+- `src/js/github.js` – čisté funkce zápisu katalogu: žádosti na rozhraní GitHubu (`getRequest`, `putRequest`: obsah souboru
+  `src/catalog.json`, větev main), otisk souboru jako Git (`blobSha`: stránka z něj pozná verzi, ze které rodič změny
+  udělal), uložení se souběhem (`saveToGitHub`: jiná verze na GitHubu = nic nepřepíše, vrátí novou). fetch se předává.
 - `src/js/trial.js` – čisté funkce: šest zkušebních dlaždic, rozbor odkazů (YouTube, Spotify, RSS), výsledky v `localStorage`.
 - `src/js/pkce.js` – čisté funkce přihlášení Spotify (PKCE): ověřovač, challenge, adresy a těla žádostí, záznam tokenu,
   stav přihlášení (`loginState`: ok, obnovit, přihlásit, nastavit).
@@ -46,7 +49,8 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
 - `src/js/icons.js` – vlastní SVG dlaždic a ovládání; `src/icons/` ikony stránky (vyrábí `tools/dev/make-icons.mjs`).
 - `src/sw.js` – vlastní soubory stránky nejdřív ze sítě, bez sítě z mezipaměti; cizí adresy neřeší.
 - `.github/workflows/pages.yml` – testy a nasazení `src/` na GitHub Pages; u soukromého repozitáře se přeskočí.
-- Tok: rodič uloží katalog (GitHub) → Pages nasadí → tablet při načtení stáhne `catalog.json` (bez mezipaměti) →
+- Tok: rodič uloží katalog (GitHub, `github.js`) → Pages nasadí → tablet při načtení a po 10 minutách nečinnosti stáhne
+  `catalog.json?v=<čas>` (bez mezipaměti prohlížeče i Pages; service worker ho drží jednou pod `catalog.json`) →
   dětská obrazovka. Stav poslechu, odpočet a nastavení zařízení jen v `localStorage` prohlížeče.
 - Logika času a plánu půjde do čistých modulů (`js/timer.js`, `js/plan.js`), obrazovky jen kreslí.
 
@@ -55,7 +59,7 @@ Aplikace nemá `data/`. V Gitu jen kód, veřejný katalog a vymyšlená testova
 | Kde | Obsah | V Gitu |
 |---|---|---|
 | `src/catalog.json` | katalog: kategorie a dlaždice (veřejný, bez osobních údajů) | ano |
-| `localStorage` prohlížeče | otisk PINu (`dp.parent.pin`), odemčení na 10 minut (`dp.parent.until`), neuložený koncept katalogu (`dp.catalog.draft`), Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), klíč GitHubu, slyšené, odpočet, nastavení času | ne |
+| `localStorage` prohlížeče | otisk PINu (`dp.parent.pin`), odemčení na 10 minut (`dp.parent.until`), neuložený koncept katalogu (`dp.catalog.draft`), klíč GitHubu (`dp.github.token`, jen na počítači rodiče), Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), klíč GitHubu, slyšené, odpočet, nastavení času | ne |
 
 ## Logování
 Žádné logy na disk (stránka v prohlížeči); chyby jen do konzole prohlížeče, bez tajemství.

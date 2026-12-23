@@ -9,7 +9,9 @@ Nápověda: `docs/help/user-guide.md` (návod pro rodiče) · co umí a pro koho
   a další, zámek v pravém dolním rohu mimo dlaždice; bez textu, cíle dotyku aspoň 120 CSS px.
 - Rodičovský pohled za zámkem (podržet asi 3 s) a PINem: vložený odkaz (YouTube, Spotify, MP3, podcast) dotáhne
   název a obrázek sám a přidá dlaždici; dlaždice skrýt, vrátit, smazat; kategorie přidat, přejmenovat, obrázek,
-  pořadí. Změny jsou neuložené v prohlížeči (dítě je vidí hned na tomto zařízení).
+  pořadí. Změny jsou neuložené v prohlížeči (dítě je vidí hned na tomto zařízení), dokud je rodič neuloží do GitHubu.
+- Uložení katalogu do GitHubu: rodičovský pohled zapíše `src/catalog.json` jedním commitem (klíč GitHubu jen
+  v prohlížeči rodiče); změnu jinde mezitím nepřepíše potichu. Tablet si katalog stáhne sám po 10 minutách nečinnosti.
 - Vlastní zvuk (MP3, podcast – nejnovější díl): obrazovka Právě hraje s velkým obrázkem a proužkem, hraje i se
   zhasnutou obrazovkou (pauza a další i ze zamčené obrazovky a sluchátek), po dohrání zpět dlaždice.
 - YouTube: video ve stránce pod štítem (žádný odkaz ven), ťuknutí = pauza, po dohrání zpět dlaždice bez návrhů dalších videí.

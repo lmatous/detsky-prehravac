@@ -1,5 +1,5 @@
 # 008 – Uložení katalogu do GitHubu
-Stav: k práci (2026-12-23)
+Stav: hotovo (2026-12-23)
 
 ## Cíl
 Katalog jde upravit z kteréhokoli počítače a tablet si změnu načte sám, bez serveru a zdarma.
@@ -12,8 +12,8 @@ Katalog jde upravit z kteréhokoli počítače a tablet si změnu načte sám, b
 - Tablet při načtení a jednou za čas (např. po 10 minutách nečinnosti) stáhne katalog bez mezipaměti.
 
 ## Hotovo, když
-- [ ] sestavení požadavku na zápis a řešení souběhu mají test (bez sítě, podvržená odpověď)
-- [ ] klíč není v souboru ani v Gitu (`check.sh` čisté)
+- [x] sestavení požadavku na zápis a řešení souběhu mají test (bez sítě, podvržená odpověď)
+- [x] klíč není v souboru ani v Gitu (`check.sh` čisté)
 - [ ] změna z počítače se na tabletu ukáže po obnovení (ručně)
 
 ## Předpoklady
