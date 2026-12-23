@@ -2,7 +2,7 @@
 Updated: 2026-12-23
 
 Druh: aplikace
-Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md` (návrh z chatu 2026-12-23, platná verze nahoře).
+Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-prehravac.md` (návrh z chatu 2026-12-23, platná verze nahoře).
 
 ## Účel
 Obrázkový přehrávač hudby, pohádek a videí pro předškolní děti, které neumějí číst ani psát: dítě si samo pustí,

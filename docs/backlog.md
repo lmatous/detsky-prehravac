@@ -22,7 +22,7 @@ Běh, Průvodce ani počty Nápady a Ke schválení nevidí. Přesuny: `backlog-
 - [?] 018 change: zbytek zkoušky na tabletu – čeká na tebe: u jedné pohádky, jednoho videa a jednoho alba ze Spotify zhasni tablet na 30 s (tabulka Zkouška se vyplní sama) a napiš do chatu, jestli hraje Bluetooth reproduktor, drží připnutí aplikace i při tahu z okraje a neotevře se z videa YouTube; stavbu přehrávače neblokuje, rozhodne o FR-02 se zhasnutou obrazovkou a o zamčení tabletu (`docs/help/user-guide.md`, oddíl 4) · z: chat 2026-12-23 {XS · do 5 min · ~0,1 M · Opus}
 
 ## Systém
-- Založeno přes dev-init 2026-12-23 z návrhu `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`; rozhodnutí 8: zkouška na tabletu (detsky-prehravac 001 – zkušební stránka šesti dlaždic) je první, Spotify motor (detsky-prehravac 006 – motor Spotify) má smysl stavět až podle jejího výsledku.
+- Založeno přes dev-init 2026-12-23 z návrhu `../dev-lifecycle/docs/reviews/2026-12-23-prehravac.md`; rozhodnutí 8: zkouška na tabletu (detsky-prehravac 001 – zkušební stránka šesti dlaždic) je první, Spotify motor (detsky-prehravac 006 – motor Spotify) má smysl stavět až podle jejího výsledku.
 
 ## Hotovo
 - [x] 013 feat: večerní vzhled – od nastavitelné hodiny (výchozí 19:00) sám tmavý, ráno světlý (FR-15, rozhodnutí 2) · z: chat 2026-12-23 @„přehrávač“ — běh 2026-12-23

@@ -2,7 +2,7 @@
 Updated: 2026-12-23
 
 Jeden požadavek = číslo, jedna věta, způsob ověření. Čísla se nepřečíslovávají.
-Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`.
+Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-prehravac.md`.
 
 ## Funkce
 - FR-01: Dětská obrazovka je jen z obrázků (rozložení A: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu); k ovládání není potřeba číst. Ověření: ručně na tabletu, kontrola, že dětská část nemá text nutný k ovládání.

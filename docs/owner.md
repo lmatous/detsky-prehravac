@@ -22,7 +22,7 @@ Přibývají z rozhodnutí, která se opakují, a z toho, co jsem po běhu necha
 - Čisté funkce mají test v `node --test`; co jde ověřit jen na tabletu, popíše návod zkoušky.
 
 ## Zadání (projekt v Claude AI)
-Projekt v Claude AI zatím není; řídí se z projektu systému (návrh `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`).
+Projekt v Claude AI zatím není; řídí se z projektu systému (návrh `../dev-lifecycle/docs/reviews/2026-12-23-prehravac.md`).
 
 ## Vylepšit
 - persona: rodič, který na počítači za minutu připraví dětem večerní plán, a dítě, které ovládá jen obrázky

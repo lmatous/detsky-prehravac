@@ -4,7 +4,7 @@
 Mapa aplikace pro Clauda i pro tebe: čti ji místo procházení souborů. Verze 0.6.0.
 
 ## Co to je
-Druh: aplikace Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md` (návrh z chatu 2026-12-23, platná verze nahoře).
+Druh: aplikace Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-prehravac.md` (návrh z chatu 2026-12-23, platná verze nahoře).
 
 ## Kde co je
 - Zadání a položky: `docs/backlog.md`, `docs/specs/`
