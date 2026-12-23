@@ -29,6 +29,8 @@ Motor vlastní zvuk: MP3 a podcast (nejnovější díl) hrají prvkem audio, obr
 ťuknutí = pauza, proužek přehrání), pauza a další i ze zamčené obrazovky; po dohrání se vrátí dlaždice.
 Motor YouTube: video hraje ve stránce (youtube-nocookie, bez ovládání, celé obrazovky a cizích návrhů) pod štítem,
 který odkazy ve videu nepustí; ťuknutí na video = pauza, po dohrání se vrátí dlaždice dřív, než YouTube nabídne další videa.
+Motor Spotify: album, playlist i skladba hrají ve stránce (Web Playback SDK, přihlášení PKCE, Client ID a přihlášení jen
+v prohlížeči); bez přihlášení mají dlaždice Spotify zámeček a po ťuknutí se zatřesou, místo pro rodiče nabídne přihlášení.
 
 - Dětská obrazovka jen z obrázků: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu.
 - Tři motory přehrávání: vlastní zvuk (prvek audio), YouTube (IFrame Player), Spotify (Web Playback SDK, přihlášení PKCE).

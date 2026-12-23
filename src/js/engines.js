@@ -3,7 +3,7 @@
 // Hlášení stavu přes onState(tileId, 'hraje' | 'pauza' | 'konec' | 'chyba', detail).
 import { feedEnclosures, youtubeId, spotifyUri } from './trial.js';
 import { spotifyNowPlaying } from './playing.js';
-import { youtubePlayerVars, youtubeState } from './player.js';
+import { youtubePlayerVars, youtubeState, spotifyPlayBody, spotifyPlayResult } from './player.js';
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
@@ -122,11 +122,12 @@ export class YouTubeEngine {
 }
 
 // --- Spotify ---
-// getToken() vrací platný přístupový token nebo null (nepřihlášeno).
+// getToken() vrací platný přístupový token nebo null (nepřihlášeno); onLogin() = rodič se musí přihlásit znovu.
 export class SpotifyEngine {
-  constructor(onState, getToken) {
+  constructor(onState, getToken, onLogin = () => {}) {
     this.onState = onState;
     this.getToken = getToken;
+    this.onLogin = onLogin;
     this.player = null;
     this.deviceId = null;
     this.tile = null;
@@ -138,51 +139,79 @@ export class SpotifyEngine {
 
   fail(detail) { if (this.tile) this.onState(this.tile.id, 'chyba', `Spotify: ${detail}`); }
 
+  needLogin(detail) { this.onLogin(); this.fail(detail); }
+
+  // Přehrávač se připojí jednou; nepovede-li se, další ťuknutí zkusí připojení znovu.
   load() {
     if (this.ready) return this.ready;
     this.ready = new Promise((resolve, reject) => {
-      window.onSpotifyWebPlaybackSDKReady = () => {
+      const create = () => {
         const player = new window.Spotify.Player({
           name: 'Dětský přehrávač',
-          getOAuthToken: (cb) => { this.getToken().then((t) => t && cb(t)); },
+          getOAuthToken: (cb) => { this.getToken().then((t) => (t ? cb(t) : this.needLogin('přihlášení vypršelo'))); },
           volume: 0.8,
         });
         player.addListener('ready', ({ device_id: id }) => { this.deviceId = id; resolve(player); });
         player.addListener('not_ready', () => { this.deviceId = null; });
         player.addListener('initialization_error', ({ message }) => { this.fail(`prohlížeč nepodporuje (${message})`); reject(new Error(message)); });
-        player.addListener('authentication_error', ({ message }) => { this.fail(`přihlášení (${message})`); reject(new Error(message)); });
+        player.addListener('authentication_error', ({ message }) => { this.needLogin(`přihlášení (${message})`); reject(new Error(message)); });
         player.addListener('account_error', ({ message }) => { this.fail(`účet bez Premium (${message})`); reject(new Error(message)); });
         player.addListener('playback_error', ({ message }) => this.fail(`přehrávání (${message})`));
         player.addListener('player_state_changed', (state) => {
           if (!state) return;
+          const was = this.paused;
           this.paused = state.paused;
-          if (!state.paused && this.tile) this.onState(this.tile.id, 'hraje', spotifyNowPlaying(state));
+          if (!this.tile) return;
+          if (!state.paused) this.onState(this.tile.id, 'hraje', spotifyNowPlaying(state));
+          else if (!was) this.onState(this.tile.id, 'pauza', '');
         });
         this.player = player;
         player.connect().then((ok) => { if (!ok) reject(new Error('nepřipojeno')); });
       };
+      if (window.Spotify && window.Spotify.Player) { create(); return; }
+      window.onSpotifyWebPlaybackSDKReady = create;
       loadScript('https://sdk.scdn.co/spotify-player.js').catch(reject);
     });
-    // Neodchycené odmítnutí řeší play().
-    this.ready.catch(() => {});
+    this.ready.catch(() => { this.reset(); });
     return this.ready;
+  }
+
+  reset() {
+    if (this.player) this.player.disconnect();
+    this.player = null;
+    this.deviceId = null;
+    this.ready = null;
+  }
+
+  async send(token, body) {
+    const res = await fetch(`https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(this.deviceId)}`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    return spotifyPlayResult(res.status);
   }
 
   async play(tile) {
     this.tile = tile;
     // activateElement musí proběhnout přímo v ťuknutí (mobilní prohlížeče jinak nepustí zvuk).
     if (this.player && this.player.activateElement) this.player.activateElement();
+    const body = spotifyPlayBody(spotifyUri(tile.url));
+    if (!body) { this.fail('odkaz není album, playlist ani skladba Spotify'); return; }
     const token = await this.getToken();
-    if (!token) { this.fail('nepřihlášeno – v nastavení nahoře zadej Client ID a přihlas se'); return; }
+    if (!token) { this.needLogin('nepřihlášeno – podrž zámek a v nastavení Spotify se přihlas'); return; }
     try {
       await this.load();
       if (this.player.activateElement) await this.player.activateElement();
-      const res = await fetch(`https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(this.deviceId)}`, {
-        method: 'PUT',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ context_uri: spotifyUri(tile.url) }),
-      });
-      if (!res.ok && res.status !== 204) this.fail(`spuštění ${res.status}`);
+      let result = await this.send(token, body);
+      if (result === 'pripojit') {
+        // Zařízení zmizelo (tablet spal): připojit znovu a zkusit jednou.
+        this.reset();
+        await this.load();
+        result = await this.send(token, body);
+      }
+      if (result === 'prihlasit') this.needLogin('přihlášení vypršelo');
+      else if (result !== 'ok') this.fail('spuštění se nepovedlo');
     } catch (e) {
       this.fail(String(e.message || e));
     }

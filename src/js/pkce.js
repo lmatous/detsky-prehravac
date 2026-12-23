@@ -94,3 +94,11 @@ export function parseCallback(search, expectedState) {
   if (!expectedState || p.get('state') !== expectedState) return { ok: false, error: 'state nesouhlasí' };
   return { ok: true, code: p.get('code') };
 }
+
+// Stav přihlášení pro dětskou obrazovku a rodiče: 'ok' platný token · 'obnovit' jde obnovit bez rodiče ·
+// 'prihlasit' rodič se musí přihlásit znovu · 'nastavit' chybí Client ID.
+export function loginState(record, clientId, now = Date.now()) {
+  if (!isValidClientId(clientId || '')) return 'nastavit';
+  if (tokenValid(record, now)) return 'ok';
+  return record && record.refreshToken ? 'obnovit' : 'prihlasit';
+}

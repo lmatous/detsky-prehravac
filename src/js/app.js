@@ -5,6 +5,7 @@ import { CATALOG_URL, LAST_KEY, chooseCatalog, imageOf, categoryItems } from './
 import {
   CLIENT_ID_KEY, TOKEN_KEY, VERIFIER_KEY, STATE_KEY, isValidClientId, randomVerifier, challengeFromVerifier,
   redirectUriFor, buildAuthUrl, tokenRequestBody, refreshRequestBody, tokenRecord, tokenValid, parseCallback, TOKEN_URL,
+  loginState,
 } from './pkce.js';
 import { AudioEngine, YouTubeEngine, SpotifyEngine } from './engines.js';
 import { ICONS, BADGES, iconSvg } from './icons.js';
@@ -86,7 +87,22 @@ function renderResults() {
 // --- Spotify: Client ID a přihlášení (PKCE) ---
 const redirectUri = redirectUriFor(location.href);
 
+// Je Spotify přihlášené? Bez přihlášení mají dlaždice Spotify zámeček (dítě pozná, že teď nehrají).
+let spotifyOk = false;
+function setSpotifyOk(ok) {
+  if (ok === spotifyOk) return;
+  spotifyOk = ok;
+  renderTiles();
+  renderSpotifyStatus();
+}
+
 async function getToken() {
+  const token = await fetchToken();
+  setSpotifyOk(!!token);
+  return token;
+}
+
+async function fetchToken() {
   let rec = null;
   try { rec = JSON.parse(store.getItem(TOKEN_KEY)); } catch { rec = null; }
   if (tokenValid(rec)) return rec.accessToken;
@@ -145,7 +161,43 @@ async function finishLogin() {
 async function renderSpotify() {
   $('sp-redirect').textContent = redirectUri;
   $('sp-client').value = store.getItem(CLIENT_ID_KEY) || '';
-  $('sp-status').textContent = (await getToken()) ? 'přihlášeno' : (store.getItem(CLIENT_ID_KEY) ? 'Client ID uložené, nepřihlášeno' : 'nepřihlášeno');
+  await getToken();
+  renderSpotifyStatus();
+}
+
+// Stav pro rodiče; chybí-li přihlášení, tlačítko Přihlásit ke Spotify svítí.
+function renderSpotifyStatus() {
+  let rec = null;
+  try { rec = JSON.parse(store.getItem(TOKEN_KEY)); } catch { rec = null; }
+  const st = spotifyOk ? 'ok' : loginState(rec, store.getItem(CLIENT_ID_KEY));
+  $('sp-status').textContent = {
+    ok: 'přihlášeno',
+    obnovit: 'přihlášení vypršelo a nejde obnovit (bez internetu?) – přihlas se znovu',
+    prihlasit: 'nepřihlášeno – ťukni Přihlásit ke Spotify',
+    nastavit: 'nepřihlášeno – nejdřív ulož Client ID',
+  }[st];
+  $('sp-login').classList.toggle('primary', st === 'obnovit' || st === 'prihlasit');
+}
+
+// Motor Spotify hlásí vypršené přihlášení: dlaždice dostanou zámeček, rodič uvidí nabídku přihlášení.
+function spotifyLoginNeeded() {
+  // Spotify token odmítlo: přístupový se zahodí (obnovovací zůstane), příště se obnoví nebo rodič přihlásí znovu.
+  try {
+    const rec = JSON.parse(store.getItem(TOKEN_KEY));
+    if (rec && rec.accessToken) store.setItem(TOKEN_KEY, JSON.stringify({ ...rec, expiresAt: 0 }));
+  } catch { /* poškozený záznam: getToken ho nepoužije */ }
+  spotifyOk = true; // vynutí překreslení i stavu pro rodiče
+  setSpotifyOk(false);
+  if (current && current.tile.source === 'spotify') {
+    const id = current.tile.id;
+    current = null;
+    showScreen('tiles');
+    updateControls();
+    // Dlaždice se zatřese: dítě vidí, že teď nehraje (bez textu).
+    const b = document.querySelector(`.tile[data-id="${CSS.escape(id)}"]`);
+    if (b) { b.classList.add('nope'); setTimeout(() => b.classList.remove('nope'), 700); }
+  }
+  notice('Spotify: přihlášení vypršelo. Ťukni Přihlásit ke Spotify.');
 }
 
 function setupSpotify() {
@@ -168,7 +220,7 @@ function setupSpotify() {
 const engines = {
   audio: new AudioEngine(onState),
   youtube: new YouTubeEngine(onState, 'yt'),
-  spotify: new SpotifyEngine(onState, getToken),
+  spotify: new SpotifyEngine(onState, getToken, spotifyLoginNeeded),
 };
 
 // --- Katalog: kategorie a dlaždice (catalog.json) ---
@@ -242,7 +294,9 @@ function renderTiles() {
     b.dataset.id = t.id;
     b.setAttribute('aria-label', `${t.title || t.id} (${SOURCE_NAMES[t.source]})`);
     b.classList.toggle('active', !!(current && current.tile.id === t.id));
-    b.innerHTML = `${picture(tileImage(t))}<span class="badge">${BADGES[t.source]}</span>`;
+    const locked = t.source === 'spotify' && !spotifyOk;
+    b.classList.toggle('needs-login', locked);
+    b.innerHTML = `${picture(tileImage(t))}<span class="badge">${BADGES[t.source]}</span>${locked ? `<span class="locked">${ICONS.lock}</span>` : ''}`;
     b.addEventListener('click', () => start(t));
     box.appendChild(b);
   }
@@ -312,10 +366,6 @@ function start(tile) {
   $('now-fill').style.width = '0%';
   setMediaSession(tile);
   showScreen(screenFor(tile));
-  if (tile.source === 'spotify') {
-    // Bez přihlášení: otevře se místo pro rodiče s nastavením Spotify.
-    getToken().then((t) => { if (!t) showParent(); });
-  }
   current.engine.play(tile);
   setTimeout(updateControls, 500);
 }

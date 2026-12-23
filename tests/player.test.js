@@ -3,8 +3,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  screenFor, tapAction, tileImage, progress, mediaInfo, youtubePlayerVars, youtubeState,
+  screenFor, tapAction, tileImage, progress, mediaInfo, youtubePlayerVars, youtubeState, spotifyPlayBody, spotifyPlayResult,
 } from '../src/js/player.js';
+import { spotifyUri } from '../src/js/trial.js';
+import { loginState } from '../src/js/pkce.js';
 
 const song = { id: 'a1', source: 'audio', title: 'Ukolébavka', note: 'Vymyšlený autor', image: 'icon:moon' };
 const video = { id: 'v1', source: 'youtube', image: 'icon:star' };
@@ -71,4 +73,29 @@ test('štít přes celé video: v dětské části nejde ťuknout na odkazy YouT
   assert.match(html, /<div id="stage"[^>]*>\s*<div id="yt"><\/div>[\s\S]*?<div id="shield" class="shield"><\/div>/);
   assert.match(css, /\.shield\s*\{[^}]*inset:\s*0[^}]*z-index:\s*2/);
   assert.doesNotMatch(html, /<a\s/i);
+});
+
+test('Spotify: odkaz open.spotify.com → URI → tělo žádosti pusť', () => {
+  const id = 'A'.repeat(22);
+  const body = (url) => spotifyPlayBody(spotifyUri(url));
+  assert.deepEqual(body(`https://open.spotify.com/album/${id}`), { context_uri: `spotify:album:${id}` });
+  assert.deepEqual(body(`https://open.spotify.com/intl-cs/playlist/${id}?si=x`), { context_uri: `spotify:playlist:${id}` });
+  assert.deepEqual(body(`https://open.spotify.com/track/${id}`), { uris: [`spotify:track:${id}`] });
+  assert.deepEqual(body(`spotify:episode:${id}`), { uris: [`spotify:episode:${id}`] });
+  assert.equal(body('https://example.org/album/x'), null);
+  assert.equal(spotifyPlayBody(null), null);
+});
+
+test('Spotify: odpověď na pusť – vypršelé přihlášení a ztracené zařízení', () => {
+  assert.deepEqual([204, 202, 401, 404, 403, 500].map(spotifyPlayResult), ['ok', 'ok', 'prihlasit', 'pripojit', 'chyba', 'chyba']);
+});
+
+test('Spotify: stav přihlášení pro zámeček na dlaždici a rodiče', () => {
+  const cid = 'a'.repeat(32);
+  const now = 1000000;
+  assert.equal(loginState(null, '', now), 'nastavit');
+  assert.equal(loginState({ accessToken: 'x', expiresAt: now + 1 }, cid, now), 'ok');
+  assert.equal(loginState({ accessToken: 'x', expiresAt: now - 1, refreshToken: 'r' }, cid, now), 'obnovit');
+  assert.equal(loginState({ accessToken: 'x', expiresAt: now - 1 }, cid, now), 'prihlasit');
+  assert.equal(loginState(null, cid, now), 'prihlasit');
 });

@@ -59,6 +59,7 @@ body {
 .results button { margin: 2px 4px 2px 0; font-size: 14px; padding: 4px 8px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .parent button { font-size: 16px; padding: 8px 12px; border-radius: 8px; border: 1px solid #c9b98f; background: #fffdf5; color: var(--fg); }
+.parent button.primary { background: #1db954; border-color: #168d40; color: #fff; font-weight: 700; }
 .spotify { border: 1px solid #e6dcc4; border-radius: 10px; margin-top: 10px; }
 .spotify input { font-size: 16px; padding: 6px 8px; width: min(100%, 26em); font-family: ui-monospace, monospace; }
 .spotify code { user-select: all; background: #f4efe2; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
@@ -147,6 +148,23 @@ body { height: 100dvh; overflow: hidden; }
   opacity: .85;
 }
 .badge svg { width: 100%; height: 100%; }
+/* Spotify bez přihlášení: dlaždice ztlumená se zámečkem uprostřed; po ťuknutí se zatřese */
+.tile.needs-login > svg, .tile.needs-login > img { opacity: .45; }
+.locked {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .35);
+  color: rgba(0, 0, 0, .35);
+  padding: 7%;
+}
+.locked svg { width: 100%; height: 100%; }
+.tile.nope { animation: nope .6s; }
+@keyframes nope { 20%, 60% { transform: translateX(-12px); } 40%, 80% { transform: translateX(12px); } }
 
 /* Právě hraje: velký obrázek hrající dlaždice, když hraje, jemně „dýchá“; pod ním proužek přehrání */
 .now {

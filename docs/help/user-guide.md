@@ -15,6 +15,9 @@ Hotová je dětská obrazovka Velké dlaždice s obsahem z katalogu a za zámkem
     nadechuje; ťuknutí na něj = pauza) a pod ním žlutý proužek, kolik je přehráno. Ťuknutí na kategorii ukáže dlaždice
     a hraje dál; ťuknutí na hrající dlaždici vrátí Právě hraje. Po dohrání se vrátí dlaždice. Pauza a další jdou i ze
     zamčené obrazovky tabletu a z tlačítek sluchátek či reproduktoru;
+  - Spotify hraje stejně přes Právě hraje. Má-li dlaždice Spotify uprostřed **zámeček**, Spotify není přihlášené (nebo
+    přihlášení vypršelo): dlaždice se po ťuknutí jen zatřese. Podrž zámek v rohu a v nastavení Spotify ťukni zeleně
+    svítící **Přihlásit ke Spotify**;
   - u videa se místo dlaždic ukáže video; ťuknutí na video = pauza a znovu hraj (na odkazy ve videu ťuknout nejde),
     ťuknutí na kategorii ho zastaví a vrátí dlaždice. Po dohrání se vrátí dlaždice dřív, než YouTube nabídne další videa.
 - Dlaždice teď: měsíc – pohádka MP3 (Český rozhlas, Klasické pohádky), rádio – podcast Klasické pohádky (vždy

@@ -27,12 +27,14 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
 - `src/js/playing.js` – čisté funkce: co právě hraje (Spotify: píseň a album) a jaký text zapsat k výsledku zkoušky.
 - `src/js/kids.js` – čisté funkce dětské obrazovky: výběr kategorie, stránky po šesti dlaždicích, „další“.
 - `src/js/player.js` – čisté funkce přehrávání: kterou obrazovku ukázat (dlaždice, Právě hraje, video), ťuknutí na hrající
-  dlaždici, proužek přehrání, popis pro zamčenou obrazovku a Bluetooth (Media Session), nastavení a stavy YouTube.
+  dlaždici, proužek přehrání, popis pro zamčenou obrazovku a Bluetooth (Media Session), nastavení a stavy YouTube,
+  tělo žádosti Spotify „pusť“ (album a playlist jako context_uri, skladba jako uris) a odpověď (401 přihlásit, 404 připojit znovu).
 - `src/js/app.js` – vstup stránky: dětská obrazovka Velké dlaždice (kreslí kategorie a dlaždice z katalogu, obrazovku
   Právě hraje, hraj/pauza i ze zamčené obrazovky, další, šipky stránek, zámek v rohu – podržení otevře místo pro rodiče), místo pro rodiče (zkouška, Spotify), měření zhasnuté
   obrazovky (`visibilitychange`: posun přehrávání během skrytí), registrace service workeru.
 - `src/js/trial.js` – čisté funkce: šest zkušebních dlaždic, rozbor odkazů (YouTube, Spotify, RSS), výsledky v `localStorage`.
-- `src/js/pkce.js` – čisté funkce přihlášení Spotify (PKCE): ověřovač, challenge, adresy a těla žádostí, záznam tokenu.
+- `src/js/pkce.js` – čisté funkce přihlášení Spotify (PKCE): ověřovač, challenge, adresy a těla žádostí, záznam tokenu,
+  stav přihlášení (`loginState`: ok, obnovit, přihlásit, nastavit).
 - `src/js/engines.js` – tři motory se společným rozhraním (`play`, `pause`, `resume`, `stop`, `position`): prvek audio,
   YouTube IFrame Player (youtube-nocookie, štít proti odkazům), Spotify Web Playback SDK.
 - `src/js/icons.js` – vlastní SVG dlaždic a ovládání; `src/icons/` ikony stránky (vyrábí `tools/dev/make-icons.mjs`).

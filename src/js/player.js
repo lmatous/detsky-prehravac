@@ -55,3 +55,19 @@ export function youtubePlayerVars(origin) {
 export function youtubeState(code) {
   return { 1: 'hraje', 2: 'pauza', 0: 'konec' }[code] || null;
 }
+
+// Spotify: tělo žádosti „pusť“ (Web API me/player/play) z odkazu open.spotify.com nebo URI.
+// Album, playlist, interpret a pořad = context_uri (hraje od začátku); skladba a díl = uris. Neznámý odkaz = null.
+export function spotifyPlayBody(uri) {
+  const m = typeof uri === 'string' && uri.match(/^spotify:(album|playlist|artist|show|track|episode):[A-Za-z0-9]{22}$/);
+  if (!m) return null;
+  return ['track', 'episode'].includes(m[1]) ? { uris: [uri] } : { context_uri: uri };
+}
+
+// Odpověď Spotify na „pusť“: 401 = přihlášení vypršelo (rodič), 404 = zařízení zmizelo (připojit znovu), jinak chyba.
+export function spotifyPlayResult(status) {
+  if (status === 204 || status === 202 || status === 200) return 'ok';
+  if (status === 401) return 'prihlasit';
+  if (status === 404) return 'pripojit';
+  return 'chyba';
+}

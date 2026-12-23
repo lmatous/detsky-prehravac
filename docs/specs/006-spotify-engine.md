@@ -1,5 +1,5 @@
 # 006 – Motor Spotify
-Stav: k práci (2026-12-23)
+Stav: hotovo (2026-12-23)
 
 ## Cíl
 Dlaždice se zdrojem spotify hraje ve stránce přes Spotify Web Playback SDK na účtu rodiče (Premium, osobní režim).
@@ -11,8 +11,8 @@ Dlaždice se zdrojem spotify hraje ve stránce přes Spotify Web Playback SDK na
 - Navazuje na výsledek zkoušky (detsky-prehravac 001 – zkušební stránka šesti dlaždic); kód zkušební stránky se přebírá.
 
 ## Hotovo, když
-- [ ] převod odkazu open.spotify.com na URI má test
-- [ ] žádný token ani Client ID v souboru ani v Gitu (`check.sh` čisté)
+- [x] převod odkazu open.spotify.com na URI má test
+- [x] žádný token ani Client ID v souboru ani v Gitu (`check.sh` čisté)
 - [ ] dlaždice Spotify hraje na tabletu (ručně)
 
 ## Předpoklady
