@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "categories": [
+    { "id": "music", "image": "img/music.svg" },
+    { "id": "stories", "image": "img/stories.svg" }
+  ],
+  "items": [
+    { "id": "song-1", "category": "music", "source": "youtube", "kind": "music", "url": "https://www.youtube.com/watch?v=example", "image": "img/song-1.jpg", "title": "Vymyšlená písnička" },
+    { "id": "story-1", "category": "stories", "source": "audio", "kind": "story", "url": "https://example.org/story-1.mp3", "image": "img/story-1.jpg", "title": "Vymyšlená pohádka" },
+    { "id": "album-1", "category": "music", "source": "spotify", "kind": "music", "url": "https://open.spotify.com/album/example", "image": "img/album-1.jpg", "title": "Vymyšlené album" }
+  ]
+}

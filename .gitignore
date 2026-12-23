@@ -1,5 +1,6 @@
 # data, logy, balíčky, prostředí
 data/
+!tests/data/
 logs/
 dist/
 .venv/
