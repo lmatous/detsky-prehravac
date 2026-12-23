@@ -44,6 +44,11 @@ ze stavu přehrávače); pamatuje se v zařízení, kde dítě poslouchalo. Rodi
 Zarážka položky: rodič u dlaždice zvolí N minut (počítá se jen přehrávání) nebo „dohrát a konec“; po zarážce se
 přehrávání zastaví a vrátí se dlaždice. Se zarážkou v minutách ukazuje proužek na obrazovce Právě hraje, kolik z ní
 uběhlo; odpočet přežije obnovení stránky i nové ťuknutí na tutéž dlaždici.
+Plán dne: rodič v rodičovském pohledu přidá dlaždice v pořadí (výběr po kategoriích), u každého kroku zarážku, pořadí
+šipkami; vidí, kolik minut plán zabere. Dítě najde plán vlevo jako první obrázek (cesta s hvězdou); po zarážce
+nebo dohrání jednoho kroku naskočí další, po posledním se přehrávání zastaví. Spustit ho jde i z rodičovského pohledu
+(Spustit plán teď). Po obnovení stránky krok, kterým se pokračuje, jemně bliká. Plán je v katalogu (tablet ho dostane
+s uložením do GitHubu).
 
 - Dětská obrazovka jen z obrázků: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu.
 - Tři motory přehrávání: vlastní zvuk (prvek audio), YouTube (IFrame Player), Spotify (Web Playback SDK, přihlášení PKCE).

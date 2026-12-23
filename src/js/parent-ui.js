@@ -8,6 +8,7 @@ import {
 import { isHeard, isStory, heardItems, unhear, visibleItems } from './heard.js';
 import { SOURCE_NAMES } from './trial.js';
 import { STOP_END, STOP_MINUTES, stopLabel, stopFromChoice } from './timer.js';
+import { planOf, stepStop, summaryText, addToPlan, removeStep, moveStep, setStepStop, clearPlan } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
 const LAST_CAT_KEY = 'dp.parent.category';
@@ -41,7 +42,7 @@ const btn = (text, onClick, cls = '') => {
 };
 
 // deps: { store, picture(image) → html, getCatalog(), getCategory(), setCatalog(next), getHeard(), setHeard(next),
-//         notice(text), onUnlock() }
+//         startPlan(), notice(text), onUnlock() }
 export function createParentUi(deps) {
   const { store, picture } = deps;
   let entered = '';
@@ -249,6 +250,61 @@ export function createParentUi(deps) {
     if (!catalog.categories.length) box.append(el('p', { className: 'hint', textContent: 'Nejdřív přidej kategorii.' }));
   }
 
+  // --- Plán dne: dlaždice v pořadí, u každé zarážka ---
+  function renderPlan() {
+    const catalog = deps.getCatalog();
+    const items = new Map(catalog.items.map((it) => [it.id, it]));
+    const plan = planOf(catalog);
+    const box = $('plan-steps');
+    box.textContent = '';
+    plan.forEach((step, i) => {
+      const it = items.get(step.item);
+      const pic = el('span', { className: 'mini' });
+      pic.style.setProperty('--tile', it.color || '#ffa726');
+      pic.innerHTML = picture(it.image);
+      const up = btn('↑', () => apply(moveStep(deps.getCatalog(), i, -1)));
+      up.disabled = i === 0;
+      up.setAttribute('aria-label', 'Dřív');
+      const down = btn('↓', () => apply(moveStep(deps.getCatalog(), i, 1)));
+      down.disabled = i === plan.length - 1;
+      down.setAttribute('aria-label', 'Později');
+      const out = btn('✕', () => apply(removeStep(deps.getCatalog(), i)));
+      out.setAttribute('aria-label', 'Vyndat z plánu');
+      box.append(el('div', { className: `ed-row${it.hidden ? ' off' : ''}` },
+        el('span', { className: 'step', textContent: `${i + 1}.` }), pic,
+        el('span', { className: 'name', textContent: it.title || it.id }),
+        it.hidden ? el('span', { className: 'tag', textContent: 'skrytá – přeskočí se' }) : null,
+        stopSelect(stepStop(step, it), (stop) => apply(setStepStop(deps.getCatalog(), i, stop)), { none: false }),
+        up, down, out));
+    });
+    // Přidat: dlaždice po kategoriích, které v plánu ještě nejsou.
+    const add = $('plan-add');
+    add.textContent = '';
+    add.append(el('option', { value: '', textContent: plan.length ? '+ přidat další…' : '+ přidat první dlaždici…' }));
+    const inPlan = new Set(plan.map((s) => s.item));
+    for (const c of catalog.categories) {
+      const group = el('optgroup', { label: c.title || c.id });
+      for (const it of catalog.items) {
+        if (it.category === c.id && !it.hidden && !inPlan.has(it.id)) group.append(el('option', { value: it.id, textContent: it.title || it.id }));
+      }
+      if (group.children.length) add.append(group);
+    }
+    $('plan-start').disabled = !plan.length;
+    $('plan-clear').disabled = !plan.length;
+    $('plan-sum').textContent = summaryText(catalog);
+  }
+
+  function setupPlan() {
+    $('plan-add').addEventListener('change', () => {
+      const id = $('plan-add').value;
+      if (id) apply(addToPlan(deps.getCatalog(), id));
+    });
+    $('plan-clear').addEventListener('click', () => {
+      if (confirm('Vyprázdnit plán dne?')) apply(clearPlan(deps.getCatalog()));
+    });
+    $('plan-start').addEventListener('click', () => deps.startPlan());
+  }
+
   // --- Kategorie: název, obrázek, pořadí, smazat prázdnou ---
   function renderCats() {
     const catalog = deps.getCatalog();
@@ -304,6 +360,7 @@ export function createParentUi(deps) {
   function render() {
     if ($('parent-body').hidden) return;
     renderAdd();
+    renderPlan();
     renderItems();
     renderCats();
   }
@@ -312,5 +369,6 @@ export function createParentUi(deps) {
   setupAdd();
   setupCats();
   setupHeard();
+  setupPlan();
   return { open, close, render };
 }

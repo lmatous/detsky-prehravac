@@ -14,6 +14,7 @@ Nápověda: `docs/help/user-guide.md` (návod pro rodiče) · co umí a pro koho
   v prohlížeči rodiče); změnu jinde mezitím nepřepíše potichu. Tablet si katalog stáhne sám po 10 minutách nečinnosti.
 - Slyšený příběh: doposlechnutá pohádka zmizí z dětské nabídky (hudba zůstává); rodič ji vrátí, nebo skryje napořád.
 - Zarážka položky: u dlaždice N minut přehrávání nebo „dohrát a konec“, po zarážce se přehrávání zastaví.
+- Plán dne: rodič seřadí dlaždice se zarážkami, dítě ho najde vlevo jako první; po zarážce jedné naskočí další.
 - Vlastní zvuk (MP3, podcast – nejnovější díl): obrazovka Právě hraje s velkým obrázkem a proužkem, hraje i se
   zhasnutou obrazovkou (pauza a další i ze zamčené obrazovky a sluchátek), po dohrání zpět dlaždice.
 - YouTube: video ve stránce pod štítem (žádný odkaz ven), ťuknutí = pauza, po dohrání zpět dlaždice bez návrhů dalších videí.

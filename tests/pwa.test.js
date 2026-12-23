@@ -29,7 +29,7 @@ test('service worker ukládá jen existující soubory stránky', () => {
   const sw = read('sw.js');
   const list = JSON.parse(sw.match(/const SHELL = (\[[\s\S]*?\]);/)[1].replace(/'/g, '"').replace(/,\s*\]/, ']'));
   for (const p of list) if (p !== './') assert.ok(existsSync(new URL(p, src)), p);
-  for (const f of ['js/app.js', 'js/trial.js', 'js/pkce.js', 'js/engines.js', 'js/icons.js', 'js/catalog.js', 'js/playing.js', 'js/kids.js', 'js/player.js', 'js/parent.js', 'js/parent-ui.js', 'js/github.js', 'js/heard.js', 'js/timer.js', 'catalog.json']) assert.ok(list.includes(f), f);
+  for (const f of ['js/app.js', 'js/trial.js', 'js/pkce.js', 'js/engines.js', 'js/icons.js', 'js/catalog.js', 'js/playing.js', 'js/kids.js', 'js/player.js', 'js/parent.js', 'js/parent-ui.js', 'js/github.js', 'js/heard.js', 'js/timer.js', 'js/plan.js', 'catalog.json']) assert.ok(list.includes(f), f);
 });
 
 test('Client ID ani tokeny nejsou v žádném souboru stránky, jen klíče localStorage', () => {

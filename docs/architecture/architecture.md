@@ -48,6 +48,11 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
   času přehrávání (`accrue`: počítá jen, když hraje, mezeru po spánku nejvýš 2 minuty) a sezení puštěné dlaždice
   (`beginSession`, `tickSession`, `sessionDue`, `dp.session`: stejná dlaždice pokračuje v odpočtu). Měřák je základ
   i pro celkový čas na den. `app.js` měří každou sekundu (`tickTime`).
+- `src/js/plan.js` – čisté funkce plánu dne: kroky v pořadí (`planSteps`, skryté se přeskočí), zarážka kroku
+  (`stepStop`: z kroku, jinak z dlaždice, jinak dohrát a konec), další krok (`nextStep`), plán jako první „kategorie“
+  dětské obrazovky (`kidsCategories`, id `~plan`), souhrn pro rodiče a úpravy (`addToPlan`, `moveStep`, `setStepStop`,
+  `removeStep`, `clearPlan`). Plán je v katalogu (`plan: [{ item, stop }]`, kontrola ve `validateCatalog`); krok,
+  který právě hraje, drží sezení v `timer.js` (`step`).
 - `src/js/trial.js` – čisté funkce: šest zkušebních dlaždic, rozbor odkazů (YouTube, Spotify, RSS), výsledky v `localStorage`.
 - `src/js/pkce.js` – čisté funkce přihlášení Spotify (PKCE): ověřovač, challenge, adresy a těla žádostí, záznam tokenu,
   stav přihlášení (`loginState`: ok, obnovit, přihlásit, nastavit).

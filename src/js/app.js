@@ -19,6 +19,7 @@ import { loadHeard, saveHeard, markHeard, visibleItems } from './heard.js';
 import {
   normalizeStop, beginSession, tickSession, sessionDue, sessionShare, loadSession, saveSession,
 } from './timer.js';
+import { PLAN_ID, kidsCategories, planSteps, stepAt, nextStep } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
 const store = window.localStorage;
@@ -277,7 +278,7 @@ async function loadCatalog() {
     const how = pick.source === 'last' ? 'dětská část jede s posledním dobrým katalogem' : 'dětská část je zatím prázdná';
     catalogNotice(`Katalog: ${pick.errors.slice(0, 5).join('; ')}${pick.errors.length > 5 ? ' …' : ''} – ${how}.`);
   }
-  view = initialView(catalog, view);
+  view = initialView({ categories: kidsCategories(catalog) }, view);
 }
 
 // Změna z rodičovského pohledu: drží se jako koncept v prohlížeči a dítě ji hned vidí na tomto zařízení.
@@ -295,7 +296,7 @@ function dropDraft() {
 
 function showCatalog(next) {
   catalog = next;
-  view = initialView(catalog, view);
+  view = initialView({ categories: kidsCategories(catalog) }, view);
   renderCategories();
   renderTiles();
   renderDraft();
@@ -408,7 +409,8 @@ function catalogNotice(text) {
 function renderCategories() {
   const box = $('cats');
   box.textContent = '';
-  for (const c of catalog.categories) {
+  // Plán dne (je-li) jako první obrázek vlevo, pak kategorie katalogu.
+  for (const c of kidsCategories(catalog)) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'cat';
@@ -432,7 +434,11 @@ function renderCategories() {
 function renderTiles() {
   const box = $('tiles');
   box.textContent = '';
-  const items = visibleItems(catalog, view.category, heard);
+  // V plánu dne jsou dlaždice v pořadí kroků (i slyšený příběh – rodič ho do plánu dal schválně).
+  const inPlan = view.category === PLAN_ID;
+  const steps = inPlan ? planSteps(catalog) : [];
+  const items = inPlan ? steps.map((st) => st.item) : visibleItems(catalog, view.category, heard);
+  const stepOf = new Map(steps.map((st) => [st.item.id, st.index]));
   for (const t of pageItems(items, view.page)) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -444,7 +450,9 @@ function renderTiles() {
     const locked = t.source === 'spotify' && !spotifyOk;
     b.classList.toggle('needs-login', locked);
     b.innerHTML = `${picture(tileImage(t))}<span class="badge">${BADGES[t.source]}</span>${locked ? `<span class="locked">${ICONS.lock}</span>` : ''}`;
-    b.addEventListener('click', () => start(t));
+    // Krok plánu, kterým se pokračuje (po obnovení stránky nebo po odchodu z plánu), jemně bliká.
+    b.classList.toggle('up-next', inPlan && !current && !!session && session.step === stepOf.get(t.id));
+    b.addEventListener('click', () => start(t, inPlan ? stepOf.get(t.id) : null));
     box.appendChild(b);
   }
   // Šipky stránek jen při víc než šesti dlaždicích a jen nad dlaždicemi (ne nad videem).
@@ -529,10 +537,30 @@ function setSession(next) {
   saveSession(store, session);
 }
 
-// Zarážka dosažená: přehrávání se zastaví a vrátí se dlaždice; nové ťuknutí začne nový odpočet.
+// Zarážka dosažená: v plánu dne naskočí další krok; jinak se přehrávání zastaví a vrátí se dlaždice
+// (nové ťuknutí začne nový odpočet).
 function stopReached() {
+  if (session && session.step !== null) { advancePlan(session.step); return; }
   setSession(null);
   stopAll();
+}
+
+// Plán dne: další krok po kroku step; po posledním se přehrávání zastaví a plán začne příště od začátku.
+function advancePlan(step) {
+  const next = nextStep(catalog, step);
+  if (!next) { setSession(null); stopAll(); return; }
+  start(next.item, next.index);
+}
+
+// Rodič ťukne Spustit plán teď: rodičovský pohled se zavře a hraje první krok (ťuknutí rodiče pustí zvuk).
+function startPlan() {
+  const first = planSteps(catalog)[0];
+  if (!first) return;
+  hideParent();
+  view = selectCategory(view, PLAN_ID);
+  renderCategories();
+  setSession(null);
+  start(first.item, first.index);
 }
 
 // Zarážka dlaždice z katalogu (dlaždice ze zkoušky žádnou nemá).
@@ -543,19 +571,25 @@ function itemStop(tile) {
 
 // Dohráno: dlaždice se vrátí, hraj/pauza zhasne (Spotify po albu sám pokračuje jinou hudbou: zastavit).
 function finished() {
-  if (current && session && session.itemId === current.tile.id) setSession(null);
+  if (current && session && session.itemId === current.tile.id) {
+    if (session.step !== null) { advancePlan(session.step); return; }
+    setSession(null);
+  }
   if (current) current.engine.stop();
   current = null;
   showScreen('tiles');
   updateControls();
 }
 
-function start(tile) {
+// step = krok plánu dne (null = dlaždice mimo plán): zarážka z kroku, jinak z dlaždice.
+function start(tile, step = null) {
   if (!tile) return;
-  if (tapAction(current && current.tile, tile, current && current.failed) === 'show') { showScreen(screenFor(tile)); return; }
+  const sameStep = !!session && session.step === step;
+  if (sameStep && tapAction(current && current.tile, tile, current && current.failed) === 'show') { showScreen(screenFor(tile)); return; }
   if (current && current.engine !== engines[tile.source]) current.engine.stop();
   current = { tile, engine: engines[tile.source] };
-  setSession(beginSession(session, { itemId: tile.id, stop: itemStop(tile) }));
+  const planned = step !== null ? stepAt(catalog, step) : null;
+  setSession(beginSession(session, { itemId: tile.id, step: planned ? step : null, stop: planned ? planned.stop : itemStop(tile) }));
   $('now-fill').style.width = '0%';
   setMediaSession(tile);
   showScreen(screenFor(tile));
@@ -581,6 +615,8 @@ function updateControls() {
 // Další: dlaždice za právě hrající v její kategorii (za poslední zase první).
 function playNext() {
   if (!current) return;
+  // V plánu dne: další krok plánu.
+  if (session && session.step !== null && session.itemId === current.tile.id) { advancePlan(session.step); return; }
   // Dlaždice spuštěná ze zkoušky nemá kategorii: vezme se z katalogu podle id.
   const inCatalog = catalog.items.find((it) => it.id === current.tile.id);
   const items = visibleItems(catalog, (inCatalog || current.tile).category, heard);
@@ -670,6 +706,7 @@ function setupParent() {
     getCategory: () => view.category,
     getHeard: () => heard,
     setHeard,
+    startPlan,
     setCatalog,
     notice,
     onUnlock: () => { renderDraft(); renderResults(); },

@@ -48,6 +48,13 @@ v něm odkaz, upravíš kategorie a dlaždice, nastavíš Spotify a najdeš zkou
   kdy hraje (pauza ne). Po zarážce se přehrávání zastaví a vrátí se dlaždice. Na obrazovce Právě hraje ukazuje žlutý
   proužek, kolik ze zarážky uběhlo. Obnovení stránky ani nové ťuknutí na tutéž dlaždici odpočet nevynuluje; jiná
   dlaždice začne svůj. Zarážka je v katalogu: ulož ji do GitHubu, ať platí i na tabletu.
+- **Plán dne** (hned pod Přidat odkaz): ve výběru **+ přidat…** vyber dlaždice v pořadí, jak mají hrát; u každého
+  kroku zvol zarážku (**dohrát a konec** nebo **5–60 min**), pořadí změníš šipkami ↑ ↓, **✕** krok vyndá. Pod plánem
+  vidíš, kolik minut zabere. Dítě najde plán vlevo jako první obrázek (žlutá cesta s hvězdou) a ťukne na první
+  dlaždici; po zarážce nebo dohrání jedné naskočí další, po poslední se přehrávání zastaví. **Spustit plán teď**
+  zavře rodičovský pohled a pustí první krok. Další (tlačítko dole) v plánu přeskočí na další krok. Ťukne-li dítě
+  na dlaždici mimo plán, plán skončí; po obnovení stránky jemně bliká krok, kterým se pokračuje. Skrytá dlaždice se
+  v plánu přeskočí, smazaná z plánu zmizí. Plán je v katalogu: ulož ho do GitHubu, ať ho má i tablet.
 - **Kategorie**: název (jen pro tebe, dítě vidí obrázek), obrázek (kresba ze seznamu, nebo adresa obrázku https://…),
   pořadí šipkami ↑ ↓, **Přidat kategorii**, smazat jde jen prázdná.
 - **Uložit** (hned pod Přidat odkaz): změny jsou nejdřív **neuložené** (nahoře štítek „neuložené změny“) – dítě je

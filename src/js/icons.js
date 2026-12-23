@@ -16,6 +16,8 @@ export const ICONS = {
   'cat-stories': S(`<path ${W} d="M12 30q19-8 36 2v50q-17-10-36-2zM52 32q17-10 36-2v50q-19-8-36 2z"/><path fill="currentColor" d="M74 40a8 8 0 1 0 6 12 6.5 6.5 0 1 1-6-12z"/>`),
   'cat-videos': S(`<rect ${W} x="10" y="24" width="80" height="54" rx="10"/><path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M36 10l14 13 14-13"/><path fill="currentColor" d="M42 38l22 13-22 13z"/>`),
   'cat-music': S(`<circle ${W} cx="40" cy="64" r="24"/><circle fill="currentColor" cx="40" cy="64" r="8"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M52 52 82 20"/><rect ${W} x="76" y="8" width="16" height="16" rx="4" transform="rotate(45 84 16)"/>`),
+  // Plán dne: cesta se třemi zastávkami a hvězdou v cíli.
+  plan: S(`<path stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 12" fill="none" d="M20 80Q30 52 50 60T78 28"/><circle ${W} cx="20" cy="80" r="11"/><circle ${W} cx="50" cy="60" r="11"/><path ${W} d="M78 8l6 13 14 2-10 9 3 14-13-7-13 7 3-14-10-9 14-2z"/>`),
   next: S(`<path ${W} d="M18 20l40 30-40 30z"/><rect ${W} x="64" y="20" width="14" height="60" rx="4"/>`),
   left: S(`<path stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M62 18 30 50l32 32"/>`),
   right: S(`<path stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M38 18l32 32-32 32"/>`),

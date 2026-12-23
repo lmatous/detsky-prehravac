@@ -2,6 +2,9 @@
 // Čisté funkce bez prohlížeče, aby šly zkoušet v Node (node --test).
 import { isValidStop } from './timer.js';
 
+// Plán dne (plan.js): nejvýš tolik kroků.
+export const MAX_STEPS = 30;
+
 export const SOURCES = ['audio', 'youtube', 'spotify'];
 export const KINDS = ['music', 'story'];
 export const CATALOG_URL = 'catalog.json';
@@ -51,6 +54,23 @@ export function validateCatalog(data) {
     if (podcast ? !isHttps(it.feed) : !isHttps(it.url)) errors.push(`položka ${it.id}: odkaz musí začínat https://`);
     if (!imageOf(it.image)) errors.push(`položka ${it.id}: chybí obrázek`);
     if (it.stop !== undefined && !isValidStop(it.stop)) errors.push(`položka ${it.id}: zarážka je „end“ nebo 1–240 minut`);
+  });
+  return errors.concat(planErrors(data.plan, itemIds));
+}
+
+// Plán dne (nepovinný): [{ item: <id dlaždice>, stop? }], každá dlaždice nejvýš jednou.
+function planErrors(plan, itemIds) {
+  if (plan === undefined) return [];
+  if (!Array.isArray(plan)) return ['plán (plan) není seznam'];
+  const errors = [];
+  if (plan.length > MAX_STEPS) errors.push(`plán má víc než ${MAX_STEPS} kroků`);
+  const seen = new Set();
+  plan.forEach((s, i) => {
+    if (!s || typeof s.item !== 'string') { errors.push(`plán, krok ${i + 1}: chybí dlaždice`); return; }
+    if (!itemIds.has(s.item)) errors.push(`plán, krok ${i + 1}: neznámá dlaždice „${s.item}“`);
+    if (seen.has(s.item)) errors.push(`plán, krok ${i + 1}: dlaždice ${s.item} je v plánu dvakrát`);
+    seen.add(s.item);
+    if (s.stop !== undefined && !isValidStop(s.stop)) errors.push(`plán, krok ${i + 1}: zarážka je „end“ nebo 1–240 minut`);
   });
   return errors;
 }

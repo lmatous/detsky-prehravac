@@ -50,6 +50,19 @@
         </div>
       </fieldset>
 
+      <fieldset class="box plan" id="plan-box">
+        <legend>Plán dne</legend>
+        <p class="hint">Dítě najde plán vlevo nahoře (obrázek cesty s hvězdou). Po zarážce jedné položky naskočí další,
+          po poslední se přehrávání zastaví.</p>
+        <div id="plan-steps"></div>
+        <div class="row">
+          <select id="plan-add" aria-label="Přidat do plánu"></select>
+          <button type="button" id="plan-start" class="primary">Spustit plán teď</button>
+          <button type="button" id="plan-clear">Vyprázdnit plán</button>
+        </div>
+        <p id="plan-sum" class="hint"></p>
+      </fieldset>
+
       <fieldset class="box" id="save-box">
         <legend>Uložit</legend>
         <p id="draft-status">Žádné neuložené změny.</p>

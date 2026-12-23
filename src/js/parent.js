@@ -166,7 +166,11 @@ export function uniqueId(base, taken) {
   for (let i = 2; ; i += 1) if (!set.has(`${b}-${i}`)) return `${b}-${i}`;
 }
 
-const clone = (c) => ({ ...c, categories: c.categories.map((x) => ({ ...x })), items: c.items.map((x) => ({ ...x })) });
+const clone = (c) => {
+  const next = { ...c, categories: c.categories.map((x) => ({ ...x })), items: c.items.map((x) => ({ ...x })) };
+  if (Array.isArray(c.plan)) next.plan = c.plan.map((x) => ({ ...x }));
+  return next;
+};
 const done = (catalog) => {
   const errors = validateCatalog(catalog);
   return { ok: errors.length === 0, catalog: errors.length ? null : catalog, errors };
@@ -214,6 +218,8 @@ export function setStop(catalog, id, stop) {
 export function removeItem(catalog, id) {
   const next = clone(catalog);
   next.items = next.items.filter((i) => i.id !== id);
+  // Smazaná dlaždice zmizí i z plánu dne.
+  if (next.plan) { next.plan = next.plan.filter((s) => s.item !== id); if (!next.plan.length) delete next.plan; }
   return done(next);
 }
 
