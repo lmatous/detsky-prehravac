@@ -1,7 +1,8 @@
 // Vstup stránky: dětská obrazovka Velké dlaždice (kategorie a dlaždice z katalogu, hraj/pauza, další, zámek)
 // a rodičovský pohled za zámkem a PINem: úpravy katalogu (parent-ui.js), nastavení Spotify, zkouška šesti dlaždic.
 import { TRIAL_TILES, SOURCE_NAMES, loadResults, saveResults, recordResult, summarize, resultText, isTrialTile } from './trial.js';
-import { CATALOG_URL, LAST_KEY, chooseCatalog, imageOf, categoryItems } from './catalog.js';
+import { LAST_KEY, chooseCatalog, imageOf, categoryItems, needsRefresh, freshCatalogUrl } from './catalog.js';
+import { GH_TOKEN_KEY, isTokenFormat, blobSha, saveToGitHub, loadFromGitHub } from './github.js';
 import {
   CLIENT_ID_KEY, TOKEN_KEY, VERIFIER_KEY, STATE_KEY, isValidClientId, randomVerifier, challengeFromVerifier,
   redirectUriFor, buildAuthUrl, tokenRequestBody, refreshRequestBody, tokenRecord, tokenValid, parseCallback, TOKEN_URL,
@@ -21,7 +22,11 @@ let results = loadResults(store);
 let current = null; // { tile, engine, failed }
 let catalog = { version: 1, categories: [], items: [] }; // co vidí dítě: koncept rodiče, jinak soubor
 let fileCatalog = catalog; // katalog ze souboru (nebo poslední dobrý)
+let fileText = null; // text katalogu, jak ho stránka stáhla (pozná se podle něj změna)
+let fileBase = null; // otisk té verze (Git blob sha): z ní vznikají změny rodiče, pozná se souběh
+let lastLoad = 0; // kdy se katalog naposledy stahoval
 let draft = null; // { base, catalog }: neuložené změny rodiče v tomto prohlížeči
+let conflictRemote = null; // nová verze z GitHubu při souběhu (čeká na rozhodnutí rodiče)
 let parentUi = null;
 let view = { category: null, page: 0 }; // vybraná kategorie a stránka dlaždic
 let screen = 'tiles'; // co je vidět: dlaždice, Právě hraje (now), video
@@ -241,15 +246,25 @@ function picture(image) {
   return el.outerHTML;
 }
 
-async function loadCatalog() {
-  let text = null;
+async function fetchCatalogText() {
+  lastLoad = Date.now();
   try {
-    const res = await fetch(CATALOG_URL, { cache: 'no-store' });
-    if (res.ok) text = await res.text();
-  } catch { text = null; }
-  const pick = chooseCatalog(text, store.getItem(LAST_KEY));
+    const res = await fetch(freshCatalogUrl(lastLoad), { cache: 'no-store' });
+    return res.ok ? await res.text() : null;
+  } catch { return null; }
+}
+
+async function useFile(pick, text) {
   if (pick.source === 'file') store.setItem(LAST_KEY, text);
   fileCatalog = pick.catalog;
+  fileText = pick.source === 'file' ? text : pick.source === 'last' ? store.getItem(LAST_KEY) : null;
+  fileBase = fileText ? await blobSha(fileText) : null;
+}
+
+async function loadCatalog() {
+  const text = await fetchCatalogText();
+  const pick = chooseCatalog(text, store.getItem(LAST_KEY));
+  await useFile(pick, text);
   draft = loadDraft(store);
   catalog = draft ? draft.catalog : fileCatalog;
   if (pick.errors.length) {
@@ -261,7 +276,7 @@ async function loadCatalog() {
 
 // Změna z rodičovského pohledu: drží se jako koncept v prohlížeči a dítě ji hned vidí na tomto zařízení.
 function setCatalog(next) {
-  draft = { base: draft ? draft.base : null, catalog: next };
+  draft = { base: draft ? draft.base : fileBase, catalog: next };
   saveDraft(store, draft);
   showCatalog(next);
 }
@@ -284,9 +299,98 @@ function showCatalog(next) {
 function renderDraft() {
   $('draft-line').hidden = !draft;
   $('draft-status').textContent = draft
-    ? 'Neuložené změny: zatím jen v tomto prohlížeči (dítě je vidí jen tady).'
+    ? 'Neuložené změny: zatím jen v tomto prohlížeči (dítě je vidí jen tady). Ulož je do GitHubu, ať je vidí i tablet.'
     : 'Žádné neuložené změny.';
   $('draft-drop').disabled = !draft;
+  $('gh-save').disabled = !draft;
+  $('gh-conflict').hidden = !conflictRemote;
+  const token = store.getItem(GH_TOKEN_KEY);
+  $('gh-status').textContent = token ? 'uložený v tomto prohlížeči' : 'chybí – bez něj nejde ukládat';
+  if (!token) $('gh-key').open = true;
+}
+
+// --- Tablet: katalog znovu po 10 minutách nečinnosti (nic nehraje, rodičovský pohled zavřený) ---
+async function refreshCatalog() {
+  const text = await fetchCatalogText();
+  if (text === null || text === fileText) return;
+  const pick = chooseCatalog(text, store.getItem(LAST_KEY));
+  if (pick.source !== 'file') return; // chybný nový soubor: zůstává poslední dobrý
+  await useFile(pick, text);
+  if (!draft) showCatalog(fileCatalog);
+}
+
+function setupRefresh() {
+  const check = () => {
+    const busy = !!current || !$('parent').hidden;
+    if (document.visibilityState === 'visible' && needsRefresh(lastLoad, Date.now(), busy)) refreshCatalog();
+  };
+  setInterval(check, 60 * 1000);
+  document.addEventListener('visibilitychange', check);
+}
+
+// --- Uložení do GitHubu: klíč jen v tomto prohlížeči; souběh nic nepřepíše potichu ---
+async function saveGitHub(base) {
+  if (!draft) return;
+  const token = store.getItem(GH_TOKEN_KEY);
+  if (!token) { notice('Nejdřív ulož klíč GitHubu (níž, Klíč GitHubu).'); $('gh-key').open = true; return; }
+  $('gh-save').disabled = true;
+  notice('Ukládám do GitHubu…');
+  const r = await saveToGitHub({ catalog: draft.catalog, base: base || draft.base, token, fetchFn: (u, o) => fetch(u, o) });
+  if (r.ok) {
+    conflictRemote = null;
+    store.setItem(LAST_KEY, r.text);
+    fileCatalog = draft.catalog;
+    fileText = r.text;
+    fileBase = r.sha || await blobSha(r.text);
+    clearDraft(store);
+    draft = null;
+    showCatalog(fileCatalog);
+    notice(r.unchanged
+      ? 'Na GitHubu už je stejný katalog, nic se neměnilo.'
+      : 'Uloženo do GitHubu. Stránka se nasadí asi za 1–2 minuty; tablet změnu načte sám po 10 minutách nečinnosti, hned po obnovení stránky.');
+    return;
+  }
+  if (r.conflict) {
+    conflictRemote = r.remote;
+    renderDraft();
+    $('gh-conflict').scrollIntoView({ block: 'center' });
+    notice('Katalog se mezitím změnil jinde (jiný počítač nebo tablet). Nic se nepřepsalo – vyber níž, co dál.');
+    return;
+  }
+  renderDraft();
+  notice(`Uložení se nepovedlo: ${r.error}. Změny zůstávají v tomto prohlížeči.`);
+}
+
+function setupGitHub() {
+  $('gh-save').addEventListener('click', () => saveGitHub());
+  $('gh-overwrite').addEventListener('click', () => { if (conflictRemote) saveGitHub(conflictRemote.sha); });
+  $('gh-take').addEventListener('click', async () => {
+    const remote = conflictRemote;
+    if (!remote || !remote.catalog) { notice('Nová verze z GitHubu není platný katalog – nejde ji vzít.'); return; }
+    if (!confirm('Vzít novou verzi z GitHubu a zahodit tvoje neuložené změny?')) return;
+    conflictRemote = null;
+    store.setItem(LAST_KEY, remote.text);
+    fileCatalog = remote.catalog;
+    fileText = remote.text;
+    fileBase = remote.sha;
+    dropDraft();
+    notice('Načtená nová verze z GitHubu.');
+  });
+  $('gh-token-save').addEventListener('click', async () => {
+    const v = $('gh-token').value.trim();
+    if (!isTokenFormat(v)) { notice('Klíč GitHubu začíná github_pat_ (nebo ghp_) – zkopíruj ho celý.'); return; }
+    store.setItem(GH_TOKEN_KEY, v);
+    $('gh-token').value = '';
+    renderDraft();
+    notice('Klíč uložený v tomto prohlížeči, zkouším ho…');
+    const r = await loadFromGitHub({ token: v, fetchFn: (u, o) => fetch(u, o) });
+    notice(r.ok ? 'Klíč funguje: katalog na GitHubu jde přečíst.' : `Klíč je uložený, ale: ${r.error}.`);
+  });
+  $('gh-token-drop').addEventListener('click', () => {
+    store.removeItem(GH_TOKEN_KEY);
+    renderDraft();
+    notice('Klíč GitHubu smazaný z tohoto prohlížeče.');
+  });
 }
 
 function catalogNotice(text) {
@@ -523,7 +627,9 @@ function setupParent() {
 
 async function startApp() {
   setupParent();
+  setupGitHub();
   await loadCatalog();
+  setupRefresh();
   renderDraft();
   renderCategories();
   renderTiles();

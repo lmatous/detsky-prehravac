@@ -50,6 +50,32 @@
         </div>
       </fieldset>
 
+      <fieldset class="box" id="save-box">
+        <legend>Uložit</legend>
+        <p id="draft-status">Žádné neuložené změny.</p>
+        <div class="row">
+          <button type="button" id="gh-save" class="primary">Uložit do GitHubu</button>
+          <button type="button" id="draft-drop">Zahodit neuložené změny</button>
+        </div>
+        <div id="gh-conflict" class="notice" hidden>
+          Katalog se mezitím změnil jinde. Nová verze je načtená, nic se nepřepsalo.
+          <div class="row">
+            <button type="button" id="gh-overwrite">Uložit moje změny přes novou verzi</button>
+            <button type="button" id="gh-take">Vzít novou verzi (moje změny zahodit)</button>
+          </div>
+        </div>
+        <details id="gh-key" class="gh-key">
+          <summary>Klíč GitHubu: <span id="gh-status">chybí</span></summary>
+          <label>Klíč <input id="gh-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+          <div class="row">
+            <button type="button" id="gh-token-save">Uložit klíč</button>
+            <button type="button" id="gh-token-drop">Smazat klíč</button>
+          </div>
+          <p class="hint">Klíč zůstane jen v tomto prohlížeči, nikdy v souboru. Jak ho vytvořit (jen pro tento repozitář,
+            jen obsah): návod pro rodiče, část „Klíč GitHubu“. Na tabletu klíč není potřeba – tablet katalog jen čte.</p>
+        </details>
+      </fieldset>
+
       <fieldset class="box">
         <legend>Dlaždice</legend>
         <div id="ed-items"></div>
@@ -61,14 +87,6 @@
         <div class="row">
           <input id="cat-new" autocomplete="off" maxlength="40" placeholder="Název nové kategorie (dítě ho nevidí)">
           <button type="button" id="cat-add">Přidat kategorii</button>
-        </div>
-      </fieldset>
-
-      <fieldset class="box" id="save-box">
-        <legend>Uložit</legend>
-        <p id="draft-status">Žádné neuložené změny.</p>
-        <div class="row">
-          <button type="button" id="draft-drop">Zahodit neuložené změny</button>
         </div>
       </fieldset>
 
