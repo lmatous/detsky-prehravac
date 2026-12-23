@@ -20,12 +20,12 @@ Běh, Průvodce ani počty Nápady a Ke schválení nevidí. Přesuny: `backlog-
 
 ## K práci
 - [?] 018 change: zbytek zkoušky na tabletu – čeká na tebe: u jedné pohádky, jednoho videa a jednoho alba ze Spotify zhasni tablet na 30 s (tabulka Zkouška se vyplní sama) a napiš do chatu, jestli hraje Bluetooth reproduktor, drží připnutí aplikace i při tahu z okraje a neotevře se z videa YouTube; stavbu přehrávače neblokuje, rozhodne o FR-02 se zhasnutou obrazovkou a o zamčení tabletu (`docs/help/user-guide.md`, oddíl 4) · z: chat 2026-12-23 {XS · do 5 min · ~0,1 M · Opus}
-- [ ] 013 feat: večerní vzhled – od nastavitelné hodiny (výchozí 19:00) sám tmavý, ráno světlý (FR-15, rozhodnutí 2) · z: chat 2026-12-23 @„přehrávač“ {S · 5–15 min · ~0,3–1 M · Opus}
 
 ## Systém
 - Založeno přes dev-init 2026-12-23 z návrhu `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`; rozhodnutí 8: zkouška na tabletu (detsky-prehravac 001 – zkušební stránka šesti dlaždic) je první, Spotify motor (detsky-prehravac 006 – motor Spotify) má smysl stavět až podle jejího výsledku.
 
 ## Hotovo
+- [x] 013 feat: večerní vzhled – od nastavitelné hodiny (výchozí 19:00) sám tmavý, ráno světlý (FR-15, rozhodnutí 2) · z: chat 2026-12-23 @„přehrávač“ — běh 2026-12-23
 - [x] 012 feat: celkový čas a Konec – denní limit, puntíky zbývajícího času, minutu předem přesýpací hodiny „Ještě chvilka“, pak ztišení a obrazovka Konec za PINem; odpočet přežije obnovení (FR-13, FR-14, rozhodnutí 4) · z: chat 2026-12-23 @„přehrávač“ — běh 2026-12-23
 - [x] 011 feat: plán dne – rodič seřadí položky se zarážkami, po zarážce jedné naskočí další (FR-12) · z: chat 2026-12-23 @„přehrávač“ — běh 2026-12-23
 - [x] 010 feat: zarážka položky – u dlaždice N minut nebo „dohrát a konec“, po zarážce se přehrávání zastaví (FR-11) · z: chat 2026-12-23 @„přehrávač“ — běh 2026-12-23

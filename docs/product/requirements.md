@@ -19,7 +19,7 @@ Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`.
 - FR-12: Plán dne: položky v pořadí, každá se zarážkou; po zarážce naskočí další, po posledním se přehrávání zastaví. Ověření: test (`tests/plan.test.js`) a ručně.
 - FR-13: Celkový čas na den; zbývající čas ukazují puntíky; odpočet přežije obnovení stránky, nový den začne znovu. Ověření: test (`tests/timer.test.js`).
 - FR-14: Minutu před koncem času přesýpací hodiny („Ještě chvilka“), pak ztišení a obrazovka Konec, kterou odemkne jen PIN rodiče (přidá čas jen na dnes). Ověření: test (`tests/timer.test.js`) a ručně.
-- FR-15: Večerní vzhled: od nastavitelné hodiny (výchozí 19:00) sám tmavý, ráno zase světlý. Ověření: test.
+- FR-15: Večerní vzhled: od nastavitelné hodiny (výchozí 19:00) sám tmavý, ráno (6:00) zase světlý. Ověření: test (`tests/timer.test.js`).
 - FR-16: Uložené plány spustí rodič jedním ťuknutím. Ověření: test.
 - FR-17: Sdílení odkazu z mobilu do přehrávače (share target) přidá dlaždici. Ověření: ručně.
 

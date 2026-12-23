@@ -61,7 +61,9 @@ v něm odkaz, upravíš kategorie a dlaždice, nastavíš Spotify a najdeš zkou
   zastaví a ukáže se tmavá obrazovka **Konec** se spícím měsícem. Zavřeš ji jen ty: podrž zámek v pravém dolním rohu
   asi 3 s, zadej PIN a ťukni **Přidat dnes 10 min** (nebo 30 min). Bez přidaného času zůstane Konec i po zavření
   rodičovského pohledu a po obnovení stránky. Další den začne odpočet znovu. Vedle výběru vidíš, kolik dnes zbývá.
-  Přidaný čas platí jen dnes a jen na tom zařízení; čas na den je v katalogu: ulož ho do GitHubu, ať platí i na tabletu.
+  **Večer tmavě od**: od té hodiny (výchozí 19:00) je dětská obrazovka sama tmavá a klidnější, ráno v 6:00 zase
+  světlá. Přidaný čas platí jen dnes a jen na tom zařízení; čas na den i hodina večera jsou v katalogu: ulož je
+  do GitHubu, ať platí i na tabletu.
 - **Kategorie**: název (jen pro tebe, dítě vidí obrázek), obrázek (kresba ze seznamu, nebo adresa obrázku https://…),
   pořadí šipkami ↑ ↓, **Přidat kategorii**, smazat jde jen prázdná.
 - **Uložit** (hned pod Přidat odkaz): změny jsou nejdřív **neuložené** (nahoře štítek „neuložené změny“) – dítě je

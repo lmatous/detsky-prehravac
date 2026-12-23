@@ -3,11 +3,11 @@
 import {
   PIN_LENGTH, PIN_KEY, UNLOCK_KEY, UNLOCK_MS, loadPinRecord, makePinRecord, checkPin, randomSalt, stillUnlocked,
   detectLink, fetchMeta, addLink, setHidden, setStop, removeItem, addCategory, renameCategory, setCategoryImage,
-  moveCategory, removeCategory, setDaily,
+  moveCategory, removeCategory, setDaily, setEvening,
 } from './parent.js';
 import { isHeard, isStory, heardItems, unhear, visibleItems } from './heard.js';
 import { SOURCE_NAMES } from './trial.js';
-import { STOP_END, STOP_MINUTES, stopLabel, stopFromChoice, DAILY_MINUTES } from './timer.js';
+import { STOP_END, STOP_MINUTES, stopLabel, stopFromChoice, DAILY_MINUTES, eveningOf, EVENING_DEFAULT } from './timer.js';
 import { planOf, stepStop, summaryText, addToPlan, removeStep, moveStep, setStepStop, clearPlan } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -42,7 +42,7 @@ const btn = (text, onClick, cls = '') => {
 };
 
 // deps: { store, picture(image) → html, getCatalog(), getCategory(), setCatalog(next), getHeard(), setHeard(next),
-//         startPlan(), notice(text), onUnlock(), renderDay(), addDayTime(minutes) }
+//         startPlan(), notice(text), onUnlock(), renderDay(), addDayTime(minutes), renderTheme() }
 export function createParentUi(deps) {
   const { store, picture } = deps;
   let entered = '';
@@ -368,6 +368,7 @@ export function createParentUi(deps) {
     for (const c of choices) {
       pick.append(el('option', { value: c === null ? '' : String(c), textContent: c === null ? 'bez limitu' : c % 60 ? `${c} min` : `${c / 60} h`, selected: c === value }));
     }
+    $('evening-pick').value = eveningOf(catalog);
     deps.renderDay();
   }
 
@@ -375,6 +376,11 @@ export function createParentUi(deps) {
     $('daily-pick').addEventListener('change', () => {
       const v = $('daily-pick').value;
       apply(setDaily(deps.getCatalog(), v ? Number(v) : null));
+    });
+    $('evening-pick').addEventListener('change', () => {
+      const v = $('evening-pick').value;
+      apply(setEvening(deps.getCatalog(), v && v !== EVENING_DEFAULT ? v : null));
+      deps.renderTheme();
     });
     $('day-plus10').addEventListener('click', () => deps.addDayTime(10));
     $('day-plus30').addEventListener('click', () => deps.addDayTime(30));

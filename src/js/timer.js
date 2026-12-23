@@ -182,3 +182,27 @@ export function loadDay(storage, today) {
 export function saveDay(storage, day) {
   storage.setItem(DAY_KEY, JSON.stringify(day));
 }
+
+// --- Večerní vzhled (detsky-prehravac 013 – večerní vzhled): od nastavitelné hodiny sám tmavý, ráno zase světlý.
+// Hodina je v katalogu (time.evening, „HH:MM“), aby ji rodič nastavil i z počítače. ---
+export const EVENING_DEFAULT = '19:00';
+export const MORNING = '06:00';
+
+export function isValidClock(text) {
+  return typeof text === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(text);
+}
+
+const clockMinutes = (text) => Number(text.slice(0, 2)) * 60 + Number(text.slice(3, 5));
+
+export function eveningOf(catalog) {
+  const e = catalog && catalog.time ? catalog.time.evening : undefined;
+  return isValidClock(e) ? e : EVENING_DEFAULT;
+}
+
+// Je teď večer (tmavý vzhled)? Od hodiny evening do rána (MORNING).
+export function isEvening(date, evening = EVENING_DEFAULT, morning = MORNING) {
+  const t = date.getHours() * 60 + date.getMinutes();
+  const ev = clockMinutes(isValidClock(evening) ? evening : EVENING_DEFAULT);
+  const mo = clockMinutes(morning);
+  return ev > mo ? t >= ev || t < mo : t >= ev && t < mo;
+}

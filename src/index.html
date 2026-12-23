@@ -75,8 +75,12 @@
           <button type="button" id="day-plus10">Přidat dnes 10 min</button>
           <button type="button" id="day-plus30">Přidat dnes 30 min</button>
         </div>
-        <p class="hint">Přidaný čas platí jen dnes a jen na tomto zařízení; čas na den je v katalogu (ulož ho do GitHubu,
-          ať platí i na tabletu).</p>
+        <div class="row">
+          <label>Večer tmavě od <input id="evening-pick" type="time" step="900" aria-label="Večerní vzhled od"></label>
+          <span class="hint">ráno v 6:00 zase světle</span>
+        </div>
+        <p class="hint">Přidaný čas platí jen dnes a jen na tomto zařízení; čas na den a hodina večera jsou v katalogu
+          (ulož je do GitHubu, ať platí i na tabletu).</p>
       </fieldset>
 
       <fieldset class="box" id="save-box">

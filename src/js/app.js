@@ -19,6 +19,7 @@ import { loadHeard, saveHeard, markHeard, visibleItems } from './heard.js';
 import {
   normalizeStop, beginSession, tickSession, sessionDue, sessionShare, loadSession, saveSession,
   dailyLimitMs, dayOf, loadDay, saveDay, tickDay, addBonus, dayState, dayDots, dayText,
+  eveningOf, isEvening,
 } from './timer.js';
 import { PLAN_ID, kidsCategories, planSteps, stepAt, nextStep } from './plan.js';
 
@@ -305,6 +306,7 @@ function showCatalog(next) {
   renderTiles();
   renderDraft();
   renderDay();
+  renderTheme();
   if (parentUi) parentUi.render();
 }
 
@@ -539,6 +541,7 @@ function tickTime() {
   }
   day = tickDay(day, now, dayOf(new Date(now)), playing);
   saveDay(store, day);
+  renderTheme();
   const st = renderDay();
   if (st.phase === 'end') { if (!ending && !endOn) timeUp(); return; }
   if (endOn) showEnd(false);
@@ -589,6 +592,16 @@ function addDayTime(minutes) {
   saveDay(store, day);
   tickTime();
   notice(`Přidáno ${minutes} min na dnes.`);
+}
+
+// Večerní vzhled: od hodiny z katalogu (výchozí 19:00) sám tmavý, ráno v 6:00 zase světlý.
+let evening = null;
+function renderTheme() {
+  const on = isEvening(new Date(), eveningOf(catalog));
+  if (on === evening) return;
+  evening = on;
+  document.documentElement.classList.toggle('evening', on);
+  document.querySelector('meta[name=theme-color]').setAttribute('content', on ? '#1d1b3a' : '#ffd23f');
 }
 
 const timeIsUp = () => ending || dayState(day, dailyLimitMs(catalog)).phase === 'end';
@@ -778,6 +791,7 @@ function setupParent() {
     onUnlock: () => { renderDraft(); renderResults(); },
     renderDay,
     addDayTime,
+    renderTheme,
   });
   $('draft-drop').addEventListener('click', () => {
     if (confirm('Zahodit neuložené změny katalogu v tomto prohlížeči?')) { dropDraft(); notice('Neuložené změny zahozené.'); }

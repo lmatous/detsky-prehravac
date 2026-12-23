@@ -1,4 +1,4 @@
-/* Dětský přehrávač: světlý veselý vzhled. Večerní vzhled přidá vlastní položka backlogu. */
+/* Dětský přehrávač: světlý veselý vzhled přes den, večer sám tmavý (třída evening na html, app.js). */
 :root {
   --bg: #fff8e1;
   --fg: #3a2e1f;
@@ -395,3 +395,12 @@ body { height: 100dvh; overflow: hidden; }
 .end-art svg { width: 100%; height: 100%; }
 .end .lock { position: absolute; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); margin: 0; background: #5c5a7a; color: #5c5a7a; }
 @media (prefers-reduced-motion: reduce) { .hourglass, .end-art, .day-dots span { animation: none !important; } }
+
+/* --- Večerní vzhled: od nastavené hodiny (výchozí 19:00) tmavě modré pozadí, barvy dlaždic tlumenější; ráno zase světle.
+   Rodičovský pohled zůstává světlý (pracovní panel). --- */
+html.evening { --bg: #1d1b3a; --fg: #ece6ff; }
+html.evening .parent { --fg: #3a2e1f; color: var(--fg); }
+html.evening .tile, html.evening .cat, html.evening .ctl, html.evening .now-art { filter: brightness(.82) saturate(.85); box-shadow: 0 6px 0 rgba(0, 0, 0, .45); }
+html.evening .lock { background: #5c5a7a; color: #5c5a7a; }
+html.evening .now-bar { background: rgba(255, 255, 255, .14); }
+html, body { transition: background-color 1.5s; }

@@ -53,6 +53,8 @@ Celkový čas na den: rodič v rodičovském pohledu zvolí čas na den (počít
 zbývající čas jako puntíky nahoře (bez čísel). Minutu před koncem přesýpací hodiny „Ještě chvilka“, pak ztišení,
 zastavení a obrazovka Konec se spícím měsícem; zavře ji jen rodič zámkem a PINem a přidáním času (jen dnes, jen to
 zařízení). Odpočet přežije obnovení stránky, další den začne znovu.
+Večerní vzhled: od hodiny, kterou rodič zvolí v části Čas (výchozí 19:00, je v katalogu), je stránka sama tmavá
+(tmavě modré pozadí, tlumenější dlaždice), ráno v 6:00 zase světlá; rodičovský pohled zůstává světlý.
 
 - Dětská obrazovka jen z obrázků: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu.
 - Tři motory přehrávání: vlastní zvuk (prvek audio), YouTube (IFrame Player), Spotify (Web Playback SDK, přihlášení PKCE).

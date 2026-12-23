@@ -51,6 +51,8 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
   (`dailyLimitMs`, `time.daily` v minutách), fáze ok / poslední minuta / konec (`dayState`), puntíky (`dayDots`) a přidaný
   čas jen pro dnešek (`addBonus`). `app.js` měří každou sekundu (`tickTime`): při konci ztiší motor (`setVolume`),
   zastaví a ukáže obrazovku Konec (zavře ji zámek, PIN a přidaný čas, nebo nový den).
+  Večerní vzhled: `isEvening` (od `time.evening` z katalogu, výchozí 19:00, do 6:00) – `app.js` přepne třídu `evening`
+  na `html` (a barvu lišty prohlížeče); CSS jen mění barvy, rodičovský pohled zůstává světlý.
 - `src/js/plan.js` – čisté funkce plánu dne: kroky v pořadí (`planSteps`, skryté se přeskočí), zarážka kroku
   (`stepStop`: z kroku, jinak z dlaždice, jinak dohrát a konec), další krok (`nextStep`), plán jako první „kategorie“
   dětské obrazovky (`kidsCategories`, id `~plan`), souhrn pro rodiče a úpravy (`addToPlan`, `moveStep`, `setStepStop`,

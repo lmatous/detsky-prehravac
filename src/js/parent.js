@@ -224,6 +224,15 @@ export function setDaily(catalog, minutes) {
   return done(next);
 }
 
+// Večerní vzhled od hodiny „HH:MM“ (null = výchozí 19:00, z katalogu zmizí).
+export function setEvening(catalog, clock) {
+  const next = clone(catalog);
+  const time = { ...(next.time || {}) };
+  if (clock === null || clock === undefined || clock === '') delete time.evening; else time.evening = clock;
+  if (Object.keys(time).length) next.time = time; else delete next.time;
+  return done(next);
+}
+
 export function removeItem(catalog, id) {
   const next = clone(catalog);
   next.items = next.items.filter((i) => i.id !== id);

@@ -1,6 +1,6 @@
 // Katalog přehrávače: načtení a kontrola jednoho sdíleného souboru (catalog.json).
 // Čisté funkce bez prohlížeče, aby šly zkoušet v Node (node --test).
-import { isValidStop, isValidDaily, MIN_DAILY, MAX_DAILY } from './timer.js';
+import { isValidStop, isValidDaily, MIN_DAILY, MAX_DAILY, isValidClock } from './timer.js';
 
 // Plán dne (plan.js): nejvýš tolik kroků.
 export const MAX_STEPS = 30;
@@ -58,12 +58,13 @@ export function validateCatalog(data) {
   return errors.concat(planErrors(data.plan, itemIds), timeErrors(data.time));
 }
 
-// Nastavení času (nepovinné): { daily: minuty celkového času na den }.
+// Nastavení času (nepovinné): { daily: minuty celkového času na den, evening: „HH:MM“ večerního vzhledu }.
 function timeErrors(time) {
   if (time === undefined) return [];
   if (!time || typeof time !== 'object' || Array.isArray(time)) return ['nastavení času (time) není objekt'];
   const errors = [];
   if (time.daily !== undefined && !isValidDaily(time.daily)) errors.push(`celkový čas na den je ${MIN_DAILY}–${MAX_DAILY} minut`);
+  if (time.evening !== undefined && !isValidClock(time.evening)) errors.push('večerní vzhled: hodina je HH:MM');
   return errors;
 }
 

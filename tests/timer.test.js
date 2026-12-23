@@ -6,9 +6,10 @@ import {
   STOP_END, isValidStop, stopMs, stopLabel, stopFromChoice, createMeter, accrue, MAX_GAP_MS,
   beginSession, tickSession, sessionDue, sessionShare, loadSession, saveSession, SESSION_KEY,
   isValidDaily, dailyLimitMs, dayOf, newDay, tickDay, addBonus, dayState, dayDots, dayText, loadDay, saveDay, DAY_KEY,
+  isEvening, eveningOf, isValidClock, EVENING_DEFAULT,
 } from '../src/js/timer.js';
 import { validateCatalog } from '../src/js/catalog.js';
-import { setStop, setDaily } from '../src/js/parent.js';
+import { setStop, setDaily, setEvening } from '../src/js/parent.js';
 
 const sample = JSON.parse(readFileSync(new URL('./data/catalog-sample.json', import.meta.url), 'utf8'));
 const memory = () => {
@@ -160,4 +161,34 @@ test('čas na den v katalogu: rodič ho nastaví a zruší, chybný neprojde', (
   assert.match(validateCatalog({ ...sample, time: { daily: 999 } }).join(' '), /celkový čas/);
   assert.match(validateCatalog({ ...sample, time: [] }).join(' '), /time/);
   assert.ok(isValidDaily(5) && isValidDaily(600) && !isValidDaily(4) && !isValidDaily(30.5));
+});
+
+// --- Večerní vzhled (detsky-prehravac 013 – večerní vzhled) ---
+test('večerní vzhled: od nastavené hodiny (výchozí 19:00) tmavě, ráno v 6:00 světle', () => {
+  const at = (h, m = 0) => new Date(2026, 11, 23, h, m);
+  assert.equal(isEvening(at(18, 59)), false);
+  assert.equal(isEvening(at(19, 0)), true);
+  assert.equal(isEvening(at(23, 30)), true);
+  assert.equal(isEvening(at(2, 0)), true, 'po půlnoci pořád večer');
+  assert.equal(isEvening(at(5, 59)), true);
+  assert.equal(isEvening(at(6, 0)), false, 'ráno světle');
+  assert.equal(isEvening(at(12, 0)), false);
+  assert.equal(isEvening(at(18, 30), '18:30'), true);
+  assert.equal(isEvening(at(18, 29), '18:30'), false);
+  assert.equal(isEvening(at(19, 30), 'nesmysl'), true, 'chybná hodina = výchozí 19:00');
+  assert.equal(eveningOf(sample), EVENING_DEFAULT);
+  assert.equal(eveningOf({ ...sample, time: { evening: '20:15' } }), '20:15');
+  assert.ok(isValidClock('00:00') && isValidClock('23:59') && !isValidClock('24:00') && !isValidClock('7:00'));
+});
+
+test('večerní vzhled v katalogu: rodič hodinu nastaví a vrátí na výchozí, chybná neprojde', () => {
+  let r = setEvening(sample, '18:00');
+  assert.ok(r.ok);
+  assert.deepEqual(r.catalog.time, { evening: '18:00' });
+  r = setDaily(r.catalog, 60);
+  assert.deepEqual(r.catalog.time, { evening: '18:00', daily: 60 });
+  r = setEvening(r.catalog, null);
+  assert.deepEqual(r.catalog.time, { daily: 60 });
+  assert.equal(setEvening(sample, '25:00').ok, false);
+  assert.match(validateCatalog({ ...sample, time: { evening: '7' } }).join(' '), /večerní/);
 });
