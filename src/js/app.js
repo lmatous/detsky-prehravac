@@ -1,6 +1,6 @@
-// Zkušební stránka šesti dlaždic (detsky-prehravac 001 – zkušební stránka šesti dlaždic):
-// dlaždice spustí svůj motor, výsledek zkoušky se zapisuje do localStorage a ukazuje rodiči nahoře.
-import { SOURCE_NAMES, loadResults, saveResults, recordResult, summarize, resultText, isTrialTile } from './trial.js';
+// Vstup stránky: dětská obrazovka Velké dlaždice (kategorie a dlaždice z katalogu, hraj/pauza, další, zámek)
+// a místo pro rodiče za zámkem: zkouška šesti dlaždic (výsledky v localStorage), chyby katalogu, nastavení Spotify.
+import { TRIAL_TILES, SOURCE_NAMES, loadResults, saveResults, recordResult, summarize, resultText, isTrialTile } from './trial.js';
 import { CATALOG_URL, LAST_KEY, chooseCatalog, imageOf, categoryItems } from './catalog.js';
 import {
   CLIENT_ID_KEY, TOKEN_KEY, VERIFIER_KEY, STATE_KEY, isValidClientId, randomVerifier, challengeFromVerifier,
@@ -9,13 +9,14 @@ import {
 import { AudioEngine, YouTubeEngine, SpotifyEngine } from './engines.js';
 import { ICONS, BADGES, iconSvg } from './icons.js';
 import { resultDetail } from './playing.js';
+import { initialView, selectCategory, turnPage, pageItems, pageCount, nextItem } from './kids.js';
 
 const $ = (id) => document.getElementById(id);
 const store = window.localStorage;
 let results = loadResults(store);
 let current = null; // { tile, engine }
 let catalog = { version: 1, categories: [], items: [] };
-let category = null; // id vybrané kategorie
+let view = { category: null, page: 0 }; // vybraná kategorie a stránka dlaždic
 
 // --- Výsledky ---
 function setResult(tileId, field, value) {
@@ -59,6 +60,12 @@ function renderResults() {
     cell(r.status + (r.detail ? ` – ${r.detail}` : ''));
     cell(r.screenOff);
     const td = cell('');
+    const tile = TRIAL_TILES.find((t) => t.id === r.id);
+    const go = document.createElement('button');
+    go.type = 'button';
+    go.textContent = 'pustit';
+    go.addEventListener('click', () => start(tile));
+    td.appendChild(go);
     for (const [label, field, value] of [['hraje', 'status', 'hraje'], ['nehraje', 'status', 'nehraje'], ['zhasnutá ano', 'screenOff', true], ['zhasnutá ne', 'screenOff', false]]) {
       const b = document.createElement('button');
       b.type = 'button';
@@ -108,6 +115,7 @@ async function login() {
 
 async function finishLogin() {
   if (!/[?&](code|error)=/.test(location.search)) return;
+  showParent(); // návrat z přihlášení: rodič uvidí výsledek
   const cb = parseCallback(location.search, store.getItem(STATE_KEY));
   history.replaceState(null, '', redirectUri);
   if (!cb.ok) { notice(`Spotify: přihlášení se nepovedlo (${cb.error || 'bez kódu'}).`); return; }
@@ -183,7 +191,7 @@ async function loadCatalog() {
     const how = pick.source === 'last' ? 'dětská část jede s posledním dobrým katalogem' : 'dětská část je zatím prázdná';
     catalogNotice(`Katalog: ${pick.errors.slice(0, 5).join('; ')}${pick.errors.length > 5 ? ' …' : ''} – ${how}.`);
   }
-  if (!catalog.categories.some((c) => c.id === category)) category = catalog.categories[0] ? catalog.categories[0].id : null;
+  view = initialView(catalog, view);
 }
 
 function catalogNotice(text) {
@@ -202,9 +210,15 @@ function renderCategories() {
     b.style.setProperty('--tile', c.color || '#ffa726');
     b.dataset.id = c.id;
     b.setAttribute('aria-label', c.title || c.id);
-    b.classList.toggle('active', c.id === category);
+    b.classList.toggle('active', c.id === view.category);
     b.innerHTML = picture(c.image);
-    b.addEventListener('click', () => { category = c.id; renderCategories(); renderTiles(); });
+    b.addEventListener('click', () => {
+      // Z videa zpátky na dlaždice: ťuknutí na kategorii video zastaví.
+      if (!$('stage').hidden) stopAll();
+      view = selectCategory(view, c.id);
+      renderCategories();
+      renderTiles();
+    });
     box.appendChild(b);
   }
 }
@@ -212,7 +226,8 @@ function renderCategories() {
 function renderTiles() {
   const box = $('tiles');
   box.textContent = '';
-  for (const t of categoryItems(catalog, category)) {
+  const items = categoryItems(catalog, view.category);
+  for (const t of pageItems(items, view.page)) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'tile';
@@ -224,18 +239,26 @@ function renderTiles() {
     b.addEventListener('click', () => start(t));
     box.appendChild(b);
   }
+  // Šipky stránek jen při víc než šesti dlaždicích a jen nad dlaždicemi (ne nad videem).
+  const pages = pageCount(items.length);
+  const onTiles = $('stage').hidden;
+  $('page-prev').classList.toggle('off', !onTiles || pages < 2);
+  $('page-next').classList.toggle('off', !onTiles || pages < 2);
+  $('page-prev').disabled = view.page === 0;
+  $('page-next').disabled = view.page >= pages - 1;
 }
 
 function start(tile) {
+  if (!tile) return;
   if (current && current.engine !== engines[tile.source]) current.engine.stop();
   current = { tile, engine: engines[tile.source] };
   $('stage').hidden = tile.source !== 'youtube';
   $('tiles').hidden = tile.source === 'youtube';
-  document.querySelectorAll('.tile').forEach((el) => el.classList.toggle('active', el.dataset.id === tile.id));
   if (tile.source === 'spotify') {
-    // Bez přihlášení: rodič uvidí návod nahoře.
-    getToken().then((t) => { if (!t) $('parent').open = true; });
+    // Bez přihlášení: otevře se místo pro rodiče s nastavením Spotify.
+    getToken().then((t) => { if (!t) showParent(); });
   }
+  renderTiles();
   current.engine.play(tile);
   setTimeout(updateControls, 500);
 }
@@ -245,7 +268,7 @@ function stopAll() {
   current = null;
   $('stage').hidden = true;
   $('tiles').hidden = false;
-  document.querySelectorAll('.tile').forEach((el) => el.classList.remove('active'));
+  renderTiles();
   updateControls();
 }
 
@@ -253,10 +276,51 @@ function updateControls() {
   const playing = !!(current && current.engine.playing);
   $('toggle').innerHTML = playing ? ICONS.pause : ICONS.play;
   $('toggle').disabled = !current;
+  $('next').disabled = !current;
+}
+
+// Další: dlaždice za právě hrající v její kategorii (za poslední zase první).
+function playNext() {
+  if (!current) return;
+  // Dlaždice spuštěná ze zkoušky nemá kategorii: vezme se z katalogu podle id.
+  const inCatalog = catalog.items.find((it) => it.id === current.tile.id);
+  const items = categoryItems(catalog, (inCatalog || current.tile).category);
+  const next = nextItem(items, current.tile.id);
+  if (next) start(next);
+}
+
+// --- Zámek v rohu: podržet 1,5 s = místo pro rodiče (PIN přidá rodičovský pohled) ---
+const HOLD_MS = 1500;
+function showParent() {
+  $('parent').hidden = false;
+  $('parent').open = true;
+}
+function hideParent() {
+  $('parent').open = false;
+  $('parent').hidden = true;
+}
+function setupLock() {
+  const lock = $('lock');
+  lock.innerHTML = ICONS.lock;
+  let timer = null;
+  const cancel = () => { clearTimeout(timer); timer = null; lock.classList.remove('holding'); };
+  lock.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    lock.classList.add('holding');
+    timer = setTimeout(() => { cancel(); showParent(); }, HOLD_MS);
+  });
+  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) lock.addEventListener(ev, cancel);
+  lock.addEventListener('contextmenu', (e) => e.preventDefault());
+  $('parent-close').addEventListener('click', hideParent);
 }
 
 function setupControls() {
-  $('stop').innerHTML = ICONS.stop;
+  $('next').innerHTML = ICONS.next;
+  $('page-prev').innerHTML = ICONS.left;
+  $('page-next').innerHTML = ICONS.right;
+  $('next').addEventListener('click', playNext);
+  $('page-prev').addEventListener('click', () => { view = turnPage(view, -1, categoryItems(catalog, view.category).length); renderTiles(); });
+  $('page-next').addEventListener('click', () => { view = turnPage(view, 1, categoryItems(catalog, view.category).length); renderTiles(); });
   $('toggle').addEventListener('click', () => {
     if (!current) return;
     if (current.engine.playing) current.engine.pause(); else current.engine.resume();
@@ -289,7 +353,7 @@ function setupScreenOff() {
     const mark = hiddenMark;
     hiddenMark = null;
     const seconds = (Date.now() - mark.t) / 1000;
-    if (seconds < 10) return; // krátké přepnutí nic neříká
+    if (seconds < 10 || !isTrialTile(mark.tile.id)) return; // krátké přepnutí nic neříká; zapisuje se jen zkouška
     const moved = (await mark.engine.position()) - mark.pos;
     setResult(mark.tile.id, 'screenOff', moved > seconds * 0.5);
     setResult(mark.tile.id, 'detail', `zhasnuto ${Math.round(seconds)} s, přehráno ${Math.max(0, Math.round(moved))} s`);
@@ -302,6 +366,7 @@ async function startApp() {
   renderCategories();
   renderTiles();
   setupControls();
+  setupLock();
   setupSpotify();
   setupScreenOff();
   renderResults();

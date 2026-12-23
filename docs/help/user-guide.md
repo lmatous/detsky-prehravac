@@ -2,20 +2,26 @@
 Version: 0.2.1
 Updated: 2026-12-23
 
-Zatím je hotová jen zkušební stránka (detsky-prehravac 001 – zkušební stránka šesti dlaždic): šest velkých
-dlaždic, na kterých vyzkoušíš, co na tabletu opravdu hraje. Podle výsledku se postaví zbytek přehrávače.
+Hotová je dětská obrazovka Velké dlaždice s obsahem z katalogu a za zámkem zkouška šesti dlaždic
+(detsky-prehravac 001 – zkušební stránka šesti dlaždic), na které vyzkoušíš, co na tabletu opravdu hraje.
 
 ## Co na stránce je
-- Nahoře úzký pruh **Zkouška** pro tebe: kolik dlaždic hraje a kolik hrálo se zhasnutou obrazovkou.
-  Ťuknutím se rozbalí tabulka výsledků a nastavení Spotify.
-- Šest dlaždic (bez textu, jen obrázky; malý znak v rohu říká motor):
-  - měsíc – pohádka MP3 (Český rozhlas, Klasické pohádky),
-  - rádio – podcast Klasické pohádky, vždy nejnovější díl,
-  - hvězda a rybka – dvě dětská videa z YouTube,
-  - dvě noty – dvě alba Svěráka a Uhlíře na Spotify (jen s Premium). Dlaždice je celé album, ne jedna píseň:
-    hraje od první písně alba. V tabulce u stavu „hraje“ uvidíš, která píseň a které album právě hraje.
-- Dole velké tlačítko hraj/pauza a stop.
-- Výsledek se zapisuje sám (hraje / chyba) a zůstává jen v tomto prohlížeči. Opravit ho jde tlačítky v tabulce.
+- **Dětská obrazovka** (bez textu, jen obrázky):
+  - vlevo velké obrázky kategorií: kniha s měsícem = pohádky, televize = videa, kytara = písničky;
+  - vpravo šest velkých dlaždic vybrané kategorie (malý znak v rohu říká motor). Je-li jich víc, objeví se dole
+    po stranách fialové šipky na další a předchozí dlaždice;
+  - dole velké hraj/pauza a **další** (pustí další dlaždici téže kategorie);
+  - u videa se místo dlaždic ukáže video; ťuknutí na kategorii ho zastaví a vrátí dlaždice.
+- Dlaždice teď: měsíc – pohádka MP3 (Český rozhlas, Klasické pohádky), rádio – podcast Klasické pohádky (vždy
+  nejnovější díl), hvězda a rybka – dvě dětská videa z YouTube, dvě noty – dvě alba Svěráka a Uhlíře na Spotify
+  (jen s Premium). Dlaždice Spotify je celé album, ne jedna píseň: hraje od první písně alba. V tabulce u stavu
+  „hraje“ uvidíš, která píseň a které album právě hraje.
+- **Zámek v pravém horním rohu**: podrž ho asi 2 s, nahoře se otevře pruh **Zkouška** pro tebe (PIN přibude
+  s rodičovským pohledem). V něm: kolik dlaždic hraje a kolik hrálo se zhasnutou obrazovkou, tabulka výsledků
+  (tlačítko **pustit** u každé zkušební dlaždice, opravy výsledku ručně), **Zastavit přehrávání**, nastavení Spotify
+  a chyby katalogu. **Zavřít pro děti** pruh zase schová.
+- Výsledek se zapisuje sám (hraje / chyba) a zůstává jen v tomto prohlížeči.
+- Chybný katalog stránku neshodí: pruh Zkouška ukáže chybu a dětská část jede s posledním dobrým katalogem.
 
 ## 1. Připrav tablet (jednou)
 1. Tablet: Nastavení → Zamykací obrazovka → Typ zámku obrazovky → **PIN** (bez něj připnutí aplikace nejde zamknout).
@@ -33,7 +39,7 @@ dlaždic, na kterých vyzkoušíš, co na tabletu opravdu hraje. Podle výsledku
    stránka ukazuje v nastavení Spotify (např. `https://<účet>.github.io/detsky-prehravac/`), zaškrtni **Web Playback SDK**
    a **Web API**, ulož.
 3. V nastavení aplikace zkopíruj **Client ID** (32 znaků). Client Secret nepotřebuješ a nikam ho nedávej.
-4. Na tabletu ve stránce: pruh Zkouška → pole **Client ID** → vlož → **Uložit Client ID** → **Přihlásit ke Spotify**
+4. Na tabletu ve stránce: podrž zámek v rohu → pruh Zkouška → pole **Client ID** → vlož → **Uložit Client ID** → **Přihlásit ke Spotify**
    → povol přístup. Stránka se vrátí a ukáže „Stav: přihlášeno“.
    Neotevře-li se po přihlášení zpátky aplikace z plochy, ale Chrome, nevadí: přihlášení platí pro obě.
 5. Přihlas se stejným účtem, kterým jsi aplikaci ve Spotify pro vývojáře založil (jiný účet přidej v User Management).
@@ -57,7 +63,7 @@ Na každou dlaždici ťukni a nech chvíli hrát; v tabulce uvidíš „hraje“
    co potřebuje síť).
 
 ## 5. Kam napsat výsledek
-V pruhu Zkouška ťukni **Kopírovat výsledek** a vlož ho do chatu s Claudem, třeba „Výsledek zkoušky přehrávače: …“,
+Podrž zámek v rohu a v pruhu Zkouška ťukni **Kopírovat výsledek** a vlož ho do chatu s Claudem, třeba „Výsledek zkoušky přehrávače: …“,
 a připiš, co ses dozvěděl v bodech 2–7 (reproduktor, připnutí, tah z okraje, odkazy ve videu, restart, bez internetu).
 Podle toho se rozhodne, jak postavit Spotify a zbytek přehrávače.
 

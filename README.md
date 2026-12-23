@@ -5,7 +5,9 @@ Spuštění: otevřít stránku na GitHub Pages a v prohlížeči tabletu „Př
 Nápověda: `docs/help/user-guide.md` (návod pro rodiče) · co umí a pro koho: `docs/product/product.md`.
 
 ## Co umí
-- Zkušební stránka šesti dlaždic: 2× pohádka (MP3 a podcast), 2× YouTube, 2× Spotify; nahoře výsledek zkoušky
+- Dětská obrazovka Velké dlaždice: vlevo kategorie obrázkem, šest velkých dlaždic (víc = šipky), dole hraj/pauza
+  a další, zámek v rohu; bez textu, cíle dotyku aspoň 120 CSS px.
+- Zkouška šesti dlaždic za zámkem (podržet): 2× pohádka (MP3 a podcast), 2× YouTube, 2× Spotify; výsledek zkoušky
   pro rodiče (co hraje, hraje-li se zhasnutou obrazovkou) a nastavení Spotify (Client ID jen v prohlížeči).
 - Katalog `src/catalog.json`: kategorie (zástupné obrázky) a dlaždice; chybný katalog ohlásí rodiči v pruhu Zkouška
   a dětská část jede s posledním dobrým.

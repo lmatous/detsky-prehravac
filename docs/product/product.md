@@ -21,6 +21,8 @@ připnutí aplikace), notebooku i dalších počítačích v prohlížeči.
 ## Hlavní funkce
 Hotovo zatím: zkušební stránka šesti dlaždic (etapa 1) s výsledkem zkoušky pro rodiče, instalací na plochu
 a připraveným nasazením na GitHub Pages. Návod zkoušky: `docs/help/user-guide.md`.
+Dětská obrazovka Velké dlaždice (rozložení A): vlevo kategorie obrázkem, šest velkých dlaždic se šipkami stránek,
+dole hraj/pauza a další, zámek v rohu (podržení otevře místo pro rodiče se zkouškou; PIN přidá rodičovský pohled).
 Katalog a kategorie: stránka čte kategorie a dlaždice z `src/catalog.json` (zatím tři kategorie se šesti
 zkušebními dlaždicemi a zástupnými obrázky); chybný katalog ohlásí rodiči a dětská část jede s posledním dobrým.
 

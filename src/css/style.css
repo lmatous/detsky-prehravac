@@ -1,4 +1,4 @@
-/* Dětský přehrávač – zkušební stránka: světlý veselý vzhled. Večerní vzhled přidá vlastní položka backlogu. */
+/* Dětský přehrávač: světlý veselý vzhled. Večerní vzhled přidá vlastní položka backlogu. */
 :root {
   --bg: #fff8e1;
   --fg: #3a2e1f;
@@ -64,33 +64,78 @@ body {
 .spotify code { user-select: all; background: #f4efe2; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
 .hint { color: #6b5b3e; font-size: 15px; }
 
-/* --- Dětská část: jen obrázky, velké cíle dotyku --- */
-#app {
+.parent[hidden] { display: none; }
+
+/* --- Dětská obrazovka Velké dlaždice: jen obrázky, cíle dotyku aspoň 120 CSS px, bez posouvání stránky --- */
+body { height: 100dvh; overflow: hidden; }
+
+.kids {
+  flex: 1;
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding: 16px 16px 0;
+  min-height: 0;
+}
+
+/* Vlevo kategorie obrázkem */
+.cats {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 10px;
+  margin: -2px 0 0 -10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.cat {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  border: none;
+  border-radius: 28px;
+  background: var(--tile);
+  color: var(--tile);
+  padding: 18px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+  opacity: .55;
+  transition: opacity .15s, transform .15s;
+}
+.cat.active { opacity: 1; transform: scale(1.04); outline: 8px solid var(--accent); outline-offset: 2px; }
+.cat svg, .cat img { width: 100%; height: 100%; }
+
+/* Vpravo šest velkých dlaždic (3 × 2) nebo video */
+.board {
   flex: 1;
   display: flex;
-  padding: 16px;
+  min-width: 0;
   min-height: 0;
+  padding: 8px 0;
 }
 .tiles {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 .tiles[hidden], .stage[hidden] { display: none; }
 .tile {
   position: relative;
-  min-height: 140px;
+  min-width: 120px;
+  min-height: 120px;
   border: none;
   border-radius: 28px;
   background: var(--tile);
   color: var(--tile);
   box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
-  padding: 12%;
+  padding: 10%;
   cursor: pointer;
+  overflow: hidden;
 }
-.tile svg { width: 100%; height: 100%; max-height: 32dvh; }
+.tile svg { width: 100%; height: 100%; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tile:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
 .tile.active { outline: 8px solid var(--accent); outline-offset: 2px; }
 .badge {
@@ -113,13 +158,35 @@ body {
 .stage iframe, #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .shield { position: absolute; inset: 0; z-index: 2; }
 
+/* Zámek v rohu: jen pro rodiče (podržet), malý a nenápadný */
+.lock {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 3;
+  width: 52px;
+  height: 52px;
+  border: none;
+  border-radius: 50%;
+  background: #bcaaa4;
+  color: #bcaaa4;
+  padding: 10px;
+  opacity: .5;
+}
+.lock svg { width: 100%; height: 100%; }
+.lock.holding { opacity: 1; animation: hold 1.5s linear; }
+@keyframes hold { from { box-shadow: 0 0 0 0 var(--accent); } to { box-shadow: 0 0 0 14px var(--accent); } }
+
+/* Dole hraj/pauza a další, po stranách šipky stránek */
 .controls {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 28px;
-  padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+  padding: 8px 16px calc(12px + env(safe-area-inset-bottom));
 }
 .ctl {
+  flex: none;
   width: 120px;
   height: 120px;
   border-radius: 50%;
@@ -129,35 +196,27 @@ body {
   padding: 26px;
   box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
 }
-#stop { background: #8d6e63; color: #8d6e63; }
-.ctl:disabled { opacity: .4; }
+#next { background: #29b6f6; color: #29b6f6; }
+.ctl.page { background: #ab47bc; color: #ab47bc; border-radius: 32px; padding: 30px; }
+#page-prev { margin-right: auto; }
+#page-next { margin-left: auto; }
+.ctl.page.off { visibility: hidden; }
+.ctl:disabled { opacity: .35; }
+.ctl:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
 .ctl svg { width: 100%; height: 100%; }
 
+/* Tablet na výšku: dlaždice 2 × 3 */
+@media (orientation: portrait) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+}
+/* Úzká obrazovka (telefon): menší ovládání */
 @media (max-width: 700px) {
-  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .controls { gap: 12px; }
   .ctl { width: 96px; height: 96px; padding: 20px; }
+  .cat { width: 96px; height: 96px; padding: 14px; }
 }
-
-/* --- Kategorie z katalogu (obrázky, bez textu) --- */
-.cats {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-right: 16px;
-  overflow-y: auto;
+/* Nízká obrazovka (notebook s lištou prohlížeče): menší okraje, cíle dál 120 px */
+@media (max-height: 640px) {
+  .kids { padding-top: 8px; }
+  .controls { padding-top: 4px; padding-bottom: 8px; }
 }
-.cat {
-  flex: none;
-  width: 120px;
-  height: 120px;
-  border: none;
-  border-radius: 28px;
-  background: var(--tile);
-  color: var(--tile);
-  padding: 18px;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
-  opacity: .6;
-}
-.cat.active { opacity: 1; outline: 8px solid var(--accent); outline-offset: -8px; }
-.cat svg, .cat img { width: 100%; height: 100%; }
-.tile img { width: 100%; height: 100%; max-height: 32dvh; object-fit: cover; border-radius: 18px; }

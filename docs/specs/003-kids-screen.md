@@ -1,5 +1,5 @@
 # 003 – Dětská obrazovka Velké dlaždice
-Stav: k práci (2026-12-23)
+Stav: hotovo (2026-12-23)
 
 ## Cíl
 Dětská obrazovka podle rozhodnutí 1 (rozložení A): dítě, které neumí číst, si samo vybere kategorii a dlaždici.
@@ -12,9 +12,9 @@ Dětská obrazovka podle rozhodnutí 1 (rozložení A): dítě, které neumí č
 - Žádný odkaz ven ze stránky.
 
 ## Hotovo, když
-- [ ] obrazovka kreslí kategorie a dlaždice z katalogu, výběr kategorie přepne dlaždice (test logiky výběru)
-- [ ] dětská část nemá text nutný k ovládání a cíle dotyku mají aspoň 120 CSS px
-- [ ] na šířce tabletu i notebooku se rozložení vejde bez posouvání stránky
+- [x] obrazovka kreslí kategorie a dlaždice z katalogu, výběr kategorie přepne dlaždice (test logiky výběru)
+- [x] dětská část nemá text nutný k ovládání a cíle dotyku mají aspoň 120 CSS px
+- [x] na šířce tabletu i notebooku se rozložení vejde bez posouvání stránky
 
 ## Předpoklady
 - Zástupné obrázky kategorií (veselé SVG) do doby, než uživatel dodá vlastní.
