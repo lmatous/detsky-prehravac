@@ -13,9 +13,7 @@ Běh, Průvodce ani počty Nápady a Ke schválení nevidí. Přesuny: `backlog-
 - [ ] 015 feat: uložené plány – rodič si uloží plán dne pod obrázkem a spustí ho jedním ťuknutím (rozhodnutí 5, FR-16) · z: chat 2026-12-23 {S · 5–15 min · ~0,3–1 M · Opus}
 
 ## Ke schválení
-
-## K práci
-- [ ] 001 feat: zkušební stránka šesti dlaždic – etapa 1: šest dlaždic (2× MP3/podcast, 2× YouTube, 2× Spotify) k vyzkoušení na tabletu, instalace na plochu, nasazení na GitHub Pages, návod zkoušky pro rodiče; Client ID Spotify jen v nastavení prohlížeče · z: chat 2026-12-23 {M · 10–25 min · ~1–3 M · Opus}
+### přehrávač · čeká na: výsledek zkoušky na tabletu
 - [ ] 002 feat: katalog a kategorie – stránka čte kategorie a dlaždice z `src/catalog.json` (FR-05), chybný katalog ohlásí rodiči a dětskou část nechá běžet, zástupné obrázky kategorií · z: chat 2026-12-23 {S · 5–15 min · ~0,3–1 M · Opus}
 - [ ] 003 feat: dětská obrazovka Velké dlaždice – rozložení A: vlevo kategorie obrázkem, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu, bez textu (FR-01, rozhodnutí 1) · z: chat 2026-12-23 {M · 10–25 min · ~1–3 M · Opus}
 - [ ] 004 feat: motor vlastní zvuk – dlaždice se zdrojem audio hraje MP3 a podcasty prvkem audio i se zhasnutou obrazovkou, obrazovka Právě hraje (FR-02) · z: chat 2026-12-23 {S · 5–15 min · ~0,3–1 M · Opus}
@@ -28,6 +26,9 @@ Běh, Průvodce ani počty Nápady a Ke schválení nevidí. Přesuny: `backlog-
 - [ ] 011 feat: plán dne – rodič seřadí položky se zarážkami, po zarážce jedné naskočí další (FR-12) · z: chat 2026-12-23 {S · 5–15 min · ~0,3–1 M · Opus}
 - [ ] 012 feat: celkový čas a Konec – denní limit, puntíky zbývajícího času, minutu předem přesýpací hodiny „Ještě chvilka“, pak ztišení a obrazovka Konec za PINem; odpočet přežije obnovení (FR-13, FR-14, rozhodnutí 4) · z: chat 2026-12-23 {M · 10–25 min · ~1–3 M · Opus}
 - [ ] 013 feat: večerní vzhled – od nastavitelné hodiny (výchozí 19:00) sám tmavý, ráno světlý (FR-15, rozhodnutí 2) · z: chat 2026-12-23 {S · 5–15 min · ~0,3–1 M · Opus}
+
+## K práci
+- [ ] 001 feat: zkušební stránka šesti dlaždic – etapa 1: šest dlaždic (2× MP3/podcast, 2× YouTube, 2× Spotify) k vyzkoušení na tabletu, instalace na plochu, nasazení na GitHub Pages, návod zkoušky pro rodiče; Client ID Spotify jen v nastavení prohlížeče · z: chat 2026-12-23 {M · 10–25 min · ~1–3 M · Opus}
 
 ## Systém
 - Založeno přes dev-init 2026-12-23 z návrhu `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`; rozhodnutí 8: zkouška na tabletu (detsky-prehravac 001 – zkušební stránka šesti dlaždic) je první, Spotify motor (detsky-prehravac 006 – motor Spotify) má smysl stavět až podle jejího výsledku.
