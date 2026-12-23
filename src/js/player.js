@@ -71,3 +71,22 @@ export function spotifyPlayResult(status) {
   if (status === 404) return 'pripojit';
   return 'chyba';
 }
+
+// Spotify nehlásí „dohráno“: konec se pozná ze stavu přehrávače (player_state_changed).
+// tileUri = co dlaždice pustila (spotify:album:…), seen = přehrávač už tuto dlaždici hrál (starší stav jiného alba
+// se nepočítá), prev = předchozí stav. Konec: přehrávač přešel na jiné album nebo skladbu (Spotify pokračuje samo),
+// nebo zastavil na začátku a v albu už nic dalšího není. Vrací { seen, ended }.
+export function spotifyProgress(tileUri, state, seen = false, prev = null) {
+  if (!state || typeof tileUri !== 'string') return { seen, ended: false };
+  const kind = tileUri.split(':')[1];
+  const single = kind === 'track' || kind === 'episode';
+  const tw = state.track_window || {};
+  const cur = tw.current_track || null;
+  const curUris = cur ? [cur.uri, cur.linked_from && cur.linked_from.uri].filter(Boolean) : [];
+  const ctx = state.context && state.context.uri;
+  const match = single ? curUris.includes(tileUri) : ctx === tileUri;
+  if (!seen) return { seen: match, ended: false };
+  if (!match && (cur || ctx)) return { seen, ended: true };
+  const atEnd = state.paused && state.position === 0 && !(tw.next_tracks || []).length && !!prev && !prev.paused;
+  return { seen, ended: atEnd };
+}

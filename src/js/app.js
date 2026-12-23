@@ -1,7 +1,7 @@
 // Vstup stránky: dětská obrazovka Velké dlaždice (kategorie a dlaždice z katalogu, hraj/pauza, další, zámek)
 // a rodičovský pohled za zámkem a PINem: úpravy katalogu (parent-ui.js), nastavení Spotify, zkouška šesti dlaždic.
 import { TRIAL_TILES, SOURCE_NAMES, loadResults, saveResults, recordResult, summarize, resultText, isTrialTile } from './trial.js';
-import { LAST_KEY, chooseCatalog, imageOf, categoryItems, needsRefresh, freshCatalogUrl } from './catalog.js';
+import { LAST_KEY, chooseCatalog, imageOf, needsRefresh, freshCatalogUrl } from './catalog.js';
 import { GH_TOKEN_KEY, isTokenFormat, blobSha, saveToGitHub, loadFromGitHub } from './github.js';
 import {
   CLIENT_ID_KEY, TOKEN_KEY, VERIFIER_KEY, STATE_KEY, isValidClientId, randomVerifier, challengeFromVerifier,
@@ -15,6 +15,7 @@ import { initialView, selectCategory, turnPage, pageItems, pageCount, nextItem }
 import { screenFor, tapAction, tileImage, progress, mediaInfo } from './player.js';
 import { loadDraft, saveDraft, clearDraft } from './parent.js';
 import { createParentUi } from './parent-ui.js';
+import { loadHeard, saveHeard, markHeard, visibleItems } from './heard.js';
 
 const $ = (id) => document.getElementById(id);
 const store = window.localStorage;
@@ -30,6 +31,7 @@ let conflictRemote = null; // nová verze z GitHubu při souběhu (čeká na roz
 let parentUi = null;
 let view = { category: null, page: 0 }; // vybraná kategorie a stránka dlaždic
 let screen = 'tiles'; // co je vidět: dlaždice, Právě hraje (now), video
+let heard = loadHeard(store); // slyšené příběhy na tomto zařízení (dítě je nevidí)
 
 // --- Výsledky ---
 function setResult(tileId, field, value) {
@@ -41,7 +43,7 @@ function setResult(tileId, field, value) {
 function onState(tileId, status, detail) {
   if (status === 'chyba' && current && current.tile.id === tileId) current.failed = true;
   if (status === 'hraje' && current && current.tile.id === tileId) current.failed = false;
-  if (status === 'konec') { if (current && current.tile.id === tileId) finished(); return; }
+  if (status === 'konec') { if (current && current.tile.id === tileId) { hearStory(current.tile); finished(); } return; }
   if (status === 'pauza') { updateControls(); return; }
   if (!isTrialTile(tileId)) { if (detail) notice(detail); updateControls(); return; }
   const prev = results.tiles[tileId] || {};
@@ -426,7 +428,7 @@ function renderCategories() {
 function renderTiles() {
   const box = $('tiles');
   box.textContent = '';
-  const items = categoryItems(catalog, view.category);
+  const items = visibleItems(catalog, view.category, heard);
   for (const t of pageItems(items, view.page)) {
     const b = document.createElement('button');
     b.type = 'button';
@@ -492,8 +494,23 @@ function setupMediaSession() {
   on('nexttrack', playNext);
 }
 
-// Dohráno: dlaždice se vrátí, hraj/pauza zhasne.
+// Doposlechnutý příběh zmizí z dětské nabídky (hudba zůstává); rodič ho vrátí v rodičovském pohledu.
+function hearStory(tile) {
+  const item = catalog.items.find((it) => it.id === tile.id);
+  setHeard(markHeard(heard, item || tile));
+}
+
+function setHeard(next) {
+  if (next === heard) return;
+  heard = next;
+  saveHeard(store, heard);
+  renderTiles();
+  if (parentUi) parentUi.render();
+}
+
+// Dohráno: dlaždice se vrátí, hraj/pauza zhasne (Spotify po albu sám pokračuje jinou hudbou: zastavit).
 function finished() {
+  if (current) current.engine.stop();
   current = null;
   showScreen('tiles');
   updateControls();
@@ -531,7 +548,7 @@ function playNext() {
   if (!current) return;
   // Dlaždice spuštěná ze zkoušky nemá kategorii: vezme se z katalogu podle id.
   const inCatalog = catalog.items.find((it) => it.id === current.tile.id);
-  const items = categoryItems(catalog, (inCatalog || current.tile).category);
+  const items = visibleItems(catalog, (inCatalog || current.tile).category, heard);
   const next = nextItem(items, current.tile.id);
   if (next) start(next);
 }
@@ -564,8 +581,8 @@ function setupControls() {
   $('page-prev').innerHTML = ICONS.left;
   $('page-next').innerHTML = ICONS.right;
   $('next').addEventListener('click', playNext);
-  $('page-prev').addEventListener('click', () => { view = turnPage(view, -1, categoryItems(catalog, view.category).length); renderTiles(); });
-  $('page-next').addEventListener('click', () => { view = turnPage(view, 1, categoryItems(catalog, view.category).length); renderTiles(); });
+  $('page-prev').addEventListener('click', () => { view = turnPage(view, -1, visibleItems(catalog, view.category, heard).length); renderTiles(); });
+  $('page-next').addEventListener('click', () => { view = turnPage(view, 1, visibleItems(catalog, view.category, heard).length); renderTiles(); });
   const toggle = () => {
     if (!current) return;
     if (current.engine.playing) current.engine.pause(); else current.engine.resume();
@@ -616,6 +633,8 @@ function setupParent() {
     picture,
     getCatalog: () => catalog,
     getCategory: () => view.category,
+    getHeard: () => heard,
+    setHeard,
     setCatalog,
     notice,
     onUnlock: () => { renderDraft(); renderResults(); },

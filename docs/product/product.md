@@ -38,6 +38,9 @@ Motor YouTube: video hraje ve stránce (youtube-nocookie, bez ovládání, celé
 který odkazy ve videu nepustí; ťuknutí na video = pauza, po dohrání se vrátí dlaždice dřív, než YouTube nabídne další videa.
 Motor Spotify: album, playlist i skladba hrají ve stránce (Web Playback SDK, přihlášení PKCE, Client ID a přihlášení jen
 v prohlížeči); bez přihlášení mají dlaždice Spotify zámeček a po ťuknutí se zatřesou, rodičovský pohled nabídne přihlášení.
+Slyšený příběh: doposlechnutá dlaždice druhu příběh zmizí z dětské nabídky (hudba zůstává; konec alba Spotify se pozná
+ze stavu přehrávače); pamatuje se v zařízení, kde dítě poslouchalo. Rodič ji v rodičovském pohledu vrátí dítěti
+(i všechny najednou), nebo skryje napořád.
 
 - Dětská obrazovka jen z obrázků: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu.
 - Tři motory přehrávání: vlastní zvuk (prvek audio), YouTube (IFrame Player), Spotify (Web Playback SDK, přihlášení PKCE).

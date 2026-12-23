@@ -3,7 +3,7 @@
 // Hlášení stavu přes onState(tileId, 'hraje' | 'pauza' | 'konec' | 'chyba', detail).
 import { feedEnclosures, youtubeId, spotifyUri } from './trial.js';
 import { spotifyNowPlaying } from './playing.js';
-import { youtubePlayerVars, youtubeState, spotifyPlayBody, spotifyPlayResult } from './player.js';
+import { youtubePlayerVars, youtubeState, spotifyPlayBody, spotifyPlayResult, spotifyProgress } from './player.js';
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
@@ -162,6 +162,11 @@ export class SpotifyEngine {
           const was = this.paused;
           this.paused = state.paused;
           if (!this.tile) return;
+          // Dohráno (Spotify to samo nehlásí): album skončilo, nebo Spotify pokračuje jinou hudbou.
+          const prog = spotifyProgress(spotifyUri(this.tile.url), state, this.seen, this.last);
+          this.seen = prog.seen;
+          this.last = state;
+          if (prog.ended) { this.onState(this.tile.id, 'konec', ''); return; }
           if (!state.paused) this.onState(this.tile.id, 'hraje', spotifyNowPlaying(state));
           else if (!was) this.onState(this.tile.id, 'pauza', '');
         });
@@ -194,6 +199,8 @@ export class SpotifyEngine {
 
   async play(tile) {
     this.tile = tile;
+    this.seen = false;
+    this.last = null;
     // activateElement musí proběhnout přímo v ťuknutí (mobilní prohlížeče jinak nepustí zvuk).
     if (this.player && this.player.activateElement) this.player.activateElement();
     const body = spotifyPlayBody(spotifyUri(tile.url));

@@ -40,6 +40,10 @@ v něm odkaz, upravíš kategorie a dlaždice, nastavíš Spotify a najdeš zkou
   zmizí) a **Přidat dlaždici**. Nejde-li název dotáhnout, napiš ho sám. Kategorie se pamatuje pro další odkaz.
 - **Dlaždice**: u každé **Skrýt** (dítě ji nevidí, zůstane v katalogu), **Vrátit** a **Smazat** (z katalogu pryč).
   U kategorie vidíš, kolik dlaždic dítě vidí.
+- **Slyšený příběh**: pohádka (druh Příběh) po doposlechnutí sama zmizí z nabídky dítěte, hudba zůstává. V seznamu
+  dlaždic má štítek „slyšená“: **Vrátit dítěti** ji vrátí, **Skrýt napořád** ji skryje (i pro tablet po uložení).
+  **Vrátit všechny slyšené** vrátí všechny najednou. Slyšené se pamatují v zařízení, kde dítě poslouchalo (tablet):
+  vracej je tam. Zastavený nebo nedohraný příběh nezmizí.
 - **Kategorie**: název (jen pro tebe, dítě vidí obrázek), obrázek (kresba ze seznamu, nebo adresa obrázku https://…),
   pořadí šipkami ↑ ↓, **Přidat kategorii**, smazat jde jen prázdná.
 - **Uložit** (hned pod Přidat odkaz): změny jsou nejdřív **neuložené** (nahoře štítek „neuložené změny“) – dítě je

@@ -73,6 +73,7 @@ body {
 .results tr.st-chyba td:nth-child(3) { color: #b3261e; font-weight: 700; }
 .results button { margin: 2px 4px 2px 0; font-size: 14px; padding: 4px 8px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.row[hidden] { display: none; }
 .parent button { font-size: 16px; padding: 8px 12px; border-radius: 8px; border: 1px solid #c9b98f; background: #fffdf5; color: var(--fg); }
 .parent button.primary { background: #1db954; border-color: #168d40; color: #fff; font-weight: 700; }
 .parent button.on { background: var(--accent); border-color: #c9a400; font-weight: 700; }

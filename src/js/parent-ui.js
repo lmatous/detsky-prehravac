@@ -5,7 +5,7 @@ import {
   detectLink, fetchMeta, addLink, setHidden, removeItem, addCategory, renameCategory, setCategoryImage,
   moveCategory, removeCategory,
 } from './parent.js';
-import { categoryItems } from './catalog.js';
+import { isHeard, isStory, heardItems, unhear, visibleItems } from './heard.js';
 import { SOURCE_NAMES } from './trial.js';
 
 const $ = (id) => document.getElementById(id);
@@ -28,7 +28,8 @@ const btn = (text, onClick, cls = '') => {
   return b;
 };
 
-// deps: { store, picture(image) → html, getCatalog(), getCategory(), setCatalog(next), notice(text), onUnlock() }
+// deps: { store, picture(image) → html, getCatalog(), getCategory(), setCatalog(next), getHeard(), setHeard(next),
+//         notice(text), onUnlock() }
 export function createParentUi(deps) {
   const { store, picture } = deps;
   let entered = '';
@@ -192,24 +193,39 @@ export function createParentUi(deps) {
 
   function renderItems() {
     const catalog = deps.getCatalog();
+    const heard = deps.getHeard();
     const box = $('ed-items');
     box.textContent = '';
+    // Slyšené příběhy (na tomto zařízení): dítě je nevidí, dokud je rodič nevrátí.
+    const heardNow = heardItems(catalog, heard);
+    $('heard-line').hidden = !heardNow.length;
+    $('heard-count').textContent = heardNow.length === 1 ? '1 slyšený příběh' : `${heardNow.length} slyšené příběhy`;
     for (const c of catalog.categories) {
       const items = catalog.items.filter((i) => i.category === c.id);
       const m = el('span', { className: 'mini' });
       m.style.setProperty('--tile', c.color || '#ffa726');
       m.innerHTML = picture(c.image);
-      const shown = categoryItems(catalog, c.id).length;
+      const shown = visibleItems(catalog, c.id, heard).length;
       const group = el('div', { className: 'ed-group' }, el('h3', {}, m, `${c.title || c.id} · ${shown} z ${items.length} vidí dítě`));
       for (const it of items) {
         const pic = el('span', { className: 'mini' });
         pic.style.setProperty('--tile', it.color || '#ffa726');
         pic.innerHTML = picture(it.image);
-        const row = el('div', { className: `ed-row${it.hidden ? ' off' : ''}` },
+        const wasHeard = !it.hidden && isStory(it) && isHeard(heard, it.id);
+        const row = el('div', { className: `ed-row${it.hidden || wasHeard ? ' off' : ''}` },
           pic,
           el('span', { className: 'name', textContent: it.title || it.id }),
-          el('span', { className: 'tag', textContent: `${SOURCE_NAMES[it.source]} · ${it.kind === 'story' ? 'příběh' : 'hudba'}${it.hidden ? ' · skrytá' : ''}` }),
-          btn(it.hidden ? 'Vrátit' : 'Skrýt', () => apply(setHidden(deps.getCatalog(), it.id, !it.hidden))),
+          el('span', { className: 'tag', textContent: `${SOURCE_NAMES[it.source]} · ${it.kind === 'story' ? 'příběh' : 'hudba'}${it.hidden ? ' · skrytá' : wasHeard ? ' · slyšená' : ''}` }),
+          wasHeard
+            ? btn('Vrátit dítěti', () => deps.setHeard(unhear(deps.getHeard(), it.id)))
+            : btn(it.hidden ? 'Vrátit' : 'Skrýt', () => {
+              apply(setHidden(deps.getCatalog(), it.id, !it.hidden));
+              if (it.hidden) deps.setHeard(unhear(deps.getHeard(), it.id));
+            }),
+          wasHeard ? btn('Skrýt napořád', () => {
+            apply(setHidden(deps.getCatalog(), it.id, true));
+            deps.setHeard(unhear(deps.getHeard(), it.id));
+          }) : null,
           btn('Smazat', () => {
             if (confirm(`Smazat „${it.title || it.id}“ z katalogu?`)) apply(removeItem(deps.getCatalog(), it.id));
           }));
@@ -254,6 +270,13 @@ export function createParentUi(deps) {
     });
   }
 
+  function setupHeard() {
+    $('heard-all').addEventListener('click', () => {
+      deps.setHeard(unhear(deps.getHeard(), heardItems(deps.getCatalog(), deps.getHeard()).map((it) => it.id)));
+      deps.notice('Slyšené příběhy jsou zpátky v nabídce.');
+    });
+  }
+
   function setupCats() {
     const add = () => {
       const r = addCategory(deps.getCatalog(), { title: $('cat-new').value, image: 'icon:star' });
@@ -275,5 +298,6 @@ export function createParentUi(deps) {
   setupPin();
   setupAdd();
   setupCats();
+  setupHeard();
   return { open, close, render };
 }

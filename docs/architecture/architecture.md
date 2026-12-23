@@ -41,6 +41,9 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
 - `src/js/github.js` – čisté funkce zápisu katalogu: žádosti na rozhraní GitHubu (`getRequest`, `putRequest`: obsah souboru
   `src/catalog.json`, větev main), otisk souboru jako Git (`blobSha`: stránka z něj pozná verzi, ze které rodič změny
   udělal), uložení se souběhem (`saveToGitHub`: jiná verze na GitHubu = nic nepřepíše, vrátí novou). fetch se předává.
+- `src/js/heard.js` – čisté funkce slyšených příběhů: doposlechnutý příběh (`markHeard`, jen druh story), co vidí dítě
+  (`visibleItems`: bez skrytých a slyšených), vrácení (`unhear`), záznam v `localStorage` (`dp.heard`). Konec alba Spotify
+  pozná `spotifyProgress` v `player.js` (Spotify ho samo nehlásí).
 - `src/js/trial.js` – čisté funkce: šest zkušebních dlaždic, rozbor odkazů (YouTube, Spotify, RSS), výsledky v `localStorage`.
 - `src/js/pkce.js` – čisté funkce přihlášení Spotify (PKCE): ověřovač, challenge, adresy a těla žádostí, záznam tokenu,
   stav přihlášení (`loginState`: ok, obnovit, přihlásit, nastavit).
@@ -59,7 +62,7 @@ Aplikace nemá `data/`. V Gitu jen kód, veřejný katalog a vymyšlená testova
 | Kde | Obsah | V Gitu |
 |---|---|---|
 | `src/catalog.json` | katalog: kategorie a dlaždice (veřejný, bez osobních údajů) | ano |
-| `localStorage` prohlížeče | otisk PINu (`dp.parent.pin`), odemčení na 10 minut (`dp.parent.until`), neuložený koncept katalogu (`dp.catalog.draft`), klíč GitHubu (`dp.github.token`, jen na počítači rodiče), Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), klíč GitHubu, slyšené, odpočet, nastavení času | ne |
+| `localStorage` prohlížeče | otisk PINu (`dp.parent.pin`), odemčení na 10 minut (`dp.parent.until`), neuložený koncept katalogu (`dp.catalog.draft`), klíč GitHubu (`dp.github.token`, jen na počítači rodiče), Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), slyšené příběhy (`dp.heard`), odpočet, nastavení času | ne |
 
 ## Logování
 Žádné logy na disk (stránka v prohlížeči); chyby jen do konzole prohlížeče, bez tajemství.

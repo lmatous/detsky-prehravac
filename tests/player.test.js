@@ -99,3 +99,21 @@ test('Spotify: stav přihlášení pro zámeček na dlaždici a rodiče', () => 
   assert.equal(loginState({ accessToken: 'x', expiresAt: now - 1 }, cid, now), 'prihlasit');
   assert.equal(loginState(null, cid, now), 'prihlasit');
 });
+
+test('Spotify: konec alba se pozná ze stavu (přechod jinam, nebo zastavení na začátku bez dalších skladeb)', async () => {
+  const { spotifyProgress } = await import('../src/js/player.js');
+  const album = 'spotify:album:AAAAAAAAAAAAAAAAAAAAAA';
+  const st = (ctx, extra = {}) => ({ paused: false, position: 1000, context: { uri: ctx }, track_window: { current_track: { uri: 'spotify:track:T1' }, next_tracks: [{}] }, ...extra });
+  // Starý stav jiného alba před spuštěním se nepočítá.
+  assert.deepEqual(spotifyProgress(album, st('spotify:album:OLD'), false), { seen: false, ended: false });
+  let p = spotifyProgress(album, st(album), false);
+  assert.deepEqual(p, { seen: true, ended: false });
+  assert.equal(spotifyProgress(album, st(album, { paused: true, position: 5000 }), true, st(album)).ended, false, 'pauza není konec');
+  assert.equal(spotifyProgress(album, st('spotify:playlist:AUTOPLAY'), true, st(album)).ended, true, 'Spotify pokračuje jinou hudbou');
+  const end = st(album, { paused: true, position: 0, track_window: { current_track: { uri: 'spotify:track:T9' }, next_tracks: [] } });
+  assert.equal(spotifyProgress(album, end, true, st(album)).ended, true, 'zastavení na začátku bez dalších skladeb');
+  const track = 'spotify:track:T1';
+  assert.equal(spotifyProgress(track, st(null), false).seen, true);
+  assert.equal(spotifyProgress(track, st(null, { track_window: { current_track: { uri: 'spotify:track:X' } } }), true).ended, true);
+  assert.deepEqual(spotifyProgress(album, null, true), { seen: true, ended: false });
+});
