@@ -2,11 +2,11 @@
 Stav: běží
 Režim: silent
 Oznámení: 15
-Naposledy: 12:20
+Naposledy: 12:35
 Pracuje: Claude Code
 
 ## Tabule
-▶ detsky-prehravac · motory přehrávání · 3 z 13
+▶ detsky-prehravac · rodič a uložení · 6 z 13
 
 ## Zadání
 Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až detsky-prehravac 013 – večerní vzhled) schválený uživatelem po zkoušce na tabletu, plus oprava detsky-prehravac 017 – starý text chyby.
@@ -20,9 +20,9 @@ Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až de
 - [x] 017 starý text chyby — commit cf943f7 · přineslo: u hrající dlaždice zmizí starý text chyby, u Spotify je vidět píseň a album · vyzkoušej: pusť dlaždici Spotify, v pruhu Zkouška u „hraje“ je název písně a alba
 - [x] 002 katalog a kategorie — commit b92ac39 · přineslo: kategorie a dlaždice ze souboru katalogu, chybný katalog nezastaví dětskou část · vyzkoušej: ťukni vlevo na knihu, televizi a kytaru – pokaždé jiné dlaždice
 - [x] 003 dětská obrazovka Velké dlaždice — commit df2c54c · přineslo: kategorie vlevo, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu, žádný text · vyzkoušej: podrž zámek vpravo nahoře asi dvě sekundy – otevře se pruh Zkouška
-- [ ] 004 motor vlastní zvuk
-- [ ] 005 motor YouTube
-- [ ] 006 motor Spotify
+- [x] 004 motor vlastní zvuk — commit 272320f · přineslo: pohádky a MP3 s obrazovkou Právě hraje, pauza i ze zamčené obrazovky · vyzkoušej: pusť pohádku s měsícem, ťukni na velký obrázek, zhasni tablet a pusť ji tlačítkem na zamčené obrazovce
+- [x] 005 motor YouTube — commit f6452b2 · přineslo: video ve stránce pod štítem, z videa se nedá odejít · vyzkoušej: pusť hvězdu, ťukni doprostřed videa i do rohů – YouTube se neotevře
+- [x] 006 motor Spotify — commit bd65788 · přineslo: alba a playlisty Spotify ve stránce, bez přihlášení zámeček na dlaždici · vyzkoušej: v kategorii s kytarou pusť obě alba; se zámečkem podrž zámek v rohu a ťukni Přihlásit ke Spotify
 - [ ] 007 rodičovský pohled za PINem
 - [ ] 008 uložení katalogu do GitHubu
 - [ ] 009 slyšený příběh zmizí
@@ -37,6 +37,9 @@ Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až de
 - Model: Opus 5.5 · odhad celkem L · ~1–4 h · ~7,1 M · Opus
 - 12:20 dávka oprava a obrazovka hotová: detsky-prehravac 017 – starý text chyby, detsky-prehravac 002 – katalog a kategorie, detsky-prehravac 003 – dětská obrazovka Velké dlaždice (testy prošly; zpráva zkoušky přejmenována kvůli auditu)
 - čas: 017+002+003 · odhad XS+S+M · skutečně 10 min · selftest ano
+- 12:35 vydání v0.3.0 (průběžné)
+- 12:35 dávka motory hotová: detsky-prehravac 004 – motor vlastní zvuk, detsky-prehravac 005 – motor YouTube, detsky-prehravac 006 – motor Spotify (testy prošly, audit shoda; Spotify z nového kódu na tabletu zatím nezkoušeno)
+- čas: 004+005+006 · odhad S+S+M · skutečně 15 min · selftest ano
 
 ## Oznámení
 
