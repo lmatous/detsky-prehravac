@@ -2,11 +2,11 @@
 Stav: běží
 Režim: silent
 Oznámení: 15
-Naposledy: 13:09
+Naposledy: 13:21
 Pracuje: Claude Code
 
 ## Tabule
-▶ detsky-prehravac · čas a vzhled · 11 z 13
+▶ detsky-prehravac · přejímka a vydání · 13 z 13
 
 ## Zadání
 Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až detsky-prehravac 013 – večerní vzhled) schválený uživatelem po zkoušce na tabletu, plus oprava detsky-prehravac 017 – starý text chyby.
@@ -28,8 +28,8 @@ Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až de
 - [x] 009 slyšený příběh zmizí — commit 46ec6f9 · přineslo: dohraná pohádka zmizí z dětské nabídky, rodič ji vrátí · vyzkoušej: nech dohrát pohádku, zmizí; v rodičovském pohledu u štítku slyšená ťukni Vrátit dítěti
 - [x] 010 zarážka položky — commit 0ab1620 · přineslo: u dlaždice zarážka bez zarážky, dohrát a konec, nebo minuty · vyzkoušej: u pohádky zvol pět minut, pusť ji – po pěti minutách se zastaví
 - [x] 011 plán dne — commit c07a142 · přineslo: plán dne v rodičovském pohledu, dítě ho najde jako první obrázek vlevo · vyzkoušej: v Plánu dne přidej pohádku s pěti minutami a album dohrát a konec, ťukni Spustit plán teď
-- [ ] 012 celkový čas a Konec
-- [ ] 013 večerní vzhled
+- [x] 012 celkový čas a Konec — commit cead389 · přineslo: čas na den, puntíky zbývajícího času, přesýpací hodiny minutu předem, ztišení a obrazovka Konec za PINem · vyzkoušej: nastav Na den třicet minut, minutu před koncem jsou přesýpací hodiny, na Konci zámek, PIN a Přidat dnes deset minut
+- [x] 013 večerní vzhled — commit 79e0067 · přineslo: od zvolené hodiny je dětská obrazovka sama tmavá, ráno světlá · vyzkoušej: v poli Čas nastav Večer tmavě od na hodinu, která už byla, a zavři rodičovský pohled – obrazovka ztmavne
 - [ ] vydání
 
 ## Deník
@@ -45,6 +45,9 @@ Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až de
 - čas: 007+008 · odhad M+M · skutečně 20 min · selftest ano
 - 13:09 dávka příběhy, zarážky a plán hotová: detsky-prehravac 009 – slyšený příběh zmizí, detsky-prehravac 010 – zarážka položky, detsky-prehravac 011 – plán dne (testy prošly, audit shoda; konec alba Spotify a plán se zhasnutou obrazovkou na tabletu neověřeno)
 - čas: 009+010+011 · odhad S+S+S · skutečně 20 min · selftest ano
+- 13:21 vydání v0.5.0 (průběžné)
+- 13:21 dávka čas a vzhled hotová: detsky-prehravac 012 – celkový čas a Konec, detsky-prehravac 013 – večerní vzhled (testy prošly, audit shoda; ztišení se skutečným zvukem ověří tablet)
+- čas: 012+013 · odhad M+S · skutečně 15 min · selftest ano
 
 ## Oznámení
 
