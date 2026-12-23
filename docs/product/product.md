@@ -71,7 +71,7 @@ Uživatel spustil založení bez otázek, platí doporučení z průvodce návrh
 - Audiotéka mimo rozsah.
 
 ## Otevřené
-- Hraje Spotify ve stránce na tabletu i se zhasnutou obrazovkou? Pustí osobní režim Spotify ovládání přehrávání? (ukáže zkouška)
+- Hraje Spotify ve stránce na tabletu i se zhasnutou obrazovkou? Zkouška 2026-12-23: Spotify, YouTube i vlastní zvuk ve stránce hrají a osobní režim Spotify přehrávání pustí (`docs/reviews/2026-12-23-zkouska-tablet.md`); zhasnutá obrazovka zatím neověřena (detsky-prehravac 018 – zbytek zkoušky na tabletu)
 - Jde sdílení z mobilu rovnou do stránky? (ukáže zkouška)
 - Vlastní obrázky kategorií (zatím zástupné).
 
