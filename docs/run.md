@@ -1,0 +1,43 @@
+# Běh 2026-12-23 12:10
+Stav: běží
+Režim: silent
+Oznámení: 15
+Naposledy: 12:20
+Pracuje: Claude Code
+
+## Tabule
+▶ detsky-prehravac · motory přehrávání · 3 z 13
+
+## Zadání
+Nasaď změny: přehrávač (detsky-prehravac 002 – katalog a kategorie až detsky-prehravac 013 – večerní vzhled) schválený uživatelem po zkoušce na tabletu, plus oprava detsky-prehravac 017 – starý text chyby.
+
+## Předpoklady
+- Zkouška na tabletu: všechny tři motory ve stránce hrají (docs/reviews/2026-12-23-zkouska.md); detsky-prehravac 006 – motor Spotify bez zálohy.
+- detsky-prehravac 018 – zbytek zkoušky na tabletu čeká na uživatele, běh ho nebere.
+- Dávky po souvisejících položkách (stejné soubory): oprava a obrazovka · motory · rodič a uložení · příběhy, zarážky a plán · čas a vzhled.
+
+## Položky
+- [x] 017 starý text chyby — commit cf943f7 · přineslo: u hrající dlaždice zmizí starý text chyby, u Spotify je vidět píseň a album · vyzkoušej: pusť dlaždici Spotify, v pruhu Zkouška u „hraje“ je název písně a alba
+- [x] 002 katalog a kategorie — commit b92ac39 · přineslo: kategorie a dlaždice ze souboru katalogu, chybný katalog nezastaví dětskou část · vyzkoušej: ťukni vlevo na knihu, televizi a kytaru – pokaždé jiné dlaždice
+- [x] 003 dětská obrazovka Velké dlaždice — commit df2c54c · přineslo: kategorie vlevo, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu, žádný text · vyzkoušej: podrž zámek vpravo nahoře asi dvě sekundy – otevře se pruh Zkouška
+- [ ] 004 motor vlastní zvuk
+- [ ] 005 motor YouTube
+- [ ] 006 motor Spotify
+- [ ] 007 rodičovský pohled za PINem
+- [ ] 008 uložení katalogu do GitHubu
+- [ ] 009 slyšený příběh zmizí
+- [ ] 010 zarážka položky
+- [ ] 011 plán dne
+- [ ] 012 celkový čas a Konec
+- [ ] 013 večerní vzhled
+- [ ] vydání
+
+## Deník
+- 12:10 start
+- Model: Opus 5.5 · odhad celkem L · ~1–4 h · ~7,1 M · Opus
+- 12:20 dávka oprava a obrazovka hotová: detsky-prehravac 017 – starý text chyby, detsky-prehravac 002 – katalog a kategorie, detsky-prehravac 003 – dětská obrazovka Velké dlaždice (testy prošly; zpráva zkoušky přejmenována kvůli auditu)
+- čas: 017+002+003 · odhad XS+S+M · skutečně 10 min · selftest ano
+
+## Oznámení
+
+## Výsledek
