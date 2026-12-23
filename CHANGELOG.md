@@ -4,6 +4,13 @@ Formát: Keep a Changelog. Čísla verzí: Semantic Versioning (MAJOR.MINOR.PATC
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-23
+### Added
+- plán dne – rodič seřadí dlaždice se zarážkami a vidí, kolik minut plán zabere; dítě ho najde vlevo jako první obrázek, po zarážce nebo dohrání jedné naskočí další, po poslední se přehrávání zastaví; Spustit plán teď z rodičovského pohledu (011)
+- zarážka položky – rodič u dlaždice zvolí 5–60 minut nebo „dohrát a konec“, po zarážce se přehrávání zastaví; počítá se jen přehrávání, odpočet přežije obnovení stránky a proužek ukazuje, kolik ze zarážky uběhlo (010)
+- slyšený příběh zmizí – doposlechnutá pohádka zmizí z dětské nabídky, hudba zůstává; rodič ji vrátí dítěti (i všechny najednou), nebo skryje napořád; konec alba Spotify se pozná sám (009)
+- uložení katalogu do GitHubu – tlačítko Uložit do GitHubu zapíše katalog (klíč jen v prohlížeči rodiče), změnu z jiného počítače nepřepíše potichu, tablet si nový katalog stáhne sám po 10 minutách nečinnosti; návod na klíč s nejmenším oprávněním (008)
+- rodičovský pohled za PINem – vložený odkaz (YouTube, Spotify, MP3, podcast) sám dotáhne název a obrázek a přidá dlaždici; dlaždice skrýt, vrátit, smazat; kategorie přidat, přejmenovat, obrázek a pořadí; zámek v pravém dolním rohu mimo dlaždice (007)
 ## [0.4.0] - 2026-12-23
 ### Added
 - motor Spotify – album, playlist i skladba hrají ve stránce, bez přihlášení zámeček na dlaždici a nabídka přihlášení pro rodiče (006)

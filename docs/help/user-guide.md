@@ -1,5 +1,5 @@
 # Dětský přehrávač – návod pro rodiče
-Version: 0.4.0
+Version: 0.5.0
 Updated: 2026-12-23
 
 Hotová je dětská obrazovka Velké dlaždice s obsahem z katalogu a za zámkem a PINem rodičovský pohled: přidáš

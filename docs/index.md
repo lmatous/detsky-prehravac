@@ -1,7 +1,7 @@
 # detsky-prehravac – index
 
 <!-- Píše tools/index.sh (`dev-lifecycle` 172 – společný index aplikace), obnovuje ho vydání; ručně neupravuj. -->
-Mapa aplikace pro Clauda i pro tebe: čti ji místo procházení souborů. Verze 0.4.0.
+Mapa aplikace pro Clauda i pro tebe: čti ji místo procházení souborů. Verze 0.5.0.
 
 ## Co to je
 Druh: aplikace Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md` (návrh z chatu 2026-12-23, platná verze nahoře).
@@ -31,20 +31,25 @@ Druh: aplikace Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac
   - podsložky: `workflows/`
 - `docs/` – dokumenty: zadání, produkt, pravidla, běhy, rozbory · souborů: 16
   - podsložky: `architecture/`, `help/`, `product/`, `reviews/`, `runs/`, `specs/`
-- `src/` – zdrojový kód · souborů: 18
+- `src/` – zdrojový kód · souborů: 24
   - podsložky: `css/`, `icons/`, `js/`
   - `catalog.json`
   - `index.html` – Dětský přehrávač
   - `manifest.webmanifest`
   - `sw.js` – Service worker: instalace na plochu a otevření stránky i bez internetu.
-- `tests/` – testy · souborů: 8
+- `tests/` – testy · souborů: 13
   - podsložky: `data/`
   - `catalog.test.js` – Zkoušky katalogu: node --test (bez knihoven). Data jsou vymyšlená.
+  - `github.test.js` – Zkoušky uložení katalogu do GitHubu: sestavení žádostí, souběh, chyby klíče. node --test, bez sítě:
+  - `heard.test.js` – Zkoušky slyšených příběhů (FR-10): doposlechnutý příběh zmizí z nabídky, hudba zůstává, rodič ho vrátí.
   - `kids.test.js` – Zkoušky dětské obrazovky: logika výběru a stránek (node --test) a kontrola stránky bez textu a s velkými cíli.
+  - `parent.test.js` – Zkoušky rodičovského pohledu: PIN, rozpoznání odkazu, název a obrázek, úpravy katalogu, koncept.
   - `pkce.test.js` – Zkoušky pomocných funkcí přihlášení PKCE: node --test (bez knihoven). Data jsou vymyšlená.
+  - `plan.test.js` – Zkoušky plánu dne (FR-12): pořadí, zarážky kroků, další krok, kontrola v katalogu a úpravy rodiče.
   - `player.test.js` – Zkoušky přehrávání na dětské obrazovce (player.js): obrazovka, ťuknutí, proužek a popis pro systém.
   - `playing.test.js` – Zkoušky textu „co hraje“: node --test (bez knihoven). Data jsou vymyšlená.
   - `pwa.test.js` – Zkoušky instalace na plochu: manifest, ikony a soubory service workeru existují. node --test, bez knihoven.
+  - `timer.test.js` – Zkoušky zarážky položky (FR-11) a měřáku času přehrávání: podvržené hodiny (čísla ms) a úložiště (Map).
   - `trial.test.js` – Zkoušky katalogu zkoušky a uložení výsledků: node --test (bez knihoven). Data jsou vymyšlená.
 - `tools/` – skripty · souborů: 15
   - podsložky: `dev/`
