@@ -132,3 +132,8 @@ export function resultText(results, env = '') {
   }
   return lines.join('\n');
 }
+
+// Patří dlaždice ke zkoušce? Výsledky zkoušky se zapisují jen u šesti zkušebních dlaždic.
+export function isTrialTile(id) {
+  return TRIAL_TILES.some((t) => t.id === id);
+}

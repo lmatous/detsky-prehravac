@@ -1,5 +1,46 @@
 {
   "version": 1,
-  "categories": [],
-  "items": []
+  "categories": [
+    { "id": "pohadky", "image": "icon:cat-stories", "color": "#7e57c2" },
+    { "id": "videa", "image": "icon:cat-videos", "color": "#ef5350" },
+    { "id": "pisnicky", "image": "icon:cat-music", "color": "#66bb6a" }
+  ],
+  "items": [
+    {
+      "id": "audio-mp3", "category": "pohadky", "source": "audio", "kind": "story",
+      "title": "Sůl nad zlato", "note": "Český rozhlas, Klasické pohádky",
+      "url": "https://portal.rozhlas.cz/sites/default/files/audios/a0eedeea91c4923869a5fc79cb27b4ca.mp3",
+      "image": "icon:moon", "color": "#7e57c2"
+    },
+    {
+      "id": "audio-podcast", "category": "pohadky", "source": "audio", "kind": "story",
+      "title": "Klasické pohádky (nejnovější díl)", "note": "Český rozhlas, podcast Klasické pohádky",
+      "feed": "https://api.mujrozhlas.cz/rss/podcast/48dcf401-e0b1-37b1-967b-8965df895ff1.rss",
+      "image": "icon:radio", "color": "#26a69a"
+    },
+    {
+      "id": "youtube-star", "category": "videa", "source": "youtube", "kind": "music",
+      "title": "Twinkle Twinkle Little Star", "note": "Super Simple Songs",
+      "url": "https://www.youtube.com/watch?v=yCjJyiqpAuU",
+      "image": "icon:star", "color": "#ef5350"
+    },
+    {
+      "id": "youtube-fish", "category": "videa", "source": "youtube", "kind": "music",
+      "title": "Baby Shark", "note": "Pinkfong",
+      "url": "https://www.youtube.com/watch?v=XqZsoesa55w",
+      "image": "icon:fish", "color": "#42a5f5"
+    },
+    {
+      "id": "spotify-a", "category": "pisnicky", "source": "spotify", "kind": "music",
+      "title": "Nemít prachy – nevadí", "note": "Svěrák, Uhlíř, Sedmihlásek (album)",
+      "url": "https://open.spotify.com/album/1SP4dxOMjOWCnyc4QCgFGk",
+      "image": "icon:note", "color": "#66bb6a"
+    },
+    {
+      "id": "spotify-b", "category": "pisnicky", "source": "spotify", "kind": "music",
+      "title": "Ty nejlepší písničky", "note": "Svěrák, Uhlíř (výběr)",
+      "url": "https://open.spotify.com/album/7Dn0i8exeEClr1n0iG5JPB",
+      "image": "icon:notes", "color": "#ffa726"
+    }
+  ]
 }

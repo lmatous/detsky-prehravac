@@ -21,7 +21,10 @@ Updated: 2026-12-23
 Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou složku a stránka ho čte relativně.
 
 ## Klíčové části a tok dat
-- `src/js/catalog.js` – čisté funkce: načtení a kontrola katalogu (`parseCatalog`, `validateCatalog`). Bez prohlížeče, testuje Node.
+- `src/js/catalog.js` – čisté funkce: načtení a kontrola katalogu (`parseCatalog`, `validateCatalog`), výběr katalogu
+  pro stránku (`chooseCatalog`: nový soubor, jinak poslední dobrý z prohlížeče, jinak prázdný), obrázek (`imageOf`:
+  `icon:<název>` = vlastní kresba, cesta nebo https) a dlaždice kategorie (`categoryItems`, bez skrytých). Bez prohlížeče, testuje Node.
+- `src/js/playing.js` – čisté funkce: co právě hraje (Spotify: píseň a album) a jaký text zapsat k výsledku zkoušky.
 - `src/js/app.js` – vstup zkušební stránky: dlaždice, ovládání, místo pro rodiče (výsledky, Spotify), měření zhasnuté
   obrazovky (`visibilitychange`: posun přehrávání během skrytí), registrace service workeru.
 - `src/js/trial.js` – čisté funkce: šest zkušebních dlaždic, rozbor odkazů (YouTube, Spotify, RSS), výsledky v `localStorage`.
@@ -40,7 +43,7 @@ Aplikace nemá `data/`. V Gitu jen kód, veřejný katalog a vymyšlená testova
 | Kde | Obsah | V Gitu |
 |---|---|---|
 | `src/catalog.json` | katalog: kategorie a dlaždice (veřejný, bez osobních údajů) | ano |
-| `localStorage` prohlížeče | PIN, Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), klíč GitHubu, slyšené, odpočet, nastavení času | ne |
+| `localStorage` prohlížeče | PIN, Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), klíč GitHubu, slyšené, odpočet, nastavení času | ne |
 
 ## Logování
 Žádné logy na disk (stránka v prohlížeči); chyby jen do konzole prohlížeče, bez tajemství.

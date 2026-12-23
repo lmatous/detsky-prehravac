@@ -7,6 +7,8 @@ Nápověda: `docs/help/user-guide.md` (návod pro rodiče) · co umí a pro koho
 ## Co umí
 - Zkušební stránka šesti dlaždic: 2× pohádka (MP3 a podcast), 2× YouTube, 2× Spotify; nahoře výsledek zkoušky
   pro rodiče (co hraje, hraje-li se zhasnutou obrazovkou) a nastavení Spotify (Client ID jen v prohlížeči).
+- Katalog `src/catalog.json`: kategorie (zástupné obrázky) a dlaždice; chybný katalog ohlásí rodiči v pruhu Zkouška
+  a dětská část jede s posledním dobrým.
 - Instalace na plochu (manifest, service worker, vlastní ikony), otevře se i bez internetu.
 - Nasazení na GitHub Pages přes GitHub Actions (`.github/workflows/pages.yml`), až bude repozitář veřejný.
 - Co přibude, je v `docs/backlog.md`; návod zkoušky v `docs/help/user-guide.md`.

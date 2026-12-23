@@ -1,18 +1,21 @@
 // Zkušební stránka šesti dlaždic (detsky-prehravac 001 – zkušební stránka šesti dlaždic):
 // dlaždice spustí svůj motor, výsledek zkoušky se zapisuje do localStorage a ukazuje rodiči nahoře.
-import { TRIAL_TILES, SOURCE_NAMES, loadResults, saveResults, recordResult, summarize, resultText } from './trial.js';
+import { SOURCE_NAMES, loadResults, saveResults, recordResult, summarize, resultText, isTrialTile } from './trial.js';
+import { CATALOG_URL, LAST_KEY, chooseCatalog, imageOf, categoryItems } from './catalog.js';
 import {
   CLIENT_ID_KEY, TOKEN_KEY, VERIFIER_KEY, STATE_KEY, isValidClientId, randomVerifier, challengeFromVerifier,
   redirectUriFor, buildAuthUrl, tokenRequestBody, refreshRequestBody, tokenRecord, tokenValid, parseCallback, TOKEN_URL,
 } from './pkce.js';
 import { AudioEngine, YouTubeEngine, SpotifyEngine } from './engines.js';
-import { ICONS, BADGES } from './icons.js';
+import { ICONS, BADGES, iconSvg } from './icons.js';
 import { resultDetail } from './playing.js';
 
 const $ = (id) => document.getElementById(id);
 const store = window.localStorage;
 let results = loadResults(store);
 let current = null; // { tile, engine }
+let catalog = { version: 1, categories: [], items: [] };
+let category = null; // id vybrané kategorie
 
 // --- Výsledky ---
 function setResult(tileId, field, value) {
@@ -22,6 +25,7 @@ function setResult(tileId, field, value) {
 }
 
 function onState(tileId, status, detail) {
+  if (!isTrialTile(tileId)) { if (detail) notice(detail); updateControls(); return; }
   const prev = results.tiles[tileId] || {};
   if (prev.status !== status) setResult(tileId, 'status', status);
   // Hraje: starý text chyby zmizí, místo něj co hraje (Spotify: píseň a album).
@@ -153,16 +157,70 @@ const engines = {
   spotify: new SpotifyEngine(onState, getToken),
 };
 
+// --- Katalog: kategorie a dlaždice (catalog.json) ---
+// Obrázek z katalogu: vlastní kresba (icon:…) nebo obrázek ze souboru či https adresy.
+function picture(image) {
+  const img = imageOf(image);
+  if (!img) return iconSvg('star');
+  if (img.type === 'icon') return iconSvg(img.name);
+  const el = document.createElement('img');
+  el.src = img.src;
+  el.alt = '';
+  el.draggable = false;
+  return el.outerHTML;
+}
+
+async function loadCatalog() {
+  let text = null;
+  try {
+    const res = await fetch(CATALOG_URL, { cache: 'no-store' });
+    if (res.ok) text = await res.text();
+  } catch { text = null; }
+  const pick = chooseCatalog(text, store.getItem(LAST_KEY));
+  if (pick.source === 'file') store.setItem(LAST_KEY, text);
+  catalog = pick.catalog;
+  if (pick.errors.length) {
+    const how = pick.source === 'last' ? 'dětská část jede s posledním dobrým katalogem' : 'dětská část je zatím prázdná';
+    catalogNotice(`Katalog: ${pick.errors.slice(0, 5).join('; ')}${pick.errors.length > 5 ? ' …' : ''} – ${how}.`);
+  }
+  if (!catalog.categories.some((c) => c.id === category)) category = catalog.categories[0] ? catalog.categories[0].id : null;
+}
+
+function catalogNotice(text) {
+  const n = $('catalog-notice');
+  n.textContent = text;
+  n.hidden = false;
+}
+
+function renderCategories() {
+  const box = $('cats');
+  box.textContent = '';
+  for (const c of catalog.categories) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cat';
+    b.style.setProperty('--tile', c.color || '#ffa726');
+    b.dataset.id = c.id;
+    b.setAttribute('aria-label', c.title || c.id);
+    b.classList.toggle('active', c.id === category);
+    b.innerHTML = picture(c.image);
+    b.addEventListener('click', () => { category = c.id; renderCategories(); renderTiles(); });
+    box.appendChild(b);
+  }
+}
+
 function renderTiles() {
   const box = $('tiles');
-  for (const t of TRIAL_TILES) {
+  box.textContent = '';
+  for (const t of categoryItems(catalog, category)) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'tile';
-    b.style.setProperty('--tile', t.color);
+    b.style.setProperty('--tile', t.color || '#ffa726');
     b.dataset.id = t.id;
-    b.setAttribute('aria-label', `${t.title} (${SOURCE_NAMES[t.source]})`);
-    b.innerHTML = `${ICONS[t.icon]}<span class="badge">${BADGES[t.source]}</span>`;
+    b.setAttribute('aria-label', `${t.title || t.id} (${SOURCE_NAMES[t.source]})`);
+    b.classList.toggle('active', !!(current && current.tile.id === t.id));
+    b.innerHTML = `${picture(t.image)}<span class="badge">${BADGES[t.source]}</span>`;
     b.addEventListener('click', () => start(t));
     box.appendChild(b);
   }
@@ -240,6 +298,8 @@ function setupScreenOff() {
 }
 
 async function startApp() {
+  await loadCatalog();
+  renderCategories();
   renderTiles();
   setupControls();
   setupSpotify();

@@ -12,7 +12,20 @@ export const ICONS = {
   play: S(`<path ${W} d="M32 20l48 30-48 30z"/>`),
   pause: S(`<rect ${W} x="26" y="20" width="16" height="60" rx="4"/><rect ${W} x="58" y="20" width="16" height="60" rx="4"/>`),
   stop: S(`<rect ${W} x="24" y="24" width="52" height="52" rx="8"/>`),
+  // Zástupné obrázky kategorií (do doby, než rodič dodá vlastní): kniha s měsícem, televize, kytara.
+  'cat-stories': S(`<path ${W} d="M12 30q19-8 36 2v50q-17-10-36-2zM52 32q17-10 36-2v50q-19-8-36 2z"/><path fill="currentColor" d="M74 40a8 8 0 1 0 6 12 6.5 6.5 0 1 1-6-12z"/>`),
+  'cat-videos': S(`<rect ${W} x="10" y="24" width="80" height="54" rx="10"/><path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M36 10l14 13 14-13"/><path fill="currentColor" d="M42 38l22 13-22 13z"/>`),
+  'cat-music': S(`<circle ${W} cx="40" cy="64" r="24"/><circle fill="currentColor" cx="40" cy="64" r="8"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M52 52 82 20"/><rect ${W} x="76" y="8" width="16" height="16" rx="4" transform="rotate(45 84 16)"/>`),
+  next: S(`<path ${W} d="M18 20l40 30-40 30z"/><rect ${W} x="64" y="20" width="14" height="60" rx="4"/>`),
+  left: S(`<path stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M62 18 30 50l32 32"/>`),
+  right: S(`<path stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M38 18l32 32-32 32"/>`),
+  lock: S(`<rect ${W} x="22" y="44" width="56" height="44" rx="8"/><path stroke="#fff" stroke-width="9" fill="none" d="M34 46V34a16 16 0 0 1 32 0v12"/><circle fill="currentColor" cx="50" cy="64" r="6"/>`),
 };
+
+// Vlastní kresba podle názvu z katalogu („icon:<název>“); neznámý název = hvězda.
+export function iconSvg(name) {
+  return ICONS[name] || ICONS.star;
+}
 
 // Malý znak motoru v rohu dlaždice (pro rodiče, bez textu): reproduktor, obrazovka, sluchátka (žádná loga služeb).
 export const BADGES = {

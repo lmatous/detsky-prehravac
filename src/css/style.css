@@ -137,3 +137,27 @@ body {
   .tiles { grid-template-columns: repeat(2, 1fr); }
   .ctl { width: 96px; height: 96px; padding: 20px; }
 }
+
+/* --- Kategorie z katalogu (obrázky, bez textu) --- */
+.cats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-right: 16px;
+  overflow-y: auto;
+}
+.cat {
+  flex: none;
+  width: 120px;
+  height: 120px;
+  border: none;
+  border-radius: 28px;
+  background: var(--tile);
+  color: var(--tile);
+  padding: 18px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+  opacity: .6;
+}
+.cat.active { opacity: 1; outline: 8px solid var(--accent); outline-offset: -8px; }
+.cat svg, .cat img { width: 100%; height: 100%; }
+.tile img { width: 100%; height: 100%; max-height: 32dvh; object-fit: cover; border-radius: 18px; }
