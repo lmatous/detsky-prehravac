@@ -3,6 +3,7 @@
 // Hlášení stavu přes onState(tileId, 'hraje' | 'pauza' | 'konec' | 'chyba', detail).
 import { feedEnclosures, youtubeId, spotifyUri } from './trial.js';
 import { spotifyNowPlaying } from './playing.js';
+import { youtubePlayerVars, youtubeState } from './player.js';
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
@@ -88,6 +89,7 @@ export class YouTubeEngine {
     try {
       await this.load();
       const videoId = youtubeId(tile.url);
+      if (!videoId) throw new Error('YouTube: odkaz bez videa');
       if (this.player) {
         this.player.loadVideoById(videoId);
         return;
@@ -98,13 +100,11 @@ export class YouTubeEngine {
           videoId,
           width: '100%',
           height: '100%',
-          playerVars: {
-            autoplay: 1, playsinline: 1, rel: 0, controls: 0, disablekb: 1, fs: 0,
-            iv_load_policy: 3, modestbranding: 1, origin: location.origin,
-          },
+          playerVars: youtubePlayerVars(location.origin),
           events: {
             onReady: (e) => { e.target.playVideo(); resolve(); },
-            onStateChange: (e) => { if (e.data === 1 && this.tile) this.onState(this.tile.id, 'hraje', ''); },
+            // Dohráno: zpátky na dlaždice dřív, než YouTube ukáže návrhy dalších videí.
+            onStateChange: (e) => { const st = youtubeState(e.data); if (st && this.tile) this.onState(this.tile.id, st, ''); },
             onError: (e) => { if (this.tile) this.onState(this.tile.id, 'chyba', `YouTube: chyba ${e.data}`); resolve(); },
           },
         });

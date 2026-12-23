@@ -383,8 +383,9 @@ function setupControls() {
     setTimeout(updateControls, 300);
   };
   $('toggle').addEventListener('click', toggle);
-  // Ťuknutí na velký obrázek Právě hraje = hraj/pauza.
+  // Ťuknutí na velký obrázek Právě hraje = hraj/pauza; u videa ťuknutí na štít přes video totéž (odkazy ve videu nejdou).
   $('now-art').addEventListener('click', toggle);
+  $('shield').addEventListener('click', toggle);
   $('stop').addEventListener('click', stopAll);
   $('copy').addEventListener('click', async () => {
     const text = resultText(results, navigator.userAgent);

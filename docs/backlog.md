@@ -16,7 +16,6 @@ Běh, Průvodce ani počty Nápady a Ke schválení nevidí. Přesuny: `backlog-
 
 ## K práci
 - [?] 018 change: zbytek zkoušky na tabletu – čeká na tebe: u jedné pohádky, jednoho videa a jednoho alba ze Spotify zhasni tablet na 30 s (tabulka Zkouška se vyplní sama) a napiš do chatu, jestli hraje Bluetooth reproduktor, drží připnutí aplikace i při tahu z okraje a neotevře se z videa YouTube; stavbu přehrávače neblokuje, rozhodne o FR-02 se zhasnutou obrazovkou a o zamčení tabletu (`docs/help/user-guide.md`, oddíl 4) · z: chat 2026-12-23 {XS · do 5 min · ~0,1 M · Opus}
-- [ ] 005 feat: motor YouTube – dlaždice se zdrojem youtube hraje video ve stránce (IFrame Player) bez odkazů ven z dětské části (FR-03, NFR-06) · z: chat 2026-12-23 @„přehrávač“ {S · 5–15 min · ~0,3–1 M · Opus}
 - [ ] 006 feat: motor Spotify – přihlášení PKCE a přehrávání ve stránce přes Web Playback SDK, Client ID jen v prohlížeči rodiče (FR-04) · z: chat 2026-12-23 @„přehrávač“ {M · 10–25 min · ~1–3 M · Opus}
 - [ ] 007 feat: rodičovský pohled za PINem – podržení zámku a PIN, vložení odkazu s dotaženým obrázkem a názvem (≈ 20 s), kategorie, skrýt a vrátit (FR-06–FR-08) · z: chat 2026-12-23 @„přehrávač“ {M · 10–25 min · ~1–3 M · Opus}
 - [ ] 008 feat: uložení katalogu do GitHubu – rodičovský pohled zapíše `src/catalog.json` přes rozhraní GitHubu, klíč jen v prohlížeči rodiče; tablet si změnu načte sám (FR-09) · z: chat 2026-12-23 @„přehrávač“ {M · 10–25 min · ~1–3 M · Opus}
@@ -30,6 +29,7 @@ Běh, Průvodce ani počty Nápady a Ke schválení nevidí. Přesuny: `backlog-
 - Založeno přes dev-init 2026-12-23 z návrhu `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`; rozhodnutí 8: zkouška na tabletu (detsky-prehravac 001 – zkušební stránka šesti dlaždic) je první, Spotify motor (detsky-prehravac 006 – motor Spotify) má smysl stavět až podle jejího výsledku.
 
 ## Hotovo
+- [x] 005 feat: motor YouTube – dlaždice se zdrojem youtube hraje video ve stránce (IFrame Player) bez odkazů ven z dětské části (FR-03, NFR-06) · z: chat 2026-12-23 @„přehrávač“ — běh 2026-12-23
 - [x] 004 feat: motor vlastní zvuk – dlaždice se zdrojem audio hraje MP3 a podcasty prvkem audio i se zhasnutou obrazovkou, obrazovka Právě hraje (FR-02) · z: chat 2026-12-23 @„přehrávač“ — běh 2026-12-23
 - [x] 003 feat: dětská obrazovka Velké dlaždice – rozložení A: vlevo kategorie obrázkem, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu, bez textu (FR-01, rozhodnutí 1) · z: chat 2026-12-23 @„přehrávač“ — běh 2026-12-23
 - [x] 002 feat: katalog a kategorie – stránka čte kategorie a dlaždice z `src/catalog.json` (FR-05), chybný katalog ohlásí rodiči a dětskou část nechá běžet, zástupné obrázky kategorií · z: chat 2026-12-23 @„přehrávač“ — běh 2026-12-23

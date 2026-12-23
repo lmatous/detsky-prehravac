@@ -2,7 +2,9 @@
 // Data jsou vymyšlená.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { screenFor, tapAction, tileImage, progress, mediaInfo } from '../src/js/player.js';
+import {
+  screenFor, tapAction, tileImage, progress, mediaInfo, youtubePlayerVars, youtubeState,
+} from '../src/js/player.js';
 
 const song = { id: 'a1', source: 'audio', title: 'Ukolébavka', note: 'Vymyšlený autor', image: 'icon:moon' };
 const video = { id: 'v1', source: 'youtube', image: 'icon:star' };
@@ -45,4 +47,28 @@ test('popis pro zamčenou obrazovku: název, poznámka, obrázek jako celá adre
   assert.equal(mediaInfo({ ...song, image: 'img/a.png' }, base).artwork[0].src, 'https://example.org/prehravac/img/a.png');
   assert.equal(mediaInfo({ ...song, image: 'https://example.com/b.jpg' }, base).artwork[0].src, 'https://example.com/b.jpg');
   assert.equal(mediaInfo({ id: 'x' }, base).title, '');
+});
+
+test('YouTube bez odkazů ven: bez ovládání, klávesnice, celé obrazovky, poznámek a cizích návrhů', () => {
+  const v = youtubePlayerVars('https://example.org');
+  assert.equal(v.controls, 0);
+  assert.equal(v.disablekb, 1);
+  assert.equal(v.fs, 0);
+  assert.equal(v.rel, 0);
+  assert.equal(v.iv_load_policy, 3);
+  assert.equal(v.playsinline, 1);
+  assert.equal(v.origin, 'https://example.org');
+});
+
+test('stav YouTube: hraje, pauza, dohráno; načítání nic', () => {
+  assert.deepEqual([1, 2, 0, 3, -1, 5].map(youtubeState), ['hraje', 'pauza', 'konec', null, null, null]);
+});
+
+test('štít přes celé video: v dětské části nejde ťuknout na odkazy YouTube', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../src/index.html', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/css/style.css', import.meta.url), 'utf8');
+  assert.match(html, /<div id="stage"[^>]*>\s*<div id="yt"><\/div>[\s\S]*?<div id="shield" class="shield"><\/div>/);
+  assert.match(css, /\.shield\s*\{[^}]*inset:\s*0[^}]*z-index:\s*2/);
+  assert.doesNotMatch(html, /<a\s/i);
 });

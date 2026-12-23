@@ -41,3 +41,17 @@ export function mediaInfo(tile, base) {
     artwork: [{ src: artwork, sizes: '512x512' }],
   };
 }
+
+// YouTube (IFrame Player): nastavení přehrávače bez odkazů ven – bez ovládání, klávesnice, celé obrazovky,
+// poznámek a návrhů z cizích kanálů. origin = adresa stránky (location.origin).
+export function youtubePlayerVars(origin) {
+  return {
+    autoplay: 1, playsinline: 1, rel: 0, controls: 0, disablekb: 1, fs: 0,
+    iv_load_policy: 3, modestbranding: 1, cc_load_policy: 0, origin,
+  };
+}
+
+// Stav přehrávače YouTube (onStateChange) → stav motoru: 1 hraje, 2 pauza, 0 dohráno; ostatní (načítání) nic.
+export function youtubeState(code) {
+  return { 1: 'hraje', 2: 'pauza', 0: 'konec' }[code] || null;
+}

@@ -9,6 +9,7 @@ Nápověda: `docs/help/user-guide.md` (návod pro rodiče) · co umí a pro koho
   a další, zámek v rohu; bez textu, cíle dotyku aspoň 120 CSS px.
 - Vlastní zvuk (MP3, podcast – nejnovější díl): obrazovka Právě hraje s velkým obrázkem a proužkem, hraje i se
   zhasnutou obrazovkou (pauza a další i ze zamčené obrazovky a sluchátek), po dohrání zpět dlaždice.
+- YouTube: video ve stránce pod štítem (žádný odkaz ven), ťuknutí = pauza, po dohrání zpět dlaždice bez návrhů dalších videí.
 - Zkouška šesti dlaždic za zámkem (podržet): 2× pohádka (MP3 a podcast), 2× YouTube, 2× Spotify; výsledek zkoušky
   pro rodiče (co hraje, hraje-li se zhasnutou obrazovkou) a nastavení Spotify (Client ID jen v prohlížeči).
 - Katalog `src/catalog.json`: kategorie (zástupné obrázky) a dlaždice; chybný katalog ohlásí rodiči v pruhu Zkouška

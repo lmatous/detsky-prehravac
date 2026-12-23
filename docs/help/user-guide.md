@@ -15,7 +15,8 @@ Hotová je dětská obrazovka Velké dlaždice s obsahem z katalogu a za zámkem
     nadechuje; ťuknutí na něj = pauza) a pod ním žlutý proužek, kolik je přehráno. Ťuknutí na kategorii ukáže dlaždice
     a hraje dál; ťuknutí na hrající dlaždici vrátí Právě hraje. Po dohrání se vrátí dlaždice. Pauza a další jdou i ze
     zamčené obrazovky tabletu a z tlačítek sluchátek či reproduktoru;
-  - u videa se místo dlaždic ukáže video; ťuknutí na kategorii ho zastaví a vrátí dlaždice.
+  - u videa se místo dlaždic ukáže video; ťuknutí na video = pauza a znovu hraj (na odkazy ve videu ťuknout nejde),
+    ťuknutí na kategorii ho zastaví a vrátí dlaždice. Po dohrání se vrátí dlaždice dřív, než YouTube nabídne další videa.
 - Dlaždice teď: měsíc – pohádka MP3 (Český rozhlas, Klasické pohádky), rádio – podcast Klasické pohádky (vždy
   nejnovější díl), hvězda a rybka – dvě dětská videa z YouTube, dvě noty – dvě alba Svěráka a Uhlíře na Spotify
   (jen s Premium). Dlaždice Spotify je celé album, ne jedna píseň: hraje od první písně alba. V tabulce u stavu

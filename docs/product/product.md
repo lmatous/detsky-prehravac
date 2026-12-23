@@ -27,6 +27,8 @@ Katalog a kategorie: stránka čte kategorie a dlaždice z `src/catalog.json` (z
 zkušebními dlaždicemi a zástupnými obrázky); chybný katalog ohlásí rodiči a dětská část jede s posledním dobrým.
 Motor vlastní zvuk: MP3 a podcast (nejnovější díl) hrají prvkem audio, obrazovka Právě hraje (velký obrázek dlaždice,
 ťuknutí = pauza, proužek přehrání), pauza a další i ze zamčené obrazovky; po dohrání se vrátí dlaždice.
+Motor YouTube: video hraje ve stránce (youtube-nocookie, bez ovládání, celé obrazovky a cizích návrhů) pod štítem,
+který odkazy ve videu nepustí; ťuknutí na video = pauza, po dohrání se vrátí dlaždice dřív, než YouTube nabídne další videa.
 
 - Dětská obrazovka jen z obrázků: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu.
 - Tři motory přehrávání: vlastní zvuk (prvek audio), YouTube (IFrame Player), Spotify (Web Playback SDK, přihlášení PKCE).
