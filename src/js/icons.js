@@ -14,9 +14,9 @@ export const ICONS = {
   stop: S(`<rect ${W} x="24" y="24" width="52" height="52" rx="8"/>`),
 };
 
-// Malý znak motoru v rohu dlaždice (pro rodiče, bez textu): reproduktor, obrazovka, vlnky.
+// Malý znak motoru v rohu dlaždice (pro rodiče, bez textu): reproduktor, obrazovka, sluchátka (žádná loga služeb).
 export const BADGES = {
   audio: S(`<path ${W} d="M20 38h14l18-14v52L34 62H20z"/><path stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" d="M64 36q10 14 0 28M74 28q18 22 0 44"/>`),
-  youtube: S(`<rect ${W} x="12" y="24" width="76" height="52" rx="14"/><path fill="currentColor" d="M42 36l22 14-22 14z"/>`),
-  spotify: S(`<circle ${W} cx="50" cy="50" r="40"/><path stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round" d="M28 40q24-8 46 4M31 54q19-6 37 3M34 67q14-4 28 2"/>`),
+  youtube: S(`<rect ${W} x="12" y="20" width="76" height="50" rx="8"/><rect ${W} x="34" y="76" width="32" height="7" rx="3"/><path fill="currentColor" d="M43 33l18 12-18 12z"/>`),
+  spotify: S(`<path stroke="#fff" stroke-width="8" fill="none" d="M20 62V50a30 30 0 0 1 60 0v12"/><rect ${W} x="14" y="56" width="18" height="28" rx="6"/><rect ${W} x="68" y="56" width="18" height="28" rx="6"/>`),
 };
