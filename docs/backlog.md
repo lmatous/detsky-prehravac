@@ -11,6 +11,9 @@ Běh, Průvodce ani počty Nápady a Ke schválení nevidí. Přesuny: `backlog-
 ## Nápady
 - [ ] 014 feat: sdílení z mobilu do přehrávače – odkaz sdílený z mobilu (Spotify, YouTube, podcast) přistane rovnou v katalogu jako dlaždice (share target v manifestu, rozhodnutí 3); nejdřív ověří zkouška na tabletu · z: chat 2026-12-23 {S · 5–15 min · ~0,3–1 M · Opus}
 - [ ] 015 feat: uložené plány – rodič si uloží plán dne pod obrázkem a spustí ho jedním ťuknutím (rozhodnutí 5, FR-16) · z: chat 2026-12-23 {S · 5–15 min · ~0,3–1 M · Opus}
+- [ ] 019 change: sloučení změn při souběhu – když se katalog mezitím změnil jinde, vzít moje skrytí a přidání do nové verze samo, místo volby jedno, nebo druhé · z: běh 2026-12-23 · z: běh přehrávače 2026-12-23
+- [ ] 020 change: náhled YouTube ve vyšší kvalitě – na velké dlaždici hq720 se zálohou na menší · z: běh 2026-12-23 · z: běh přehrávače 2026-12-23
+- [ ] 021 fix: katalog z rodičovského pohledu a záloha kódu – uložení z přehrávače dělá commit přímo na GitHubu, běh a push.sh ho musí před pushem stáhnout, jinak záloha kódu narazí · z: běh 2026-12-23 · z: běh přehrávače 2026-12-23
 
 ## Ke schválení
 
