@@ -23,6 +23,9 @@ Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`.
 - FR-16: Uložené plány spustí rodič jedním ťuknutím. Ověření: test.
 - FR-17: Sdílení odkazu z mobilu do přehrávače (share target) přidá dlaždici. Ověření: ručně.
 
+- FR-18: Zkušební stránka (etapa 1): šest dlaždic (2× vlastní zvuk, 2× YouTube, 2× Spotify) zapíše a ukáže rodiči výsledek – hraje, chyba a hraje-li dál se zhasnutou obrazovkou; výsledek jde zkopírovat. Ověření: test (`tests/trial.test.js`) a ručně na tabletu.
+- FR-19: Nasazení: workflow GitHub Actions nasadí `src/` na GitHub Pages po každém pushi do main, dokud je repozitář soukromý, přeskočí se. Ověření: běh workflow po zveřejnění.
+
 ## Platformy a prostředí
 - NFR-01: Stránka běží v Chrome na tabletu s Androidem nainstalovaná na plochu (PWA) a v běžném prohlížeči na počítači. Ověření: ručně.
 - NFR-02: Bez buildu a bez serveru: čisté HTML, CSS a JavaScript (ES moduly), provoz na GitHub Pages. Ověření: kontrola, že `src/` jde nasadit tak, jak je.

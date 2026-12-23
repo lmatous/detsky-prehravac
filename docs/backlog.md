@@ -28,9 +28,9 @@ Běh, Průvodce ani počty Nápady a Ke schválení nevidí. Přesuny: `backlog-
 - [ ] 013 feat: večerní vzhled – od nastavitelné hodiny (výchozí 19:00) sám tmavý, ráno světlý (FR-15, rozhodnutí 2) · z: chat 2026-12-23 {S · 5–15 min · ~0,3–1 M · Opus}
 
 ## K práci
-- [ ] 001 feat: zkušební stránka šesti dlaždic – etapa 1: šest dlaždic (2× MP3/podcast, 2× YouTube, 2× Spotify) k vyzkoušení na tabletu, instalace na plochu, nasazení na GitHub Pages, návod zkoušky pro rodiče; Client ID Spotify jen v nastavení prohlížeče · z: chat 2026-12-23 {M · 10–25 min · ~1–3 M · Opus}
 
 ## Systém
 - Založeno přes dev-init 2026-12-23 z návrhu `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`; rozhodnutí 8: zkouška na tabletu (detsky-prehravac 001 – zkušební stránka šesti dlaždic) je první, Spotify motor (detsky-prehravac 006 – motor Spotify) má smysl stavět až podle jejího výsledku.
 
 ## Hotovo
+- [x] 001 feat: zkušební stránka šesti dlaždic – etapa 1: šest dlaždic (2× MP3/podcast, 2× YouTube, 2× Spotify) k vyzkoušení na tabletu, instalace na plochu, nasazení na GitHub Pages, návod zkoušky pro rodiče; Client ID Spotify jen v nastavení prohlížeče · z: chat 2026-12-23 — běh 2026-12-23

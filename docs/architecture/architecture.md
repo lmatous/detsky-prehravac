@@ -22,7 +22,15 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
 
 ## Klíčové části a tok dat
 - `src/js/catalog.js` – čisté funkce: načtení a kontrola katalogu (`parseCatalog`, `validateCatalog`). Bez prohlížeče, testuje Node.
-- `src/js/app.js` – vstup stránky: načte `catalog.json`, zaregistruje service worker; obrazovky přibudou po částech.
+- `src/js/app.js` – vstup zkušební stránky: dlaždice, ovládání, místo pro rodiče (výsledky, Spotify), měření zhasnuté
+  obrazovky (`visibilitychange`: posun přehrávání během skrytí), registrace service workeru.
+- `src/js/trial.js` – čisté funkce: šest zkušebních dlaždic, rozbor odkazů (YouTube, Spotify, RSS), výsledky v `localStorage`.
+- `src/js/pkce.js` – čisté funkce přihlášení Spotify (PKCE): ověřovač, challenge, adresy a těla žádostí, záznam tokenu.
+- `src/js/engines.js` – tři motory se společným rozhraním (`play`, `pause`, `resume`, `stop`, `position`): prvek audio,
+  YouTube IFrame Player (youtube-nocookie, štít proti odkazům), Spotify Web Playback SDK.
+- `src/js/icons.js` – vlastní SVG dlaždic a ovládání; `src/icons/` ikony stránky (vyrábí `tools/dev/make-icons.mjs`).
+- `src/sw.js` – vlastní soubory stránky nejdřív ze sítě, bez sítě z mezipaměti; cizí adresy neřeší.
+- `.github/workflows/pages.yml` – testy a nasazení `src/` na GitHub Pages; u soukromého repozitáře se přeskočí.
 - Tok: rodič uloží katalog (GitHub) → Pages nasadí → tablet při načtení stáhne `catalog.json` (bez mezipaměti) →
   dětská obrazovka. Stav poslechu, odpočet a nastavení zařízení jen v `localStorage` prohlížeče.
 - Logika času a plánu půjde do čistých modulů (`js/timer.js`, `js/plan.js`), obrazovky jen kreslí.
@@ -32,7 +40,7 @@ Aplikace nemá `data/`. V Gitu jen kód, veřejný katalog a vymyšlená testova
 | Kde | Obsah | V Gitu |
 |---|---|---|
 | `src/catalog.json` | katalog: kategorie a dlaždice (veřejný, bez osobních údajů) | ano |
-| `localStorage` prohlížeče | PIN, Client ID Spotify a přihlášení, klíč GitHubu, slyšené, odpočet, nastavení času | ne |
+| `localStorage` prohlížeče | PIN, Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), klíč GitHubu, slyšené, odpočet, nastavení času | ne |
 
 ## Logování
 Žádné logy na disk (stránka v prohlížeči); chyby jen do konzole prohlížeče, bez tajemství.
@@ -43,4 +51,4 @@ Ručně: přehrávání tří motorů, instalace na plochu, zhasnutá obrazovka,
 
 ## Spuštění a balíček
 Vývoj: statický server nad `src/` (např. `npx serve src`). Provoz: GitHub Pages nasadí `src/` (GitHub Actions,
-zdarma; nastaví položka zkušební stránky). Balíček nemá.
+zdarma; `.github/workflows/pages.yml`, po zveřejnění repozitáře zapnout Settings → Pages → Source: GitHub Actions). Balíček nemá.

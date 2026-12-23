@@ -19,6 +19,9 @@ Kde běží: jedna veřejná stránka na GitHub Pages, stejná na tabletu (Andro
 připnutí aplikace), notebooku i dalších počítačích v prohlížeči.
 
 ## Hlavní funkce
+Hotovo zatím: zkušební stránka šesti dlaždic (etapa 1) s výsledkem zkoušky pro rodiče, instalací na plochu
+a připraveným nasazením na GitHub Pages. Návod zkoušky: `docs/help/user-guide.md`.
+
 - Dětská obrazovka jen z obrázků: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu.
 - Tři motory přehrávání: vlastní zvuk (prvek audio), YouTube (IFrame Player), Spotify (Web Playback SDK, přihlášení PKCE).
 - Katalog jako jeden sdílený soubor (kategorie a dlaždice); tablet si změny načte sám.

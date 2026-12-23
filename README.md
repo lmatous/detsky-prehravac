@@ -1,11 +1,15 @@
 # Dětský přehrávač
 Obrázkový přehrávač hudby, pohádek a videí pro malé děti, které neumějí číst; obsah připravuje rodič.
 
-Spuštění: otevřít stránku na GitHub Pages a v prohlížeči tabletu „Přidat na plochu“; ve vývoji `npx serve src` nebo jiný statický server nad `src/`.
+Spuštění: otevřít stránku na GitHub Pages a v prohlížeči tabletu „Přidat na plochu“; ve vývoji `npx serve src` nebo jiný statický server nad `src/`. Ikony znovu: `node tools/dev/make-icons.mjs`.
 Nápověda: `docs/help/user-guide.md` (návod pro rodiče) · co umí a pro koho: `docs/product/product.md`.
 
 ## Co umí
-- Zatím kostra stránky (verze 0.1.0); co přibude, je v `docs/backlog.md`.
+- Zkušební stránka šesti dlaždic: 2× pohádka (MP3 a podcast), 2× YouTube, 2× Spotify; nahoře výsledek zkoušky
+  pro rodiče (co hraje, hraje-li se zhasnutou obrazovkou) a nastavení Spotify (Client ID jen v prohlížeči).
+- Instalace na plochu (manifest, service worker, vlastní ikony), otevře se i bez internetu.
+- Nasazení na GitHub Pages přes GitHub Actions (`.github/workflows/pages.yml`), až bude repozitář veřejný.
+- Co přibude, je v `docs/backlog.md`; návod zkoušky v `docs/help/user-guide.md`.
 
 ## Spuštění
 Statická stránka bez buildu a bez serveru: obsah složky `src/` nasadí GitHub Pages. Na tabletu (Android, Chrome)
