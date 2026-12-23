@@ -215,6 +215,15 @@ export function setStop(catalog, id, stop) {
   return done(next);
 }
 
+// Celkový čas na den (minuty; null = bez limitu). Prázdné nastavení času z katalogu zmizí.
+export function setDaily(catalog, minutes) {
+  const next = clone(catalog);
+  const time = { ...(next.time || {}) };
+  if (minutes === null || minutes === undefined) delete time.daily; else time.daily = minutes;
+  if (Object.keys(time).length) next.time = time; else delete next.time;
+  return done(next);
+}
+
 export function removeItem(catalog, id) {
   const next = clone(catalog);
   next.items = next.items.filter((i) => i.id !== id);

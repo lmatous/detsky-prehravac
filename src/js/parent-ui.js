@@ -3,11 +3,11 @@
 import {
   PIN_LENGTH, PIN_KEY, UNLOCK_KEY, UNLOCK_MS, loadPinRecord, makePinRecord, checkPin, randomSalt, stillUnlocked,
   detectLink, fetchMeta, addLink, setHidden, setStop, removeItem, addCategory, renameCategory, setCategoryImage,
-  moveCategory, removeCategory,
+  moveCategory, removeCategory, setDaily,
 } from './parent.js';
 import { isHeard, isStory, heardItems, unhear, visibleItems } from './heard.js';
 import { SOURCE_NAMES } from './trial.js';
-import { STOP_END, STOP_MINUTES, stopLabel, stopFromChoice } from './timer.js';
+import { STOP_END, STOP_MINUTES, stopLabel, stopFromChoice, DAILY_MINUTES } from './timer.js';
 import { planOf, stepStop, summaryText, addToPlan, removeStep, moveStep, setStepStop, clearPlan } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -42,7 +42,7 @@ const btn = (text, onClick, cls = '') => {
 };
 
 // deps: { store, picture(image) → html, getCatalog(), getCategory(), setCatalog(next), getHeard(), setHeard(next),
-//         startPlan(), notice(text), onUnlock() }
+//         startPlan(), notice(text), onUnlock(), renderDay(), addDayTime(minutes) }
 export function createParentUi(deps) {
   const { store, picture } = deps;
   let entered = '';
@@ -357,9 +357,33 @@ export function createParentUi(deps) {
     $('cat-new').addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
   }
 
+  // --- Čas: celkový čas na den (v katalogu); přidat čas dnes řeší app.js (jen toto zařízení) ---
+  function renderTime() {
+    const catalog = deps.getCatalog();
+    const value = catalog.time && Number.isInteger(catalog.time.daily) ? catalog.time.daily : null;
+    const pick = $('daily-pick');
+    pick.textContent = '';
+    const choices = [null, ...DAILY_MINUTES];
+    if (value !== null && !DAILY_MINUTES.includes(value)) choices.push(value);
+    for (const c of choices) {
+      pick.append(el('option', { value: c === null ? '' : String(c), textContent: c === null ? 'bez limitu' : c % 60 ? `${c} min` : `${c / 60} h`, selected: c === value }));
+    }
+    deps.renderDay();
+  }
+
+  function setupTime() {
+    $('daily-pick').addEventListener('change', () => {
+      const v = $('daily-pick').value;
+      apply(setDaily(deps.getCatalog(), v ? Number(v) : null));
+    });
+    $('day-plus10').addEventListener('click', () => deps.addDayTime(10));
+    $('day-plus30').addEventListener('click', () => deps.addDayTime(30));
+  }
+
   function render() {
     if ($('parent-body').hidden) return;
     renderAdd();
+    renderTime();
     renderPlan();
     renderItems();
     renderCats();
@@ -370,5 +394,6 @@ export function createParentUi(deps) {
   setupCats();
   setupHeard();
   setupPlan();
+  setupTime();
   return { open, close, render };
 }

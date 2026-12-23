@@ -63,6 +63,22 @@
         <p id="plan-sum" class="hint"></p>
       </fieldset>
 
+      <fieldset class="box time" id="time-box">
+        <legend>Čas</legend>
+        <p class="hint">Celkový čas na den: počítá se jen přehrávání. Dítě vidí zbývající čas jako puntíky, minutu před
+          koncem přesýpací hodiny, pak se zvuk ztiší a ukáže se obrazovka Konec (odemkne ji jen PIN). Další den začne znovu.</p>
+        <div class="row">
+          <label>Na den <select id="daily-pick" aria-label="Celkový čas na den"></select></label>
+          <span>Dnes: <strong id="day-status">bez limitu</strong></span>
+        </div>
+        <div class="row">
+          <button type="button" id="day-plus10">Přidat dnes 10 min</button>
+          <button type="button" id="day-plus30">Přidat dnes 30 min</button>
+        </div>
+        <p class="hint">Přidaný čas platí jen dnes a jen na tomto zařízení; čas na den je v katalogu (ulož ho do GitHubu,
+          ať platí i na tabletu).</p>
+      </fieldset>
+
       <fieldset class="box" id="save-box">
         <legend>Uložit</legend>
         <p id="draft-status">Žádné neuložené změny.</p>
@@ -140,6 +156,9 @@
 
   <!-- Dětská obrazovka Velké dlaždice: jen obrázky, žádný text nutný k ovládání. -->
   <main id="app" class="kids" aria-label="Dětský přehrávač">
+    <!-- Celkový čas na den: zbývající čas jako puntíky (bez čísel); minutu před koncem přesýpací hodiny. -->
+    <div id="day-dots" class="day-dots" aria-hidden="true" hidden></div>
+    <div id="hourglass" class="hourglass" aria-hidden="true" hidden></div>
     <nav id="cats" class="cats" aria-label="Kategorie"></nav>
     <section class="board">
       <div id="tiles" class="tiles"></div>
@@ -164,6 +183,12 @@
     <!-- Zámek pro rodiče: v pravém dolním rohu vedle ovládání, ne přes dlaždice; podržet asi 3 s. -->
     <button type="button" id="lock" class="lock" aria-label="Pro rodiče: podrž"></button>
   </nav>
+
+  <!-- Konec: čas na den vypršel. Přes celou dětskou obrazovku, zavře ji jen PIN rodiče (zámek v rohu, podržet). -->
+  <section id="end" class="end" hidden aria-label="Konec">
+    <div id="end-art" class="end-art"></div>
+    <button type="button" id="end-lock" class="lock" aria-label="Pro rodiče: podrž"></button>
+  </section>
 
   <script type="module" src="js/app.js"></script>
 </body>

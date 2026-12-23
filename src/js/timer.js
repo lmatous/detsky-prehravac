@@ -98,3 +98,87 @@ export function saveSession(storage, session) {
   if (session) storage.setItem(SESSION_KEY, JSON.stringify(session));
   else storage.removeItem(SESSION_KEY);
 }
+
+// --- Celkový čas na den (detsky-prehravac 012 – celkový čas a Konec): počítá se jen přehrávání, jeden odpočet
+// na kalendářní den tablet. Limit je v katalogu (time.daily, minuty), rodič ho nastaví i z počítače; přidaný čas
+// (bonusMs) platí jen dnes a jen v tomto zařízení. ---
+export const DAY_KEY = 'dp.day';
+export const MIN_DAILY = 5;
+export const MAX_DAILY = 600;
+export const DAILY_MINUTES = [30, 45, 60, 90, 120, 180];
+// Minutu před koncem přesýpací hodiny „Ještě chvilka“.
+export const WARN_MS = 60 * 1000;
+// Puntíky zbývajícího času: nejvýš tolik, jeden za každých 5 minut limitu.
+export const MAX_DOTS = 12;
+export const DOT_MS = 5 * 60 * 1000;
+
+export function isValidDaily(minutes) {
+  return Number.isInteger(minutes) && minutes >= MIN_DAILY && minutes <= MAX_DAILY;
+}
+
+// Limit dne z katalogu v ms; bez limitu null.
+export function dailyLimitMs(catalog) {
+  const m = catalog && catalog.time ? catalog.time.daily : undefined;
+  return isValidDaily(m) ? m * 60 * 1000 : null;
+}
+
+// Místní kalendářní den (RRRR-MM-DD) – podle něj začne nový odpočet.
+export function dayOf(date) {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+
+export function newDay(date) {
+  return { date, meter: createMeter(), bonusMs: 0 };
+}
+
+// Odpočet dne: nový den = nový odpočet (i když stránka běží přes půlnoc).
+export function tickDay(day, now, today, playing) {
+  const d = day && day.date === today ? day : newDay(today);
+  return { ...d, meter: accrue(d.meter, now, playing) };
+}
+
+// Rodič přidá čas (jen dnes, jen toto zařízení).
+export function addBonus(day, ms, today) {
+  const d = day && day.date === today ? day : newDay(today);
+  return { ...d, bonusMs: Math.max(0, d.bonusMs + ms) };
+}
+
+// Kolik zbývá a v jaké fázi den je: free (bez limitu), ok, warn (poslední minuta), end.
+export function dayState(day, limitMs) {
+  if (limitMs === null || limitMs === undefined) return { phase: 'free', remainingMs: null, totalMs: null };
+  const totalMs = limitMs + (day ? day.bonusMs : 0);
+  const remainingMs = Math.max(0, totalMs - (day ? day.meter.usedMs : 0));
+  const phase = remainingMs <= 0 ? 'end' : remainingMs <= WARN_MS ? 'warn' : 'ok';
+  return { phase, remainingMs, totalMs };
+}
+
+// Puntíky pro dítě (bez čísel): kolik jich je a kolik ještě svítí.
+export function dayDots(state) {
+  if (!state || state.phase === 'free') return { total: 0, full: 0 };
+  const total = Math.max(1, Math.min(MAX_DOTS, Math.ceil(state.totalMs / DOT_MS)));
+  const full = Math.min(total, Math.ceil((state.remainingMs / state.totalMs) * total));
+  return { total, full };
+}
+
+// Text pro rodiče: „zbývá 12 min z 60 min“.
+export function dayText(state) {
+  if (!state || state.phase === 'free') return 'bez limitu';
+  const m = (ms) => `${Math.ceil(ms / 60000)} min`;
+  return state.phase === 'end' ? `čas vypršel (${m(state.totalMs)})` : `zbývá ${m(state.remainingMs)} z ${m(state.totalMs)}`;
+}
+
+export function loadDay(storage, today) {
+  try {
+    const d = JSON.parse(storage.getItem(DAY_KEY));
+    if (d && d.date === today && d.meter && Number.isFinite(d.meter.usedMs)) {
+      // Po obnovení stránky nic nehraje: měří se znovu od dalšího puštění.
+      return { date: d.date, meter: { usedMs: Math.max(0, d.meter.usedMs), last: null }, bonusMs: Number.isFinite(d.bonusMs) ? Math.max(0, d.bonusMs) : 0 };
+    }
+  } catch { /* poškozený záznam = nový den */ }
+  return newDay(today);
+}
+
+export function saveDay(storage, day) {
+  storage.setItem(DAY_KEY, JSON.stringify(day));
+}

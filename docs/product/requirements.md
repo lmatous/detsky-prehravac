@@ -17,8 +17,8 @@ Zdroj: `../dev-lifecycle/docs/reviews/2026-12-23-detsky-prehravac.md`.
 - FR-10: Slyšený příběh (druh story) po doposlechnutí zmizí z dětské nabídky; rodič ho vrátí nebo skryje napořád; hudba zůstává. Ověření: test (`tests/heard.test.js`, konec Spotify `tests/player.test.js`) a ručně.
 - FR-11: Zarážka položky: N minut přehrávání, nebo „dohrát a konec“; po zarážce se přehrávání zastaví, odpočet přežije obnovení stránky. Ověření: test (`tests/timer.test.js`) a ručně.
 - FR-12: Plán dne: položky v pořadí, každá se zarážkou; po zarážce naskočí další, po posledním se přehrávání zastaví. Ověření: test (`tests/plan.test.js`) a ručně.
-- FR-13: Celkový čas na den; zbývající čas ukazují puntíky; odpočet přežije obnovení stránky. Ověření: test.
-- FR-14: Minutu před koncem času přesýpací hodiny („Ještě chvilka“), pak ztišení a obrazovka Konec, kterou odemkne jen PIN rodiče. Ověření: test a ručně.
+- FR-13: Celkový čas na den; zbývající čas ukazují puntíky; odpočet přežije obnovení stránky, nový den začne znovu. Ověření: test (`tests/timer.test.js`).
+- FR-14: Minutu před koncem času přesýpací hodiny („Ještě chvilka“), pak ztišení a obrazovka Konec, kterou odemkne jen PIN rodiče (přidá čas jen na dnes). Ověření: test (`tests/timer.test.js`) a ručně.
 - FR-15: Večerní vzhled: od nastavitelné hodiny (výchozí 19:00) sám tmavý, ráno zase světlý. Ověření: test.
 - FR-16: Uložené plány spustí rodič jedním ťuknutím. Ověření: test.
 - FR-17: Sdílení odkazu z mobilu do přehrávače (share target) přidá dlaždici. Ověření: ručně.

@@ -18,6 +18,7 @@ import { createParentUi } from './parent-ui.js';
 import { loadHeard, saveHeard, markHeard, visibleItems } from './heard.js';
 import {
   normalizeStop, beginSession, tickSession, sessionDue, sessionShare, loadSession, saveSession,
+  dailyLimitMs, dayOf, loadDay, saveDay, tickDay, addBonus, dayState, dayDots, dayText,
 } from './timer.js';
 import { PLAN_ID, kidsCategories, planSteps, stepAt, nextStep } from './plan.js';
 
@@ -37,6 +38,9 @@ let view = { category: null, page: 0 }; // vybraná kategorie a stránka dlaždi
 let screen = 'tiles'; // co je vidět: dlaždice, Právě hraje (now), video
 let heard = loadHeard(store); // slyšené příběhy na tomto zařízení (dítě je nevidí)
 let session = loadSession(store); // puštěná dlaždice a odpočet její zarážky (přežije obnovení stránky)
+let day = loadDay(store, dayOf(new Date())); // odpočet celkového času dnes (přežije obnovení stránky)
+let ending = false; // čas vypršel: zvuk se právě ztišuje
+let endOn = false; // obrazovka Konec je vidět (zavře ji jen PIN rodiče a přidaný čas, nebo nový den)
 
 // --- Výsledky ---
 function setResult(tileId, field, value) {
@@ -300,6 +304,7 @@ function showCatalog(next) {
   renderCategories();
   renderTiles();
   renderDraft();
+  renderDay();
   if (parentUi) parentUi.render();
 }
 
@@ -522,15 +527,71 @@ function setHeard(next) {
   if (parentUi) parentUi.render();
 }
 
-// Odpočet zarážky: každou sekundu, počítá se jen přehrávání. Zarážka v minutách dosažená = konec položky.
-// Tady bude měřit i celkový čas na den (detsky-prehravac 012 – celkový čas a Konec).
+// Každou sekundu, počítá se jen přehrávání: odpočet zarážky (dosažená = konec položky) a celkový čas na den
+// (minutu předem přesýpací hodiny, vypršel = ztišení a obrazovka Konec; nový den nebo přidaný čas Konec zavře).
 function tickTime() {
-  if (!current || !session || session.itemId !== current.tile.id) return;
-  session = tickSession(session, Date.now(), current.engine.playing);
-  saveSession(store, session);
-  if (sessionDue(session)) stopReached();
+  const now = Date.now();
+  const playing = !!(current && current.engine.playing) && !ending;
+  const inSession = !!(current && session && session.itemId === current.tile.id);
+  if (inSession) {
+    session = tickSession(session, now, playing);
+    saveSession(store, session);
+  }
+  day = tickDay(day, now, dayOf(new Date(now)), playing);
+  saveDay(store, day);
+  const st = renderDay();
+  if (st.phase === 'end') { if (!ending && !endOn) timeUp(); return; }
+  if (endOn) showEnd(false);
+  if (inSession && sessionDue(session)) stopReached();
 }
 setInterval(tickTime, 1000);
+
+// Puntíky zbývajícího času (bez čísel), přesýpací hodiny poslední minutu, pro rodiče text.
+function renderDay() {
+  const st = dayState(day, dailyLimitMs(catalog));
+  const { total, full } = dayDots(st);
+  const box = $('day-dots');
+  box.hidden = total === 0;
+  if (box.childElementCount !== total) {
+    box.textContent = '';
+    for (let i = 0; i < total; i += 1) box.append(document.createElement('span'));
+  }
+  [...box.children].forEach((s, i) => s.classList.toggle('full', i < full));
+  $('hourglass').hidden = st.phase !== 'warn';
+  $('day-status').textContent = dayText(st);
+  return st;
+}
+
+// Čas na den vypršel: zvuk se během pár sekund ztiší, přehrávání se zastaví a ukáže se obrazovka Konec.
+async function timeUp() {
+  ending = true;
+  if (current && current.engine.playing) {
+    const { engine } = current;
+    for (let i = 9; i >= 0; i -= 1) {
+      engine.setVolume(i / 10);
+      await new Promise((r) => { setTimeout(r, 400); });
+    }
+  }
+  stopAll();
+  for (const e of Object.values(engines)) e.setVolume(1);
+  ending = false;
+  showEnd(true);
+}
+
+function showEnd(on) {
+  endOn = on;
+  $('end').hidden = !on;
+}
+
+// Rodič přidá čas (jen dnes, jen toto zařízení): obrazovka Konec se zavře.
+function addDayTime(minutes) {
+  day = addBonus(day, minutes * 60 * 1000, dayOf(new Date()));
+  saveDay(store, day);
+  tickTime();
+  notice(`Přidáno ${minutes} min na dnes.`);
+}
+
+const timeIsUp = () => ending || dayState(day, dailyLimitMs(catalog)).phase === 'end';
 
 function setSession(next) {
   session = next;
@@ -583,7 +644,8 @@ function finished() {
 
 // step = krok plánu dne (null = dlaždice mimo plán): zarážka z kroku, jinak z dlaždice.
 function start(tile, step = null) {
-  if (!tile) return;
+  // Čas na den vypršel: nic nového nehraje (obrazovka Konec, zavře ji jen PIN rodiče).
+  if (!tile || timeIsUp()) return;
   const sameStep = !!session && session.step === step;
   if (sameStep && tapAction(current && current.tile, tile, current && current.failed) === 'show') { showScreen(screenFor(tile)); return; }
   if (current && current.engine !== engines[tile.source]) current.engine.stop();
@@ -632,18 +694,22 @@ function showParent() {
 function hideParent() {
   parentUi.close();
 }
+// Zámek je v ovládání a na obrazovce Konec (ta jinak nejde zavřít).
 function setupLock() {
-  const lock = $('lock');
-  lock.innerHTML = ICONS.lock;
-  let timer = null;
-  const cancel = () => { clearTimeout(timer); timer = null; lock.classList.remove('holding'); };
-  lock.addEventListener('pointerdown', (e) => {
-    e.preventDefault();
-    lock.classList.add('holding');
-    timer = setTimeout(() => { cancel(); showParent(); }, HOLD_MS);
-  });
-  for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) lock.addEventListener(ev, cancel);
-  lock.addEventListener('contextmenu', (e) => e.preventDefault());
+  for (const lock of [$('lock'), $('end-lock')]) {
+    lock.innerHTML = ICONS.lock;
+    let timer = null;
+    const cancel = () => { clearTimeout(timer); timer = null; lock.classList.remove('holding'); };
+    lock.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      lock.classList.add('holding');
+      timer = setTimeout(() => { cancel(); showParent(); }, HOLD_MS);
+    });
+    for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) lock.addEventListener(ev, cancel);
+    lock.addEventListener('contextmenu', (e) => e.preventDefault());
+  }
+  $('hourglass').innerHTML = ICONS.hourglass;
+  $('end-art').innerHTML = ICONS.sleep;
   $('parent-close').addEventListener('click', hideParent);
 }
 
@@ -710,6 +776,8 @@ function setupParent() {
     setCatalog,
     notice,
     onUnlock: () => { renderDraft(); renderResults(); },
+    renderDay,
+    addDayTime,
   });
   $('draft-drop').addEventListener('click', () => {
     if (confirm('Zahodit neuložené změny katalogu v tomto prohlížeči?')) { dropDraft(); notice('Neuložené změny zahozené.'); }
@@ -720,6 +788,7 @@ async function startApp() {
   setupParent();
   setupGitHub();
   await loadCatalog();
+  tickTime(); // vypršel-li čas už dřív dnes, Konec se ukáže hned po obnovení stránky
   setupRefresh();
   renderDraft();
   renderCategories();

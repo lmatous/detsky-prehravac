@@ -18,6 +18,9 @@ export const ICONS = {
   'cat-music': S(`<circle ${W} cx="40" cy="64" r="24"/><circle fill="currentColor" cx="40" cy="64" r="8"/><path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M52 52 82 20"/><rect ${W} x="76" y="8" width="16" height="16" rx="4" transform="rotate(45 84 16)"/>`),
   // Plán dne: cesta se třemi zastávkami a hvězdou v cíli.
   plan: S(`<path stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 12" fill="none" d="M20 80Q30 52 50 60T78 28"/><circle ${W} cx="20" cy="80" r="11"/><circle ${W} cx="50" cy="60" r="11"/><path ${W} d="M78 8l6 13 14 2-10 9 3 14-13-7-13 7 3-14-10-9 14-2z"/>`),
+  // Celkový čas: přesýpací hodiny „Ještě chvilka“ a obrazovka Konec (spící měsíc s hvězdami).
+  hourglass: S(`<rect ${W} x="22" y="8" width="56" height="10" rx="5"/><rect ${W} x="22" y="82" width="56" height="10" rx="5"/><path stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round" d="M30 18c0 20 16 24 16 32S30 62 30 82h40c0-20-16-24-16-32s16-12 16-32z"/><path class="sand-top" ${W} d="M37 26h26c-2 10-10 15-13 20-3-5-11-10-13-20z"/><path class="sand-bottom" ${W} d="M50 62c6 4 13 9 14 16H36c1-7 8-12 14-16z"/>`),
+  sleep: S(`<path ${W} d="M56 18a34 34 0 1 0 26 54A28 28 0 1 1 56 18z"/><path stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" d="M34 58q5 5 10 0M50 66q5 5 10 0"/><path stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M66 12h14L66 28h14M82 36h9l-9 10h9"/><circle ${W} cx="84" cy="62" r="3"/><circle ${W} cx="14" cy="24" r="3"/>`),
   next: S(`<path ${W} d="M18 20l40 30-40 30z"/><rect ${W} x="64" y="20" width="14" height="60" rx="4"/>`),
   left: S(`<path stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M62 18 30 50l32 32"/>`),
   right: S(`<path stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M38 18l32 32-32 32"/>`),

@@ -47,7 +47,10 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
 - `src/js/timer.js` – čisté funkce času: zarážka (`isValidStop`: 'end' nebo 1–240 minut, `stopMs`, `stopLabel`), měřák
   času přehrávání (`accrue`: počítá jen, když hraje, mezeru po spánku nejvýš 2 minuty) a sezení puštěné dlaždice
   (`beginSession`, `tickSession`, `sessionDue`, `dp.session`: stejná dlaždice pokračuje v odpočtu). Měřák je základ
-  i pro celkový čas na den. `app.js` měří každou sekundu (`tickTime`).
+  i pro celkový čas na den: odpočet dne (`tickDay`, `dp.day`: nový kalendářní den = nový odpočet), limit z katalogu
+  (`dailyLimitMs`, `time.daily` v minutách), fáze ok / poslední minuta / konec (`dayState`), puntíky (`dayDots`) a přidaný
+  čas jen pro dnešek (`addBonus`). `app.js` měří každou sekundu (`tickTime`): při konci ztiší motor (`setVolume`),
+  zastaví a ukáže obrazovku Konec (zavře ji zámek, PIN a přidaný čas, nebo nový den).
 - `src/js/plan.js` – čisté funkce plánu dne: kroky v pořadí (`planSteps`, skryté se přeskočí), zarážka kroku
   (`stepStop`: z kroku, jinak z dlaždice, jinak dohrát a konec), další krok (`nextStep`), plán jako první „kategorie“
   dětské obrazovky (`kidsCategories`, id `~plan`), souhrn pro rodiče a úpravy (`addToPlan`, `moveStep`, `setStepStop`,
@@ -56,7 +59,7 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
 - `src/js/trial.js` – čisté funkce: šest zkušebních dlaždic, rozbor odkazů (YouTube, Spotify, RSS), výsledky v `localStorage`.
 - `src/js/pkce.js` – čisté funkce přihlášení Spotify (PKCE): ověřovač, challenge, adresy a těla žádostí, záznam tokenu,
   stav přihlášení (`loginState`: ok, obnovit, přihlásit, nastavit).
-- `src/js/engines.js` – tři motory se společným rozhraním (`play`, `pause`, `resume`, `stop`, `position`): prvek audio,
+- `src/js/engines.js` – tři motory se společným rozhraním (`play`, `pause`, `resume`, `stop`, `position`, `setVolume`): prvek audio,
   YouTube IFrame Player (youtube-nocookie, štít proti odkazům), Spotify Web Playback SDK.
 - `src/js/icons.js` – vlastní SVG dlaždic a ovládání; `src/icons/` ikony stránky (vyrábí `tools/dev/make-icons.mjs`).
 - `src/sw.js` – vlastní soubory stránky nejdřív ze sítě, bez sítě z mezipaměti; cizí adresy neřeší.
@@ -71,8 +74,8 @@ Katalog je v `src/`, ne v `content/`: GitHub Pages servíruje jen nasazenou slo�
 Aplikace nemá `data/`. V Gitu jen kód, veřejný katalog a vymyšlená testovací data.
 | Kde | Obsah | V Gitu |
 |---|---|---|
-| `src/catalog.json` | katalog: kategorie a dlaždice (veřejný, bez osobních údajů) | ano |
-| `localStorage` prohlížeče | otisk PINu (`dp.parent.pin`), odemčení na 10 minut (`dp.parent.until`), neuložený koncept katalogu (`dp.catalog.draft`), klíč GitHubu (`dp.github.token`, jen na počítači rodiče), Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), slyšené příběhy (`dp.heard`), odpočet zarážky (`dp.session`), odpočet dne, nastavení času | ne |
+| `src/catalog.json` | katalog: kategorie a dlaždice, plán dne, nastavení času `time` (veřejný, bez osobních údajů) | ano |
+| `localStorage` prohlížeče | otisk PINu (`dp.parent.pin`), odemčení na 10 minut (`dp.parent.until`), neuložený koncept katalogu (`dp.catalog.draft`), klíč GitHubu (`dp.github.token`, jen na počítači rodiče), Client ID Spotify a přihlášení (`dp.spotify.*`), výsledky zkoušky (`dp.trial.results`), poslední dobrý katalog (`dp.catalog.last`), slyšené příběhy (`dp.heard`), odpočet zarážky (`dp.session`), odpočet dne a přidaný čas (`dp.day`) | ne |
 
 ## Logování
 Žádné logy na disk (stránka v prohlížeči); chyby jen do konzole prohlížeče, bez tajemství.

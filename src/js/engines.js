@@ -1,5 +1,6 @@
 // Tři motory přehrávání: vlastní zvuk (audio), YouTube (IFrame Player), Spotify (Web Playback SDK).
-// Společné rozhraní: play(tile), pause(), resume(), stop(), position() a duration() → sekundy, playing.
+// Společné rozhraní: play(tile), pause(), resume(), stop(), position() a duration() → sekundy, playing,
+// setVolume(0–1) (ztišení před obrazovkou Konec).
 // Hlášení stavu přes onState(tileId, 'hraje' | 'pauza' | 'konec' | 'chyba', detail).
 import { feedEnclosures, youtubeId, spotifyUri } from './trial.js';
 import { spotifyNowPlaying } from './playing.js';
@@ -57,6 +58,7 @@ export class AudioEngine {
   pause() { this.el.pause(); }
   resume() { this.el.play().catch(() => {}); }
   stop() { this.el.pause(); this.el.removeAttribute('src'); this.el.load(); this.tile = null; }
+  setVolume(v) { this.el.volume = Math.min(1, Math.max(0, v)); }
   async position() { return this.el.currentTime || 0; }
   async duration() { return Number.isFinite(this.el.duration) ? this.el.duration : 0; }
 }
@@ -117,6 +119,7 @@ export class YouTubeEngine {
   pause() { if (this.player && this.player.pauseVideo) this.player.pauseVideo(); }
   resume() { if (this.player && this.player.playVideo) this.player.playVideo(); }
   stop() { if (this.player && this.player.stopVideo) this.player.stopVideo(); this.tile = null; }
+  setVolume(v) { if (this.player && this.player.setVolume) this.player.setVolume(Math.round(Math.min(1, Math.max(0, v)) * 100)); }
   async position() { return this.player && this.player.getCurrentTime ? this.player.getCurrentTime() : 0; }
   async duration() { return this.player && this.player.getDuration ? this.player.getDuration() : 0; }
 }
@@ -227,6 +230,8 @@ export class SpotifyEngine {
   pause() { if (this.player) this.player.pause(); }
   resume() { if (this.player) this.player.resume(); }
   stop() { if (this.player) this.player.pause(); this.tile = null; this.paused = true; }
+  // Plná hlasitost Spotify ve stránce je 0,8 (jako při připojení).
+  setVolume(v) { if (this.player && this.player.setVolume) Promise.resolve(this.player.setVolume(Math.min(1, Math.max(0, v)) * 0.8)).catch(() => {}); }
   async position() {
     if (!this.player) return 0;
     const s = await this.player.getCurrentState();

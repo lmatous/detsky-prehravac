@@ -1,5 +1,5 @@
 # 012 – Celkový čas a Konec
-Stav: k práci (2026-12-23)
+Stav: hotovo (2026-12-23)
 
 ## Cíl
 Čas na den hlídá přehrávač sám (rozhodnutí 4); stránka neumí vypnout tablet, zastaví hraní a zamkne sebe.
@@ -12,9 +12,9 @@ Stav: k práci (2026-12-23)
 - Logika v čistém modulu (např. `src/js/timer.js`), obrazovky jen kreslí.
 
 ## Hotovo, když
-- [ ] odpočet, upozornění minutu předem, konec a nový den mají test (podvržené hodiny)
-- [ ] obnovení stránky odpočet nevynuluje (test nad podvrženým úložištěm)
-- [ ] obrazovka Konec nejde zavřít bez PINu (ručně)
+- [x] odpočet, upozornění minutu předem, konec a nový den mají test (podvržené hodiny)
+- [x] obnovení stránky odpočet nevynuluje (test nad podvrženým úložištěm)
+- [x] obrazovka Konec nejde zavřít bez PINu (ručně; ověřeno v Chrome bez okna: dlaždice pod Konec nejdou, zavře ho až zámek, PIN a přidaný čas)
 
 ## Předpoklady
 - Zarážky položek a plán dne (detsky-prehravac 010 – zarážka položky, detsky-prehravac 011 – plán dne) běží uvnitř celkového času.

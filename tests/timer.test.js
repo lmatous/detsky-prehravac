@@ -5,9 +5,10 @@ import { readFileSync } from 'node:fs';
 import {
   STOP_END, isValidStop, stopMs, stopLabel, stopFromChoice, createMeter, accrue, MAX_GAP_MS,
   beginSession, tickSession, sessionDue, sessionShare, loadSession, saveSession, SESSION_KEY,
+  isValidDaily, dailyLimitMs, dayOf, newDay, tickDay, addBonus, dayState, dayDots, dayText, loadDay, saveDay, DAY_KEY,
 } from '../src/js/timer.js';
 import { validateCatalog } from '../src/js/catalog.js';
-import { setStop } from '../src/js/parent.js';
+import { setStop, setDaily } from '../src/js/parent.js';
 
 const sample = JSON.parse(readFileSync(new URL('./data/catalog-sample.json', import.meta.url), 'utf8'));
 const memory = () => {
@@ -81,4 +82,82 @@ test('zarážka v katalogu: rodič ji nastaví a zruší, chybná neprojde kontr
   assert.equal(setStop(sample, 'nic', 5).ok, false);
   const bad = { ...sample, items: sample.items.map((i) => ({ ...i, stop: 0 })) };
   assert.match(validateCatalog(bad).join(' '), /zarážka/);
+});
+
+// --- Celkový čas na den (detsky-prehravac 012 – celkový čas a Konec) ---
+const tick = (day, from, to, playing, today = '2026-12-23') => {
+  let d = day;
+  for (let t = from; t <= to; t += 1000) d = tickDay(d, t, today, playing);
+  return d;
+};
+
+test('celkový čas: odpočet jen přehrávání, minutu předem varování, pak konec', () => {
+  const limit = dailyLimitMs({ ...sample, time: { daily: 10 } });
+  assert.equal(limit, 10 * MIN);
+  let d = newDay('2026-12-23');
+  d = tick(d, 0, 5 * MIN, true);
+  assert.equal(dayState(d, limit).phase, 'ok');
+  d = tick(d, 5 * MIN, 30 * MIN, false); // pauza se nepočítá
+  assert.equal(d.meter.usedMs, 5 * MIN);
+  d = tick(d, 30 * MIN, 33 * MIN, true); // 8 min
+  assert.equal(dayState(d, limit).phase, 'ok');
+  d = tick(d, 33 * MIN + 1000, 34 * MIN, true); // 9 min
+  assert.equal(dayState(d, limit).phase, 'warn', 'poslední minuta = přesýpací hodiny');
+  d = tick(d, 34 * MIN + 3000, 36 * MIN, true);
+  const st = dayState(d, limit);
+  assert.equal(st.phase, 'end');
+  assert.equal(st.remainingMs, 0);
+  assert.equal(dayState(d, null).phase, 'free', 'bez limitu nic nekončí');
+  assert.equal(dailyLimitMs(sample), null);
+});
+
+test('celkový čas: nový den = nový odpočet; přidaný čas platí jen dnes', () => {
+  const limit = 10 * MIN;
+  let d = tick(newDay('2026-12-23'), 0, 11 * MIN, true);
+  assert.equal(dayState(d, limit).phase, 'end');
+  d = addBonus(d, 10 * MIN, '2026-12-23');
+  assert.equal(dayState(d, limit).phase, 'ok');
+  assert.equal(dayText(dayState(d, limit)), 'zbývá 9 min z 20 min');
+  d = tickDay(d, 12 * MIN, '2026-12-24', true);
+  assert.equal(d.date, '2026-12-24');
+  assert.equal(d.bonusMs, 0);
+  assert.equal(d.meter.usedMs, 0);
+  assert.equal(dayState(d, limit).remainingMs, limit);
+  assert.equal(dayOf(new Date(2026, 0, 5, 23, 59)), '2026-01-05');
+});
+
+test('celkový čas: obnovení stránky odpočet nevynuluje, další den ano', () => {
+  const store = memory();
+  let d = tick(newDay('2026-12-23'), 0, 7 * MIN, true);
+  d = addBonus(d, 5 * MIN, '2026-12-23');
+  saveDay(store, d);
+  const back = loadDay(store, '2026-12-23');
+  assert.equal(back.meter.usedMs, 7 * MIN);
+  assert.equal(back.meter.last, null, 'po obnovení se měří od dalšího puštění');
+  assert.equal(back.bonusMs, 5 * MIN);
+  assert.equal(loadDay(store, '2026-12-24').meter.usedMs, 0);
+  store.setItem(DAY_KEY, '{rozbité');
+  assert.equal(loadDay(store, '2026-12-23').meter.usedMs, 0);
+});
+
+test('puntíky: jeden za 5 minut (nejvýš 12), svítí zbývající', () => {
+  assert.deepEqual(dayDots(dayState(newDay('x'), null)), { total: 0, full: 0 });
+  const d = tick(newDay('2026-12-23'), 0, 15 * MIN, true);
+  assert.deepEqual(dayDots(dayState(d, 60 * MIN)), { total: 12, full: 9 });
+  assert.deepEqual(dayDots(dayState(d, 20 * MIN)), { total: 4, full: 1 });
+  assert.deepEqual(dayDots(dayState(d, 15 * MIN)), { total: 3, full: 0 });
+  assert.deepEqual(dayDots(dayState(d, 600 * MIN)).total, 12);
+});
+
+test('čas na den v katalogu: rodič ho nastaví a zruší, chybný neprojde', () => {
+  let r = setDaily(sample, 60);
+  assert.ok(r.ok);
+  assert.deepEqual(r.catalog.time, { daily: 60 });
+  assert.equal(sample.time, undefined, 'vstup se nemění');
+  r = setDaily(r.catalog, null);
+  assert.equal('time' in r.catalog, false);
+  assert.equal(setDaily(sample, 2).ok, false);
+  assert.match(validateCatalog({ ...sample, time: { daily: 999 } }).join(' '), /celkový čas/);
+  assert.match(validateCatalog({ ...sample, time: [] }).join(' '), /time/);
+  assert.ok(isValidDaily(5) && isValidDaily(600) && !isValidDaily(4) && !isValidDaily(30.5));
 });

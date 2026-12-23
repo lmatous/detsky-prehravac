@@ -49,6 +49,10 @@ Plán dne: rodič v rodičovském pohledu přidá dlaždice v pořadí (výběr 
 nebo dohrání jednoho kroku naskočí další, po posledním se přehrávání zastaví. Spustit ho jde i z rodičovského pohledu
 (Spustit plán teď). Po obnovení stránky krok, kterým se pokračuje, jemně bliká. Plán je v katalogu (tablet ho dostane
 s uložením do GitHubu).
+Celkový čas na den: rodič v rodičovském pohledu zvolí čas na den (počítá se jen přehrávání, je v katalogu); dítě vidí
+zbývající čas jako puntíky nahoře (bez čísel). Minutu před koncem přesýpací hodiny „Ještě chvilka“, pak ztišení,
+zastavení a obrazovka Konec se spícím měsícem; zavře ji jen rodič zámkem a PINem a přidáním času (jen dnes, jen to
+zařízení). Odpočet přežije obnovení stránky, další den začne znovu.
 
 - Dětská obrazovka jen z obrázků: vlevo kategorie, šest velkých dlaždic, dole hraj/pauza a další, zámek v rohu.
 - Tři motory přehrávání: vlastní zvuk (prvek audio), YouTube (IFrame Player), Spotify (Web Playback SDK, přihlášení PKCE).
