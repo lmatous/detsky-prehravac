@@ -1,0 +1,196 @@
+// Tři motory přehrávání pro zkušební stránku: vlastní zvuk (audio), YouTube (IFrame Player), Spotify (Web Playback SDK).
+// Společné rozhraní: play(tile), pause(), resume(), stop(), position() → sekundy, playing.
+// Hlášení stavu přes onState(tileId, 'hraje' | 'chyba', detail).
+import { feedEnclosures, youtubeId, spotifyUri } from './trial.js';
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error(`nejde načíst ${src}`));
+    document.head.appendChild(s);
+  });
+}
+
+// --- Vlastní zvuk ---
+export class AudioEngine {
+  constructor(onState) {
+    this.onState = onState;
+    this.el = new Audio();
+    this.el.preload = 'none';
+    this.tile = null;
+    this.el.addEventListener('playing', () => this.tile && this.onState(this.tile.id, 'hraje', ''));
+    this.el.addEventListener('error', () => this.tile && this.onState(this.tile.id, 'chyba', `audio: chyba ${this.el.error ? this.el.error.code : ''}`.trim()));
+  }
+
+  get playing() { return !this.el.paused && !this.el.ended; }
+
+  async resolveUrl(tile) {
+    if (tile.url) return tile.url;
+    const res = await fetch(tile.feed, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`podcast: RSS ${res.status}`);
+    const urls = feedEnclosures(await res.text());
+    if (!urls.length) throw new Error('podcast: v RSS není díl');
+    return urls[0];
+  }
+
+  async play(tile) {
+    this.tile = tile;
+    // Adresa podcastu se dotáhne z RSS; ťuknutí platí v Chrome několik sekund, play() stihne.
+    try {
+      const url = await this.resolveUrl(tile);
+      if (this.tile !== tile) return;
+      this.el.src = url;
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: tile.title, artist: tile.note });
+      }
+      await this.el.play();
+    } catch (e) {
+      this.onState(tile.id, 'chyba', String(e.message || e));
+    }
+  }
+
+  pause() { this.el.pause(); }
+  resume() { this.el.play().catch(() => {}); }
+  stop() { this.el.pause(); this.el.removeAttribute('src'); this.el.load(); this.tile = null; }
+  async position() { return this.el.currentTime || 0; }
+}
+
+// --- YouTube ---
+export class YouTubeEngine {
+  constructor(onState, mountId) {
+    this.onState = onState;
+    this.mountId = mountId;
+    this.player = null;
+    this.tile = null;
+    this.ready = null;
+  }
+
+  get playing() {
+    return !!(this.player && this.player.getPlayerState && this.player.getPlayerState() === 1);
+  }
+
+  load() {
+    if (this.ready) return this.ready;
+    this.ready = new Promise((resolve, reject) => {
+      window.onYouTubeIframeAPIReady = resolve;
+      loadScript('https://www.youtube.com/iframe_api').catch(reject);
+    });
+    return this.ready;
+  }
+
+  async play(tile) {
+    this.tile = tile;
+    try {
+      await this.load();
+      const videoId = youtubeId(tile.url);
+      if (this.player) {
+        this.player.loadVideoById(videoId);
+        return;
+      }
+      await new Promise((resolve) => {
+        this.player = new window.YT.Player(this.mountId, {
+          host: 'https://www.youtube-nocookie.com',
+          videoId,
+          width: '100%',
+          height: '100%',
+          playerVars: {
+            autoplay: 1, playsinline: 1, rel: 0, controls: 0, disablekb: 1, fs: 0,
+            iv_load_policy: 3, modestbranding: 1, origin: location.origin,
+          },
+          events: {
+            onReady: (e) => { e.target.playVideo(); resolve(); },
+            onStateChange: (e) => { if (e.data === 1 && this.tile) this.onState(this.tile.id, 'hraje', ''); },
+            onError: (e) => { if (this.tile) this.onState(this.tile.id, 'chyba', `YouTube: chyba ${e.data}`); resolve(); },
+          },
+        });
+      });
+    } catch (e) {
+      this.onState(tile.id, 'chyba', String(e.message || e));
+    }
+  }
+
+  pause() { if (this.player && this.player.pauseVideo) this.player.pauseVideo(); }
+  resume() { if (this.player && this.player.playVideo) this.player.playVideo(); }
+  stop() { if (this.player && this.player.stopVideo) this.player.stopVideo(); this.tile = null; }
+  async position() { return this.player && this.player.getCurrentTime ? this.player.getCurrentTime() : 0; }
+}
+
+// --- Spotify ---
+// getToken() vrací platný přístupový token nebo null (nepřihlášeno).
+export class SpotifyEngine {
+  constructor(onState, getToken) {
+    this.onState = onState;
+    this.getToken = getToken;
+    this.player = null;
+    this.deviceId = null;
+    this.tile = null;
+    this.paused = true;
+    this.ready = null;
+  }
+
+  get playing() { return !!this.tile && !this.paused; }
+
+  fail(detail) { if (this.tile) this.onState(this.tile.id, 'chyba', `Spotify: ${detail}`); }
+
+  load() {
+    if (this.ready) return this.ready;
+    this.ready = new Promise((resolve, reject) => {
+      window.onSpotifyWebPlaybackSDKReady = () => {
+        const player = new window.Spotify.Player({
+          name: 'Dětský přehrávač',
+          getOAuthToken: (cb) => { this.getToken().then((t) => t && cb(t)); },
+          volume: 0.8,
+        });
+        player.addListener('ready', ({ device_id: id }) => { this.deviceId = id; resolve(player); });
+        player.addListener('not_ready', () => { this.deviceId = null; });
+        player.addListener('initialization_error', ({ message }) => { this.fail(`prohlížeč nepodporuje (${message})`); reject(new Error(message)); });
+        player.addListener('authentication_error', ({ message }) => { this.fail(`přihlášení (${message})`); reject(new Error(message)); });
+        player.addListener('account_error', ({ message }) => { this.fail(`účet bez Premium (${message})`); reject(new Error(message)); });
+        player.addListener('playback_error', ({ message }) => this.fail(`přehrávání (${message})`));
+        player.addListener('player_state_changed', (state) => {
+          if (!state) return;
+          this.paused = state.paused;
+          if (!state.paused && this.tile) this.onState(this.tile.id, 'hraje', '');
+        });
+        this.player = player;
+        player.connect().then((ok) => { if (!ok) reject(new Error('nepřipojeno')); });
+      };
+      loadScript('https://sdk.scdn.co/spotify-player.js').catch(reject);
+    });
+    // Neodchycené odmítnutí řeší play().
+    this.ready.catch(() => {});
+    return this.ready;
+  }
+
+  async play(tile) {
+    this.tile = tile;
+    // activateElement musí proběhnout přímo v ťuknutí (mobilní prohlížeče jinak nepustí zvuk).
+    if (this.player && this.player.activateElement) this.player.activateElement();
+    const token = await this.getToken();
+    if (!token) { this.fail('nepřihlášeno – v nastavení nahoře zadej Client ID a přihlas se'); return; }
+    try {
+      await this.load();
+      if (this.player.activateElement) await this.player.activateElement();
+      const res = await fetch(`https://api.spotify.com/v1/me/player/play?device_id=${encodeURIComponent(this.deviceId)}`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ context_uri: spotifyUri(tile.url) }),
+      });
+      if (!res.ok && res.status !== 204) this.fail(`spuštění ${res.status}`);
+    } catch (e) {
+      this.fail(String(e.message || e));
+    }
+  }
+
+  pause() { if (this.player) this.player.pause(); }
+  resume() { if (this.player) this.player.resume(); }
+  stop() { if (this.player) this.player.pause(); this.tile = null; this.paused = true; }
+  async position() {
+    if (!this.player) return 0;
+    const s = await this.player.getCurrentState();
+    return s ? s.position / 1000 : 0;
+  }
+}

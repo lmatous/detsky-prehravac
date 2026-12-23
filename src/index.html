@@ -2,14 +2,58 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dětský přehrávač</title>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#ffd23f">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <main id="app" aria-label="Dětský přehrávač"></main>
+  <!-- Místo pro rodiče: výsledek zkoušky a nastavení Spotify. Dětská část pod ním je bez textu. -->
+  <details id="parent" class="parent">
+    <summary><span class="parent-title">Zkouška</span> <span id="summary-line"></span></summary>
+    <div class="parent-body">
+      <p id="notice" class="notice" role="status" hidden></p>
+      <table class="results">
+        <thead><tr><th>Dlaždice</th><th>Motor</th><th>Hraje?</th><th>Zhasnutá obrazovka</th><th>Ručně</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table>
+      <p class="hint">Hraje se zvuk? Zhasni tablet tlačítkem na 30 s a zase rozsviť: sloupec „Zhasnutá obrazovka“ se vyplní sám.</p>
+      <div class="row">
+        <button type="button" id="copy">Kopírovat výsledek</button>
+        <button type="button" id="reset">Smazat výsledky</button>
+      </div>
+      <fieldset class="spotify">
+        <legend>Spotify</legend>
+        <p>Stav: <strong id="sp-status">nepřihlášeno</strong></p>
+        <label>Client ID <input id="sp-client" autocomplete="off" spellcheck="false" inputmode="latin" maxlength="40" placeholder="32 znaků ze Spotify pro vývojáře"></label>
+        <p>Adresa pro návrat (Redirect URI) do Spotify pro vývojáře: <code id="sp-redirect"></code></p>
+        <div class="row">
+          <button type="button" id="sp-save">Uložit Client ID</button>
+          <button type="button" id="sp-login">Přihlásit ke Spotify</button>
+          <button type="button" id="sp-logout">Odhlásit a smazat Client ID</button>
+        </div>
+        <p class="hint">Client ID a přihlášení zůstanou jen v tomto prohlížeči, nikam se neposílají ani neukládají do souboru.</p>
+      </fieldset>
+    </div>
+  </details>
+
+  <main id="app" aria-label="Dětský přehrávač">
+    <div id="tiles" class="tiles"></div>
+    <div id="stage" class="stage" hidden>
+      <div id="yt"></div>
+      <!-- Štít přes video: dítě neťukne na odkazy ve videu (únik ze stránky). -->
+      <div class="shield"></div>
+    </div>
+  </main>
+
+  <nav class="controls" aria-label="Ovládání">
+    <button type="button" id="toggle" class="ctl" aria-label="Hraj nebo pauza"></button>
+    <button type="button" id="stop" class="ctl" aria-label="Stop"></button>
+  </nav>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>

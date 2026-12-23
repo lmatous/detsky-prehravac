@@ -1,9 +1,12 @@
-/* Dětský přehrávač – výchozí světlý vzhled. Večerní vzhled přidá vlastní položka backlogu. */
+/* Dětský přehrávač – zkušební stránka: světlý veselý vzhled. Večerní vzhled přidá vlastní položka backlogu. */
 :root {
   --bg: #fff8e1;
   --fg: #3a2e1f;
   --accent: #ffd23f;
+  --panel: #ffffff;
 }
+
+* { box-sizing: border-box; }
 
 html, body {
   margin: 0;
@@ -13,8 +16,124 @@ html, body {
   font-family: system-ui, sans-serif;
   touch-action: manipulation;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* --- Místo pro rodiče --- */
+.parent {
+  background: var(--panel);
+  border-bottom: 3px solid var(--accent);
+  font-size: 17px;
+  line-height: 1.4;
+  user-select: text;
+}
+.parent summary {
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.parent-title { font-weight: 700; }
+.parent-body {
+  padding: 4px 14px 14px;
+  max-height: 70dvh;
+  overflow: auto;
+}
+.notice {
+  background: #fff3c4;
+  border-left: 5px solid #f9a825;
+  padding: 8px 10px;
+  margin: 6px 0;
+  white-space: pre-wrap;
+}
+.results { border-collapse: collapse; width: 100%; margin: 6px 0; }
+.results th, .results td { border-bottom: 1px solid #e6dcc4; padding: 6px 8px; text-align: left; vertical-align: top; }
+.results th { font-size: 15px; color: #6b5b3e; }
+.results tr.st-hraje td:nth-child(3) { color: #1b7f3b; font-weight: 700; }
+.results tr.st-nehraje td:nth-child(3),
+.results tr.st-chyba td:nth-child(3) { color: #b3261e; font-weight: 700; }
+.results button { margin: 2px 4px 2px 0; font-size: 14px; padding: 4px 8px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.parent button { font-size: 16px; padding: 8px 12px; border-radius: 8px; border: 1px solid #c9b98f; background: #fffdf5; color: var(--fg); }
+.spotify { border: 1px solid #e6dcc4; border-radius: 10px; margin-top: 10px; }
+.spotify input { font-size: 16px; padding: 6px 8px; width: min(100%, 26em); font-family: ui-monospace, monospace; }
+.spotify code { user-select: all; background: #f4efe2; padding: 2px 6px; border-radius: 4px; word-break: break-all; }
+.hint { color: #6b5b3e; font-size: 15px; }
+
+/* --- Dětská část: jen obrázky, velké cíle dotyku --- */
 #app {
-  min-height: 100%;
+  flex: 1;
+  display: flex;
+  padding: 16px;
+  min-height: 0;
+}
+.tiles {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 16px;
+}
+.tiles[hidden], .stage[hidden] { display: none; }
+.tile {
+  position: relative;
+  min-height: 140px;
+  border: none;
+  border-radius: 28px;
+  background: var(--tile);
+  color: var(--tile);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+  padding: 12%;
+  cursor: pointer;
+}
+.tile svg { width: 100%; height: 100%; max-height: 32dvh; }
+.tile:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
+.tile.active { outline: 8px solid var(--accent); outline-offset: 2px; }
+.badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  opacity: .85;
+}
+.badge svg { width: 100%; height: 100%; }
+
+.stage {
+  flex: 1;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #000;
+}
+.stage iframe, #yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.shield { position: absolute; inset: 0; z-index: 2; }
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
+}
+.ctl {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: none;
+  background: #ff7043;
+  color: #ff7043;
+  padding: 26px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .18);
+}
+#stop { background: #8d6e63; color: #8d6e63; }
+.ctl:disabled { opacity: .4; }
+.ctl svg { width: 100%; height: 100%; }
+
+@media (max-width: 700px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .ctl { width: 96px; height: 96px; padding: 20px; }
 }
