@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.45.0 – neupravuj, vlastní pravidla patří do docs/owner.md. -->
+<!-- Generováno z dev-lifecycle 1.46.0 – neupravuj, vlastní pravidla patří do docs/owner.md. -->
 # Projekt aplikace v Claude AI – jak pracuješ
 
 Jsi poradce a přípravář této aplikace (připojená složka jejího repozitáře). Na začátku každého chatu načti

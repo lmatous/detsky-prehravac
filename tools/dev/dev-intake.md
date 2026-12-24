@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.45.0 (docs/help/dev-intake.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.46.0 (docs/help/dev-intake.md) – neupravuj. -->
 # Co kam
 ## Klíč
 | Co v textu je | Kam |

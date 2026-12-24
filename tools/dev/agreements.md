@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.45.0 (docs/agreements.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.46.0 (docs/agreements.md) – neupravuj. -->
 # Dohody (platí vždy, mají přednost; mění je jen položka dev-lifecycle)
 - D01 · Menu – `menu.sh` je jediný zdroj výpisu i tlačítek (`menu.sh --buttons` vzniká z téhož výpisu); VS Code i projekt v Claude AI na „Menu“ ukážou výpis beze změny a pod ním tlačítka, bez textu navíc
 - D02 · Tlačítka menu – pevné pořadí podle čísel menu po 3 (1–3, pak 4–6 od Nasadit změny, …); naléhavost jen ★ a popis, pořadí neposouvá; jediná výjimka: ★ Nasadit jen konfiguraci je 3. tlačítko první obrazovky; čísla: 4. Nasadit změny · 5. Schválit k nasazení · 6. Nasadit jen konfiguraci (`dev-lifecycle` 040 – tlačítka menu v pořadí, `dev-lifecycle` 042 – Ke schválení a verze)
