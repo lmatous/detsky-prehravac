@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.46.0 (docs/help/dev-talk.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.47.0 (docs/help/dev-talk.md) – neupravuj. -->
 # Jak mluvíš s uživatelem
 ## 1. Obecně
 - **STRIKTNÍ PRAVIDLO č. 1 – číslo položky nikdy samo.** Položka vždy `<aplikace> NNN – <2–4 slova, o co jde>`,
