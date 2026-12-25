@@ -1,0 +1,157 @@
+{
+  "app": "detsky-prehravac",
+  "version": "next",
+  "steps": [
+    {
+      "item": "detsky-prehravac 001 – zkušební stránka šesti dlaždic",
+      "title": "Pruh Zkouška",
+      "now": "V rodičovském pohledu je Zkouška s tabulkou výsledků a tlačítkem Kopírovat výsledek.",
+      "why": "Na tabletu rychle ověříš, které dlaždice hrají, a výsledek pošleš do chatu.",
+      "try": "Rodičovský pohled → rozbal Zkouška → ťukni na dlaždice → Kopírovat výsledek.",
+      "page": "/",
+      "target": "button#copy",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 017 – starý text chyby",
+      "title": "Co právě hraje ve Zkoušce",
+      "before": "U hrající dlaždice zůstával starý text chyby.",
+      "now": "U hrající dlaždice starý text chyby zmizí, u Spotify je vidět píseň a album.",
+      "why": "Výsledek zkoušky odpovídá tomu, co opravdu hraje.",
+      "try": "Pusť dlaždici Spotify a v řádku Zkouška u „hraje“ najdi název písně a alba.",
+      "page": "/",
+      "target": "span#summary-line",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 002 – katalog a kategorie",
+      "title": "Kategorie vlevo",
+      "now": "Kategorie a dlaždice se berou ze souboru katalogu; chybný katalog dětskou část nezastaví.",
+      "why": "Nabídku měníš v katalogu, ne v kódu.",
+      "try": "Ťukni vlevo na knihu, televizi a kytaru – pokaždé jiné dlaždice.",
+      "page": "/",
+      "target": "#cats",
+      "done": "click"
+    },
+    {
+      "item": "detsky-prehravac 003 – dětská obrazovka",
+      "title": "Velké dlaždice",
+      "now": "Šest velkých dlaždic bez textu, dole hraj/pauza a další.",
+      "why": "Dítě se vyzná bez čtení.",
+      "try": "Prohlédni si dlaždice – velké, bez textu.",
+      "page": "/",
+      "target": "#tiles",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 003 – dětská obrazovka",
+      "title": "Zámek v rohu",
+      "now": "Zámek je vpravo dole; podržením asi tři sekundy se otevře PIN.",
+      "why": "Dítě se omylem nedostane do nastavení.",
+      "try": "Podrž zámek vpravo dole asi tři sekundy.",
+      "page": "/",
+      "target": "#lock",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 004 – motor vlastní zvuk",
+      "title": "Právě hraje",
+      "now": "Pohádky a MP3 mají obrazovku Právě hraje; pauza jde i ze zamčené obrazovky.",
+      "why": "Dítě vidí, co hraje, a ty pauzneš i se zhasnutým tabletem.",
+      "try": "Pusť pohádku s měsícem a ťukni na velký obrázek.",
+      "page": "/",
+      "target": "#now",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 005 – motor YouTube",
+      "title": "Video pod štítem",
+      "now": "Video hraje ve stránce pod štítem, z videa se nedá odejít.",
+      "why": "Dítě neodejde z videa jinam na YouTube.",
+      "try": "Pusť hvězdu a ťukni doprostřed videa i do rohů – YouTube se neotevře.",
+      "page": "/",
+      "target": "#shield",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 006 – motor Spotify",
+      "title": "Přihlásit ke Spotify",
+      "now": "Alba a playlisty Spotify hrají ve stránce; bez přihlášení má dlaždice zámeček.",
+      "why": "Hudba ze Spotify bez odchodu z přehrávače.",
+      "try": "V rodičovském pohledu najdi Přihlásit ke Spotify (přihlašovat se nemusíš).",
+      "page": "/",
+      "target": "#sp-login",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 007 – rodičovský pohled za PINem",
+      "title": "Vložit odkaz",
+      "now": "Za PINem jde vložit odkaz s názvem a obrázkem, vybrat kategorii, skrýt a vrátit dlaždici.",
+      "why": "Nabídku upravíš sám na počítači i tabletu.",
+      "try": "V rodičovském pohledu vlož do pole odkazu vymyšlený odkaz, třeba https://example.com/pisnicka (přidávat nemusíš).",
+      "page": "/",
+      "target": "#add-url",
+      "done": "input"
+    },
+    {
+      "item": "detsky-prehravac 008 – uložení katalogu do GitHubu",
+      "title": "Uložit do GitHubu",
+      "now": "Tlačítko Uložit do GitHubu zapíše katalog; tablet si ho načte sám.",
+      "why": "Změnu uděláš jednou a tablet ji dostane bez kabelu.",
+      "try": "V rodičovském pohledu najdi Uložit do GitHubu (ukládat nemusíš).",
+      "page": "/",
+      "target": "#gh-save",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 009 – slyšený příběh zmizí",
+      "title": "Slyšené příběhy",
+      "now": "Dohraná pohádka zmizí z dětské nabídky, rodič ji vrátí.",
+      "why": "Dítě dostává nové příběhy, staré nevrací pořád dokola.",
+      "try": "V rodičovském pohledu najdi řádek se slyšenými příběhy a Vrátit dítěti.",
+      "page": "/",
+      "target": "#heard-line",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 010 – zarážka položky",
+      "title": "Zarážka u dlaždice",
+      "now": "U dlaždice jde nastavit bez zarážky, dohrát a konec, nebo minuty.",
+      "why": "Pohádka skončí sama, když má.",
+      "try": "U pohádky v seznamu dlaždic zvol pět minut.",
+      "page": "/",
+      "target": "#ed-items",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 011 – plán dne",
+      "title": "Plán dne",
+      "now": "V rodičovském pohledu je Plán dne; dítě ho najde jako první obrázek vlevo.",
+      "why": "Večer pustíš přesně to, co jsi naplánoval.",
+      "try": "V Plánu dne přidej pohádku s pěti minutami a ťukni Spustit plán teď.",
+      "page": "/",
+      "target": "#plan-box",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 012 – celkový čas a Konec",
+      "title": "Čas na den",
+      "now": "Čas na den, puntíky zbývajícího času, přesýpací hodiny minutu předem a obrazovka Konec za PINem.",
+      "why": "Konec hraní je předvídatelný a bez hádek.",
+      "try": "Nastav Na den třicet minut a sleduj puntíky nahoře.",
+      "page": "/",
+      "target": "#daily-pick",
+      "done": "next"
+    },
+    {
+      "item": "detsky-prehravac 013 – večerní vzhled",
+      "title": "Večer tmavě",
+      "now": "Od zvolené hodiny je dětská obrazovka sama tmavá, ráno světlá.",
+      "why": "Večer tablet nesvítí do očí.",
+      "try": "V poli Večer tmavě od nastav hodinu, která už byla, a zavři rodičovský pohled.",
+      "page": "/",
+      "target": "#evening-pick",
+      "done": "next"
+    }
+  ]
+}
