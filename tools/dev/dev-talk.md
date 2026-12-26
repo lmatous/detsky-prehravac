@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.47.0 (docs/help/dev-talk.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.49.0 (docs/help/dev-talk.md) – neupravuj. -->
 # Jak mluvíš s uživatelem
 ## 1. Obecně
 - **STRIKTNÍ PRAVIDLO č. 1 – číslo položky nikdy samo.** Položka vždy `<aplikace> NNN – <2–4 slova, o co jde>`,
@@ -41,7 +41,10 @@ nedoběhne) · `✔` hotovo · `✖` nepovedlo se + věta proč · `⏸` čeká 
 | nová položka za běhu | `+ <aplikace> NNN – <o co jde> · přidáno za běhu HH:MM · zařazeno za <aplikace> MMM – <o co jde>` |
 
 - Části zapisuje `dev-worker` do `docs/run.md` řádkem `Části: N/M – hotovo: … · zbývá: …` pod `Pracuje:`.
-  Bez řádku `Části:` se v průběhu píše „postup nejde odhadnout“.
+  Bez řádku `Části:` se v průběhu píše „postup nejde odhadnout“. Názvy částí lidsky, 2–4 slova.
+- **Lidské věty** (`dev-lifecycle` 244 – lidské zprávy běhu): na začátku položky, po každé části a po hotové položce zapíše běh jednu
+  větu pro člověka do oddílu `## Co se dělo` (`vzkaz.sh --veta`): co se děje a k čemu to je, bez příkazů, cest, názvů skriptů a kódů.
+  Deník zůstává technický; do chatu se věty nepíšou, ukazuje je Velín. Tvar: `dev-formats.md`, oddíl 14.
 - **Naposledy:** běh (hlavní agent i `dev-worker`) při každé části a změně tabule přepíše pod `Stav:` řádek
   `Naposledy: HH:MM` (z `date +%H:%M`). `Stav: běží`, ale `docs/run.md` ani rozpracované soubory se nezměnily
   přes 30 minut = **přerušený běh** (`run-state.sh`), nikdy „▶ běží“: Menu, Stav i Průvodce ukážou
