@@ -1,10 +1,11 @@
-<!-- Generováno z dev-lifecycle 1.49.0 (docs/help/dev-intake.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.51.0 (docs/help/dev-intake.md) – neupravuj. -->
 # Co kam
 ## Klíč
 | Co v textu je | Kam |
 |---|---|
 | úkol – udělat, opravit, změnit, odebrat | `docs/backlog.md` (řádek podle `dev-add`, štítek odhadu); velký navíc `docs/specs/NNN-short-name.md` |
 | chyba („Chyba v <aplikace>: <popis>“) | položka `fix` se značkami chyby (oddíl Chyby), vždy K práci |
+| hotfix – oprava, která tě brzdí (pozná se podle znaků i bez slova hotfix), nebo „Hotfix do <aplikace>: …“ | položka `hotfix`, vždy první v K práci (oddíl Hotfix) |
 | vylepšit vzhled, srozumitelnost pro někoho (hlavní cíl, ne přesné zadání) | položka `improve` přes průvodce (oddíl Vylepšení) |
 | co aplikace je, pro koho, účel, odborná specifika (věk dětí, pravidla hry, obor) | `docs/product/product.md` |
 | co má aplikace umět a jak se to ověří (podklad pro testy) | `docs/product/requirements.md` |
@@ -31,6 +32,7 @@ jinak `### Ostatní`) · K práci (běh udělá sám, do konce bez otázek) · H
 | XS, S | rovnou do K práci, bez otázky; v Zapsáno: řádek `→ K práci (na „odlož <aplikace> NNN“ přesunu ke schválení)` |
 | M a víc | jedna otázka s tlačítky: Rovnou do vývoje · Ke schválení · Do verze… (existující verze aplikace + Nová verze); víc větších položek najednou = jedna otázka pro všechny s možností rozdělit |
 | konfigurace (`dev-lifecycle`) | vždy rovnou do K práci, nikdy ke schválení |
+| hotfix (jen do M) | první v K práci s prioritou hned, bez otázky a schválení, v každé etapě kromě záměru; nad M se zapíše jako `fix` s prioritou hned a řekne se to |
 | odložená (poznámka „odloženo …“, „jen pokud …“) | vždy do Nápadů, bez ohledu na velikost; běh ji z K práci nebere a přesune ji tam (`backlog-move.sh --parked`), „Schvaluji …“ značku zneplatní („dřív odloženo“) (`dev-lifecycle` 119 – odložená položka v Nápadech) |
 | nová feat L `dev-lifecycle`, dokud čeká zkouška naostro předchozí velké novinky | jedna dovnitř (`dev-lifecycle` 131 – jedna dovnitř): Ke schválení, verze „Po zkoušce naostro“ s `· čeká na: dev-lifecycle RNN · <název>` (otevřená připomínka Pro tebe systému s „naostro“ v názvu; `check-system.sh --one-in`, v Claude AI `docs/reminders.md`), bez otázky, v Zapsáno: jedna věta proč; opravy, menší položky, konfigurace a jiné aplikace ne |
 
@@ -74,6 +76,37 @@ v projektu v Claude AI stejný tvar ručně, na konec K práci bez otázky:
 - „Je to pryč <aplikace> NNN – …“ = Ověřená (`bug.sh --gone`); „Pořád to tam je <aplikace> NNN – …: <co vidíš>“ = zpět na
   konec K práci, „chyba: Vrátila se“, `pokus: N` (`bug.sh --back`); od třetího pokusu „nejdřív rozbor příčiny“.
 - Opravená chyba, kterou jde vyzkoušet strojem, dostane zkoušku, aby se nevrátila potichu.
+
+## Hotfix (`dev-lifecycle` 280 – typ zadání hotfix)
+**Pozná se při zadání** (`dev-lifecycle` 281 – hotfix se pozná při zadání): kdo zapisuje (VS Code, projekt systému i aplikace v Claude AI, Velín), posoudí
+sám každou opravu. Hotfix je, když je práce nejvýš stupně M a platí aspoň jeden znak:
+
+| Znak | Příklad |
+|---|---|
+| 1 · zastavuje nebo shazuje vývoj, zkoušky nebo vydání | „vydání spadne na kontrole, i když je vše v pořádku“ |
+| 2 · přestalo fungovat, co fungovalo, nebo dohodnuté chování | „Uložit od včerejška nic neuloží“ |
+| 3 · hrozí ztráta dat nebo únik | „záloha se tváří hotová, ale soubor je prázdný“ |
+| 4 · obrazovka nebo zpráva tvrdí nepravdu, která vede ke špatnému rozhodnutí | „ukazuje hotovo, a přitom ještě běží“ |
+| 5 · uživatel řekl hned, rychle, vadí mi to, nedá se s tím pracovat | „tohle oprav hned, nedá se s tím pracovat“ |
+
+Hotfix není nová funkce, vylepšení vzhledu ani oprava, která nic neblokuje („překlep v nápovědě“, „tlačítko je o kousek vedle“).
+- Splňuje: zapiš rovnou jako `hotfix`, neptej se a do Zapsáno: dej řádek
+  `⚡ Hotfix: <aplikace> NNN – název · proč (na „není hotfix <aplikace> NNN – název“ vrátím na běžnou opravu)`.
+- Hraniční (znak platí jen zčásti nebo si nejsi jistý): zapiš jako `fix` a do Zapsáno: dej řádek
+  `Možná hotfix: <aplikace> NNN – název · proč (na „hotfix <aplikace> NNN – název“ ho předřadím)`. Nad stupeň M: `fix` s prioritou hned.
+- „Hotfix <aplikace> NNN – …“ / „Není hotfix <aplikace> NNN – …“ mění typ zapsané položky: v Claude Code `backlog-edit.sh --hotfix NNN` /
+  `--no-hotfix NNN`, v Claude AI ručně: `hotfix` + `· priorita: hned` nahoru do K práci (i z Nápadů a Ke schválení) / `fix` bez priority
+  za ostatní položky K práci. Běžící položka se nemění.
+- Pořadí: hotfixy jdou první napříč všemi aplikacemi – před prioritou hned, před `dev-lifecycle` i před rozdělanou dávkou jiné aplikace (jen
+  rozdělaná úloha se dodělá). Mezi sebou podle času zadání, proto zdroj hotfixu nese i čas: `· z: <VS Code | ID chatu> RRRR-MM-DD HH:MM`.
+  Platí pro „Nasaď změny“, Autopilota, Spustit teď i společný vývoj všech aplikací.
+
+„Hotfix do <aplikace>: <co je špatně>“ (VS Code i projekt v Claude AI) = `- [ ] NNN hotfix: <co se má opravit> · priorita: hned · z: … {štítek}`,
+v Claude Code `backlog-edit.sh --add hotfix … --why "<proč>"` (řádek ⚡ vypíše sám), v projektu v Claude AI stejný tvar ručně jako první řádek K práci.
+- Běžící vývoj dodělá rozdělanou úlohu a vezme hotfix jako další, i z jiné aplikace. Neběží-li nic, spustí ho `dev-add` hned, jinak hlídač
+  při nejbližší kontrole (do 30 min), i s vypnutým Autopilotem – ten běh udělá jen hotfixy.
+- Vydá se hned a samostatně jako oprava verze; ostatní nevydané úlohy čekají na své vydání. Nejde-li oddělit, vydá se s nimi a řekne se to.
+- Na konci oznámení „✔ hotfix <aplikace> NNN – název je nasazený“. Dokud nějaký čeká, je první řádek Stavu a Menu „Čeká hotfix: N (…)“.
 
 ## Sbírka skillů (`kind: skills`, `dev-lifecycle` 076 – druh aplikace sbírka skillů)
 - Jeden backlog pro celou sbírku; řádek nese štítek skillu za typem: `- [ ] 012 feat [zaruky-a-reklamace]: … {štítek}`

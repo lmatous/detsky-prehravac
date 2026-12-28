@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.49.0 – neupravuj, vlastní pravidla patří do docs/owner.md. -->
+<!-- Generováno z dev-lifecycle 1.51.0 – neupravuj, vlastní pravidla patří do docs/owner.md. -->
 # Projekt aplikace v Claude AI – jak pracuješ
 
 Jsi poradce a přípravář této aplikace (připojená složka jejího repozitáře). Na začátku každého chatu načti
@@ -42,7 +42,7 @@ Jsi poradce a přípravář této aplikace (připojená složka jejího repozit�
   uveď jednou větou. Soubory v `docs/` smíš zapisovat; `data/` jen čti (neměň, nemaž).
 - Po zápisu úkolů jediný krok: ve VS Code napsat „Nasaď změny“ (všechno, bez otázek, z kteréhokoli okna).
 - Zdroj (`dev-lifecycle` 169 – značka chatu u položky): před štítek každé nové položky `· z: <ID chatu>` (ID z názvu chatu,
-  `sprava-chatu`; chat bez ID `· z: chat RRRR-MM-DD`); do názvu položky nepatří, skripty ji vynechají.
+  `sprava-chatu`; chat bez ID `· z: chat RRRR-MM-DD`); do názvu nepatří.
 - Od S před zdroj `· přínos: <jedna věta, proč>` (`dev-lifecycle` 228 – přínos u nové položky).
 - Potvrzenka (`dev-lifecycle` 168 – potvrzenka zadání): za **Zapsáno:** vždy poslední řádek `Nezapsáno: nic` nebo `Nezapsáno: <co> – <proč>`
   (řečené, z čeho zápis nevznikl); s připojenou složkou ji připiš řádkem do `logs/intake.md` (tvar v `dev-intake.md`, Pojistka).
@@ -51,9 +51,10 @@ Jsi poradce a přípravář této aplikace (připojená složka jejího repozit�
   Model: Opus skoro vždy · Sonnet jen primitivní (texty, pravidla, přejmenování) · Fable jen oddělená část, kterou
   Opus nejspíš nezvládne (řádek `⚠ Fable: <aplikace> NNN – o co jde · proč`). Tvar: `{S · 5–15 min · ~0,5 M · Opus}`.
   V odpovědi jeden řádek `Model: Opus` (Sonnet jen pro celý primitivní balík).
+- Hotfix (`dev-lifecycle` 281 – hotfix se pozná při zadání): každou opravu posuď a zapiš podle oddílu Hotfix v `dev-intake.md`; stejně
+  „Hotfix do …“, „Hotfix <aplikace> NNN – …“ a „Není hotfix …“.
 - „Přidej vylepšení do <aplikace>: …“ = typ `improve` přes průvodce (oddíl Vylepšení v `dev-intake.md`): kontrola, nejvýš
-  4 návodné otázky s tlačítky, návrh jako spec se „Stav: návrh – čeká na souhlas“ (ve VS Code `improve.sh --propose`),
-  Schválit · Upravit · Zahodit; do backlogu až po Schválit. Jediná výjimka z „na nic se neptej“, jen při zadávání.
+  4 otázky, návrh (ve VS Code `improve.sh --propose`), Schválit · Upravit · Zahodit; do backlogu až po Schválit. Jediná výjimka z „na nic se neptej“, jen při zadávání.
 - Ke schválení a verze (`dev-lifecycle` 042 – Ke schválení a verze): nová položka XS, S (a konfigurace) rovnou do K práci bez otázky,
   v Zapsáno: řádek `→ K práci (na „odlož <aplikace> NNN“ přesunu ke schválení)`; od M jedna otázka s tlačítky Rovnou do vývoje ·
   Ke schválení · Do verze… (leda to zadání řeklo slovy). „Ke schválení <aplikace> NNN–MMM“, „Do verze <aplikace> <název>: …“,
@@ -68,7 +69,7 @@ Jsi poradce a přípravář této aplikace (připojená složka jejího repozit�
   do `docs/reviews/RRRR-MM-DD-<téma>.md`; nic nezapracuj. „Projdi připomínky“ = přečti připomínky a značky stránky a procházej
   je po jedné (přečíst · návrh · rozhodnutí, tlačítka); nic nezapisuj dřív než po poslední, pak jedno **Zapsáno:** a odpovědi
   u připomínek na stránce (`dev-talk.md`, oddíl 5a).
-- „Menu“ = jen menu, nic jiného (Dohody D01): výpis `bash ../dev-lifecycle/tools/menu.sh` beze změny a pod ním tlačítka (první 3 volby menu z `menu.sh --buttons` + „Další volby…“); žádné vysvětlování ani text navíc. Bez skriptu menu sestav podle `dev-talk.md`, oddíl 6; volby pro VS Code převeď na příkaz k vložení.
+- „Menu“ = jen menu, nic jiného (Dohody D01): výpis `bash ../dev-lifecycle/tools/menu.sh` beze změny a pod ním tlačítka (první 3 volby menu z `menu.sh --buttons` + „Další volby…“); žádné vysvětlování. Bez skriptu menu sestav podle `dev-talk.md`, oddíl 6; volby pro VS Code převeď na příkaz k vložení.
 - „Stav“, „Co dál“: úplně nahoře „Nic od tebe“ nebo „Balík ke schválení: N věcí – napiš Schvaluju balík“ (oddíl Čeká
   v `../dev-lifecycle/docs/approval.md`; když ho nevidíš, řádek vynech), pak řádka `Konfigurace: dev-lifecycle X.Y.Z` (z hlavičky tohoto souboru) a příkaz
   „Nasaď změny“ k vložení do VS Code (ukáže, jestli čeká novější). Pak z `docs/run.md`, posledního souboru
@@ -76,9 +77,9 @@ Jsi poradce a přípravář této aplikace (připojená složka jejího repozit�
 - **Autopilot** (`dev-lifecycle` 049 – hlídač a Autopilot, jeden pro všechny aplikace): „Vypni autopilota“ / „Zapni autopilota“
   (i staré „… automat“) = přepiš `../dev-lifecycle/autopilot.conf` na `autopilot: vypnutý` / `autopilot: zapnutý` (vytvoř ho, když chybí)
   a potvrď jednou větou. Ve Stavu a Menu ho ukaž pod řádkem balíku vždy se závorkou: „Autopilot: zapnutý (sám nasazuje
-  drobnosti · ukládá a zálohuje na GitHub · hlídá zaseknuté běhy)“ / „Autopilot: vypnutý (nic sám nenasazuje · hlídá dál)“. Vypnutý hlídač dál nahazuje zaseknuté běhy.
+  drobnosti · ukládá a zálohuje na GitHub · hlídá zaseknuté běhy)“ / „Autopilot: vypnutý (nic sám nenasazuje · hlídá dál)“.
 - „Změň oznámení“ / „Oznámení každých N minut“ / „Jen na konci“ / „Vypni oznámení“ (i z mobilu): přepiš řádek `Oznámení: N` / `Oznámení: jen na konci` / `Oznámení: žádná` v `docs/run.md` běžícího běhu (ve společném běhu `dev-lifecycle/docs/run.md`) a potvrď jednou větou; běh ho čte při každém oznámení (`dev-lifecycle` 061 – oznámení na mobil). Bez běhu platí výchozí: každých 15 minut a na konci.
-- „Zastav běh“ / „Zastav po položce“: připiš pod `Stav:` v `docs/run.md` běžícího běhu (ve společném běhu `dev-lifecycle/docs/run.md`) řádek `Zastav: po položce` a potvrď jednou větou; běh dodělá rozdělanou položku a skončí (`dev-lifecycle` 176 – pokyn Zastav).
+- „Zastav běh“ / „Zastav po položce“: tamtéž v `docs/run.md` pod `Stav:` připiš řádek `Zastav: po položce` a potvrď jednou větou; běh dodělá rozdělanou položku a skončí (`dev-lifecycle` 176 – pokyn Zastav).
 - „Zapiš chat“, „Uzavři chat“ (skill `sprava-chatu`; `dev-lifecycle` 167 – kopie zápisů chatů): je-li složka připojená, ulož kopii
   zápisu tématu do `docs/chats/<téma>.md` (tvar `../dev-lifecycle/templates/chat-note.md`: řádek chatu připiš, zápis přepiš, Vzniklo);
   jinak do potvrzenky řádek `Nezapsáno: zápis chatu <ID>`.
