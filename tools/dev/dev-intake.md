@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.51.0 (docs/help/dev-intake.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.52.0 (docs/help/dev-intake.md) – neupravuj. -->
 # Co kam
 ## Klíč
 | Co v textu je | Kam |
@@ -25,15 +25,16 @@
 
 ## Kam jde nová položka (`dev-lifecycle` 042 – Ke schválení a verze)
 Oddíly backlogu: Nápady (nedomyšlené) · Ke schválení (hotové zadání, čeká na „Schvaluji …“; verze `### <název>`,
-jinak `### Ostatní`) · K práci (běh udělá sám, do konce bez otázek) · Hotovo. Číslo se při přesunu nemění.
+jinak `### Ostatní`) · Připraveno (schválené, čeká na „Zařaď …“) ·
+K práci (běh udělá sám, do konce bez otázek) · Odloženo (vyjmuté z vývoje) · Hotovo. Číslo se při přesunu nemění.
 
 | Velikost (štítek) | Kam |
 |---|---|
-| XS, S | rovnou do K práci, bez otázky; v Zapsáno: řádek `→ K práci (na „odlož <aplikace> NNN“ přesunu ke schválení)` |
+| XS, S | rovnou do K práci, bez otázky; v Zapsáno: řádek `→ K práci (na „Odlož <aplikace> NNN“ ji odložím)` |
 | M a víc | jedna otázka s tlačítky: Rovnou do vývoje · Ke schválení · Do verze… (existující verze aplikace + Nová verze); víc větších položek najednou = jedna otázka pro všechny s možností rozdělit |
 | konfigurace (`dev-lifecycle`) | vždy rovnou do K práci, nikdy ke schválení |
 | hotfix (jen do M) | první v K práci s prioritou hned, bez otázky a schválení, v každé etapě kromě záměru; nad M se zapíše jako `fix` s prioritou hned a řekne se to |
-| odložená (poznámka „odloženo …“, „jen pokud …“) | vždy do Nápadů, bez ohledu na velikost; běh ji z K práci nebere a přesune ji tam (`backlog-move.sh --parked`), „Schvaluji …“ značku zneplatní („dřív odloženo“) (`dev-lifecycle` 119 – odložená položka v Nápadech) |
+| odložená („Odlož …“, poznámka „· odloženo: …“, „jen pokud …“) | oddíl Odloženo s `· odloženo RRRR-MM-DD · z: <oddíl>`, bez ohledu na velikost (`backlog-move.sh --park`; poznámku v K práci tam běh přesune sám, `--parked`); „Vrať …“ ji vrátí, odkud přišla, schválená zůstane schválená (`dev-lifecycle` 279 – stavy Připraveno a Odloženo) |
 | nová feat L `dev-lifecycle`, dokud čeká zkouška naostro předchozí velké novinky | jedna dovnitř (`dev-lifecycle` 131 – jedna dovnitř): Ke schválení, verze „Po zkoušce naostro“ s `· čeká na: dev-lifecycle RNN · <název>` (otevřená připomínka Pro tebe systému s „naostro“ v názvu; `check-system.sh --one-in`, v Claude AI `docs/reminders.md`), bez otázky, v Zapsáno: jedna věta proč; opravy, menší položky, konfigurace a jiné aplikace ne |
 
 - Slovy jde přebít předem a pak se neptá: „… a rovnou nasaď“ · „… ke schválení“ · „… do verze <název>“.
@@ -43,7 +44,8 @@ jinak `### Ostatní`) · K práci (běh udělá sám, do konce bez otázek) · H
   do K práci, nové funkce do Nápadů; v záměru vše do Nápadů. Etapu mění jen pokyn uživatele („Postav MVP …“, „Rozvoj …“).
 - Novou položku a úpravu textu umí i skript `bash ~/.claude/dev-lifecycle/tools/backlog-edit.sh --add` / `--edit` (Velín; tvar `dev-formats.md` oddíl 1, `dev-lifecycle` 208 – přidání a úprava řádku backlogu).
 - Zpětně: „Ke schválení <aplikace> 004–030“ · „Do verze <aplikace> <název>: 004–020, 028–030“ · „Schvaluji
-  <aplikace> NNN – …“ / „Schvaluji <aplikace> <verze>“ · „Zpět do nápadů <aplikace> NNN“ · „Zruš <aplikace> NNN“ –
+  <aplikace> NNN – …“ / „Schvaluji <aplikace> <verze>“ · „Připrav …“ (schválit, nezařadit) · „Zařaď …“ (z Připraveno
+  do K práci) · „Odlož …“ · „Vrať …“ (z Odloženo zpět) · „Zpět do nápadů <aplikace> NNN“ · „Zruš <aplikace> NNN“ –
   `bash ~/.claude/dev-lifecycle/tools/backlog-move.sh` (v projektu v Claude AI stejný tvar ručně); potvrzení výpisem
   co kam, s názvy položek.
 
@@ -95,7 +97,7 @@ Hotfix není nová funkce, vylepšení vzhledu ani oprava, která nic neblokuje 
 - Hraniční (znak platí jen zčásti nebo si nejsi jistý): zapiš jako `fix` a do Zapsáno: dej řádek
   `Možná hotfix: <aplikace> NNN – název · proč (na „hotfix <aplikace> NNN – název“ ho předřadím)`. Nad stupeň M: `fix` s prioritou hned.
 - „Hotfix <aplikace> NNN – …“ / „Není hotfix <aplikace> NNN – …“ mění typ zapsané položky: v Claude Code `backlog-edit.sh --hotfix NNN` /
-  `--no-hotfix NNN`, v Claude AI ručně: `hotfix` + `· priorita: hned` nahoru do K práci (i z Nápadů a Ke schválení) / `fix` bez priority
+  `--no-hotfix NNN`, v Claude AI ručně: `hotfix` + `· priorita: hned` nahoru do K práci (i z Nápadů, Ke schválení, Připraveno a Odloženo) / `fix` bez priority
   za ostatní položky K práci. Běžící položka se nemění.
 - Pořadí: hotfixy jdou první napříč všemi aplikacemi – před prioritou hned, před `dev-lifecycle` i před rozdělanou dávkou jiné aplikace (jen
   rozdělaná úloha se dodělá). Mezi sebou podle času zadání, proto zdroj hotfixu nese i čas: `· z: <VS Code | ID chatu> RRRR-MM-DD HH:MM`.
