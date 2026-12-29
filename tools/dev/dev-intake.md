@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.52.0 (docs/help/dev-intake.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.56.0 (docs/help/dev-intake.md) – neupravuj. -->
 # Co kam
 ## Klíč
 | Co v textu je | Kam |
@@ -108,6 +108,7 @@ v Claude Code `backlog-edit.sh --add hotfix … --why "<proč>"` (řádek ⚡ vy
 - Běžící vývoj dodělá rozdělanou úlohu a vezme hotfix jako další, i z jiné aplikace. Neběží-li nic, spustí ho `dev-add` hned, jinak hlídač
   při nejbližší kontrole (do 30 min), i s vypnutým Autopilotem – ten běh udělá jen hotfixy.
 - Vydá se hned a samostatně jako oprava verze; ostatní nevydané úlohy čekají na své vydání. Nejde-li oddělit, vydá se s nimi a řekne se to.
+  Projdou jen dotčené zkoušky, úplná sada nejpozději na konci běhu (`dev-lifecycle` 326 – hotfix bez úplné sady).
 - Na konci oznámení „✔ hotfix <aplikace> NNN – název je nasazený“. Dokud nějaký čeká, je první řádek Stavu a Menu „Čeká hotfix: N (…)“.
 
 ## Sbírka skillů (`kind: skills`, `dev-lifecycle` 076 – druh aplikace sbírka skillů)
@@ -135,7 +136,9 @@ Nezapsáno: nic
   `dev-add` i projekt v Claude AI; `dev-lifecycle` 228 – přínos u nové položky).
 - Položka, která čeká na uživatele (`- [?]`), nese za textem `· zásah: <Schválit | Rozhodnout | Dodat | Udělat | Vyzkoušet | Doplnit zadání>
   · spěch: <blokuje | RRRR-MM-DD | jiný> · kde: <místo> · vlož: „<přesný text k vložení>“ · pak: <co bude dál> · krok: <kolik to zabere>`
-  (bez spěchu = až bude chtít; jedna věta kde → co; tvar `dev-formats.md`, oddíl 1; `dev-lifecycle` 229 – spěch u čekající položky).
+  (bez spěchu = až bude chtít; tvar `dev-formats.md`, oddíl 1; `dev-lifecycle` 229 – spěch u čekající položky). Je to věta do přehledu; k ní napiš
+  návod po krocích `docs/steps/NNN-short-name.md` téže aplikace (povinný u Udělat, Dodat a Vyzkoušet, jinak při víc než jednom úkonu; tvar
+  `dev-formats.md`, oddíl 17; `dev-lifecycle` 317 – podrobné kroky pro uživatele).
 - Hlídání cíle (`dev-lifecycle` 124 – byznys oddělení: posouzení aplikací): u nové položky od M připiš pod ni do Zapsáno jeden
   řádek `Cíl: přispívá k <cíl>` nebo `⚠ mimo cíle aplikace – <proč>` podle oddílu „Cíle a přínos“ v `docs/product/product.md`;
   neptej se, neblokuj, jen ukaž. XS a S nic; aplikace bez cílů `Cíl: cíle nejsou zapsané (Posuď <aplikace>)`.

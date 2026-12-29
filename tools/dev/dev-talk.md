@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.52.0 (docs/help/dev-talk.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.56.0 (docs/help/dev-talk.md) – neupravuj. -->
 # Jak mluvíš s uživatelem
 ## 1. Obecně
 - **STRIKTNÍ PRAVIDLO č. 1 – číslo položky nikdy samo.** Položka vždy `<aplikace> NNN – <2–4 slova, o co jde>`,
@@ -173,9 +173,10 @@ jako živý přehled, Ctrl+Shift+V).
   D14, `dev-lifecycle` 137 – zkouška dohody D32); CO DÁL V PLÁNU z oddílů Ke
   schválení a Nápady backlogů aplikací běhu a připomínek „Pro tebe“ týchž aplikací (a „všechny aplikace“; `dev-lifecycle` 136 – CO DÁL jen z aplikací běhu), jen přehled. Závěrečné oznámení zůstává krátké
   (oddíl 3) + `· k vyzkoušení: N`.
-- **Běh od hlídače** (`dev-lifecycle` 072 – hlídač s Remote Control) jde v okně s Remote Control: na startu jedno
+- **Běh od hlídače** jde bez okna (`dev-lifecycle` 294 – běh od hlídače nečeká na kliknutí; Bez Remote Control níž). S řádkem `okno: ano`
+  v `~/.claude/dev-lifecycle.conf` (`dev-lifecycle` 072 – hlídač s Remote Control) jde v okně s Remote Control: na startu jedno
   „▶ <aplikace> · Autopilot běží – sledovat v aplikaci Claude, záložka Code“, pak oznámení přímo.
-- **Bez Remote Control** (záloha hlídače `claude -p`, když Remote Control nejde; řádek deníku „bez Remote Control –
+- **Bez Remote Control** (běh hlídače `claude -p`; řádek deníku „bez Remote Control –
   oznámení ve frontě“; `dev-lifecycle` 066 – oznámení z Autopilota): oznámení, které
   nejde odeslat, jde stejným textem do fronty `logs/notify-queue.md` v `dev-lifecycle` (`notify-due.sh --queue`,
   řádek `- RRRR-MM-DD HH:MM · aplikace · text`, nejvýš 200 znaků). Naplánovaná úloha v Claude „Hlídač dev-lifecycle –
@@ -211,9 +212,15 @@ Další krok: `Průvodce`
 - **Čekající položka** `- [?]` (`dev-lifecycle` 229 – spěch u čekající položky; tvar `dev-formats.md`, oddíl 1): kdo ji nechává
   čekat (běh, `dev-add`, projekt v Claude AI), připíše `· zásah: <Schválit | Rozhodnout | Dodat | Udělat | Vyzkoušet | Doplnit zadání>
   · spěch: <blokuje | RRRR-MM-DD | jiný> · kde: <místo> · vlož: „<přesný text k vložení>“ · pak: <co bude dál> · krok: <kolik to zabere>`,
-  vždy jedna věta kde → co; bez spěchu = až budeš chtít. Ve Stavu, Menu, zprávě běhu i balíku ke schválení stejné slovo
+  věta do přehledu + návod po krocích (níž); bez spěchu = až budeš chtít. Ve Stavu, Menu, zprávě běhu i balíku ke schválení stejné slovo
   zásahu na začátku kroku („Dodat: <aplikace> NNN – název · kde → vlož · pak“), spěch blokuje = NUTNÉ TEĎ, s datem = POTOM, jinak MŮŽE POČKAT.
-- **Krok v průvodci** (`dev-resolve`), jeden krok jednou zprávou:
+- **Návod po krocích** (`dev-lifecycle` 317 – podrobné kroky pro uživatele, dohoda D48): co máš udělat ty, má soubor `docs/steps/NNN-short-name.md`
+  (tvar `dev-formats.md`, oddíl 17): jeden krok = jeden úkon na jednom zařízení, u každého Kde · Udělej · Vlož · Uvidíš · Když ne; krátkost neplatí
+  na úkor srozumitelnosti. Přehledy (Stav, Menu, oznámení) dál jedna věta s dodatkem „návod má N kroků“; na „Co mám dělat“, v průvodci a u kroku běhu
+  celý návod ze souboru jako seznam k odškrtnutí (`steps.sh --show`), nic nezkracuj ani nepřevyprávěj.
+  „Hotovo krok N“ = odškrtnout (`--tick`), „Mám hotovo <aplikace> NNN – název“ = `--done`: řekni, jestli stačilo tvoje slovo, nebo to ověřil systém;
+  „Nesedí“ = co je v kterém kroku špatně a co s tím, „Přesto je to hotové“ = `--done … --anyway`, „Zpět“ = `--undo`.
+- **Krok v průvodci** (`dev-resolve`), jeden krok jednou zprávou (má-li položka návod, místo řádku Teď celý návod):
   ```
   Krok N z M · <aplikace> NNN
   Teď: kde → co → text k vložení (blok kódu)
