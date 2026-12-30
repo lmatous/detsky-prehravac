@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.58.0 (docs/help/dev-talk.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.59.0 (docs/help/dev-talk.md) – neupravuj. -->
 # Jak mluvíš s uživatelem
 ## 1. Obecně
 - **STRIKTNÍ PRAVIDLO č. 1 – číslo položky nikdy samo.** Položka vždy `<aplikace> NNN – <2–4 slova, o co jde>`,
@@ -40,7 +40,9 @@ nedoběhne) · `✔` hotovo · `✖` nepovedlo se + věta proč · `⏸` čeká 
 | čeká na tebe | `⏸ <aplikace> NNN – <o co jde> – čeká na tebe: <co>` |
 | nová položka za běhu | `+ <aplikace> NNN – <o co jde> · přidáno za běhu HH:MM · zařazeno za <aplikace> MMM – <o co jde>` |
 
-- Části zapisuje `dev-worker` do `docs/run.md` řádkem `Části: N/M – hotovo: … · zbývá: …` pod `Pracuje:`.
+- Záznam běhu, tabuli i oznámení píše skript `run-log.sh` (`dev-lifecycle` 334 – evidence běhu skriptem, dohoda D49): řízení ho volá na začátku
+  a konci položky (vypíše i zprávu start a zprávu běhu), pracovní agent po každé části. Tvary níž platí beze změny.
+- Části zapisuje `dev-worker` (`run-log.sh --cast`) do `docs/run.md` řádkem `Části: N/M – hotovo: … · zbývá: …` pod `Pracuje:`.
   Bez řádku `Části:` se v průběhu píše „postup nejde odhadnout“. Názvy částí lidsky, 2–4 slova.
 - **Lidské věty** (`dev-lifecycle` 244 – lidské zprávy běhu): na začátku položky, po každé části a po hotové položce zapíše běh jednu
   větu pro člověka do oddílu `## Co se dělo` (`vzkaz.sh --veta`): co se děje a k čemu to je, bez příkazů, cest, názvů skriptů a kódů.
@@ -100,7 +102,7 @@ jako živý přehled, Ctrl+Shift+V).
   HH:MM)` a položka pokračuje. Nejde-li ověřit, řekne to jednou větou a pokračuje na tvé slovo; není-li hotovo,
   `⏸` zůstane a řekne, co chybí.
 - Nedodělané tvé kroky na konci běhu přejdou do balíku ke schválení (`approval.sh --add`, `dev-lifecycle` 048 – běží to beze mě) a do průvodce (`dev-resolve`).
-- **Vzkaz běhu** (`dev-lifecycle` 232 – vzkaz běhu; z Velína nebo `vzkaz.sh --send <aplikace> "text"`): běh po každé části pustí `bash ~/.claude/dev-lifecycle/tools/vzkaz.sh --pending <složka>`; je-li vzkaz, odpoví jednou větou `vzkaz.sh --reply <složka> "…"` (bez obsahu `data/`, dohoda D23) a řídí se jím v mezích běhu (větší změna zadání = položka přes `dev-add`). „Zastav po položce“ = řádek `Zastav:` jako u „Zastav běh“; „Zastav hned“ ukončí proces běhu skriptem, navázat jde „Pokračuj“. Stojící nebo doběhlé relaci skript vzkaz doručí sám (`claude -p --resume`).
+- **Vzkaz běhu** (`dev-lifecycle` 232 – vzkaz běhu; z Velína nebo `vzkaz.sh --send <aplikace> "text"`): běh ho dostane po každé části a položce (`run-log.sh` pustí `vzkaz.sh --pending <složka>`); je-li vzkaz, odpoví jednou větou `vzkaz.sh --reply <složka> "…"` (bez obsahu `data/`, dohoda D23) a řídí se jím v mezích běhu (větší změna zadání = položka přes `dev-add`). „Zastav po položce“ = řádek `Zastav:` jako u „Zastav běh“; „Zastav hned“ ukončí proces běhu skriptem, navázat jde „Pokračuj“. Stojící nebo doběhlé relaci skript vzkaz doručí sám (`claude -p --resume`).
 - **Zpráva běhu** (`dev-lifecycle` 133 – přehledná zpráva běhu, dohoda D32): vždy stejný tvar, skládá ho skript
   `run-message.sh` z `docs/run.md` (bez AI) a agent ho vypíše beze změny – na začátku běhu, po každé položce
   a v průběžném oznámení, ne po každém drobném kroku. Okno:
@@ -183,8 +185,8 @@ jako živý přehled, Ctrl+Shift+V).
   zaseknuté běhy“ (jen pošta, po 2 h, `dev-lifecycle` 081 – úloha v Claude jen pošta) ji přečte (`notify-due.sh --post`, uvnitř `notify-due.sh --flush`), pošle na mobil
   (nic ve frontě = nic; hlídač ve Windows přes 2 h bez kontroly = „⚠ Hlídač ve Windows neběží“) a odeslané přesune do
   `logs/notify-sent.md`. V okně s aktivním Remote Control jde oznámení dál přímo.
-- **Text oznámení** (přímo i do fronty) nikdy s holým číslem: hlavní agent ho nejdřív projde `notify-due.sh --text
-  "<text>" <aplikace>` a pošle výstup; ten rozepíše holé „NNN“ i „<alias> NNN“ na `<aplikace> NNN – <2–4 slova>` z backlogu
+- **Text oznámení** (přímo i do fronty) nikdy s holým číslem: `run-log.sh --oznam` ho projde `notify-due.sh --text
+  "<text>" <aplikace>` a vypíše, co odeslat; ten rozepíše holé „NNN“ i „<alias> NNN“ na `<aplikace> NNN – <2–4 slova>` z backlogu
   a při zkrácení na 200 znaků vynechá celé položky, ne názvy (`bare-ids.sh --fix`; `dev-lifecycle` 071 – holá čísla ve frontě).
 
 ## 4. Kroky pro tebe

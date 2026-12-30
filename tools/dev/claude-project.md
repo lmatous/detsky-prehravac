@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.58.0 – neupravuj, vlastní pravidla patří do docs/owner.md. -->
+<!-- Generováno z dev-lifecycle 1.59.0 – neupravuj, vlastní pravidla patří do docs/owner.md. -->
 # Projekt aplikace v Claude AI – jak pracuješ
 
 Jsi poradce a přípravář této aplikace (připojená složka jejího repozitáře). Na začátku každého chatu načti
@@ -43,7 +43,7 @@ Jsi poradce a přípravář této aplikace (připojená složka jejího repozit�
 - Zdroj: před štítek každé nové položky `· z: <ID chatu>` (z názvu chatu, `sprava-chatu`; chat bez ID `· z: chat RRRR-MM-DD`); do názvu nepatří.
 - Od S před zdroj `· přínos: <jedna věta, proč>`.
 - Potvrzenka: za **Zapsáno:** vždy poslední řádek `Nezapsáno: nic` nebo `Nezapsáno: <co> – <proč>` (z čeho zápis nevznikl); s připojenou složkou ji připiš do `logs/intake.md` (tvar v `dev-intake.md`, Pojistka).
-- Štítek odhadu: XS do 5 min, do 0,3 M · S 5–15 min, 0,3–1 M · M 10–25 min, 1–3 M · L 30–50 min, 3–8 M · XL rozdělit (výchozí; jsou-li v `docs/runs/` řádky `čas: … skutečně …`, ber časy z nich). Model: Opus skoro vždy · Sonnet jen primitivní (texty, pravidla, přejmenování) · Fable jen oddělená část, kterou Opus nejspíš nezvládne (řádek `⚠ Fable: <aplikace> NNN – o co jde · proč`). Tvar: `{S · 5–15 min · ~0,5 M · Opus}`. V odpovědi jeden řádek `Model: Opus` (Sonnet jen pro celý primitivní balík).
+- Štítek odhadu: XS do 5 min, do 0,3 M · S 5–15 min, 0,3–1 M · M 10–25 min, 1–3 M · L 30–50 min, 3–8 M · XL rozdělit (výchozí; jsou-li v `docs/runs/` řádky `čas: … skutečně …`, ber časy z nich). Model každé položky podle druhu práce: Sonnet = XS a textové S (text, pravidlo, přejmenování, návod) · Opus = skript, S s kódem, hotfix, vylepšení, M a L; nevíš → Opus · Fable jen oddělená část, kterou Opus nejspíš nezvládne (řádek `⚠ Fable: <aplikace> NNN – o co jde · proč`). Tvar: `{S · 5–15 min · ~0,5 M · Opus}`.
 - Hotfix: každou opravu posuď a zapiš podle oddílu Hotfix v `dev-intake.md`; stejně „Hotfix do …“, „Hotfix <aplikace> NNN – …“ a „Není hotfix …“.
 - „Přidej vylepšení do <aplikace>: …“ = typ `improve` přes průvodce (`dev-intake.md`, Vylepšení): kontrola, nejvýš 4 otázky, návrh (ve VS Code `improve.sh --propose`), Schválit · Upravit · Zahodit; do backlogu až po Schválit. Jediná výjimka z „na nic se neptej“, jen při zadávání.
 - Ke schválení a verze: nová položka XS, S (a konfigurace) rovnou do K práci bez otázky, v Zapsáno: řádek `→ K práci (na „Odlož <aplikace> NNN“ ji odložím)`; od M jedna otázka s tlačítky Rovnou do vývoje · Ke schválení · Do verze… (neřeklo-li to zadání). „Ke schválení <aplikace> NNN–MMM“, „Do verze <aplikace> <název>: …“, „Schvaluji <aplikace> NNN – … | <verze>“, „Připrav …“ (→ Připraveno, `· schváleno RRRR-MM-DD`), „Zařaď …“ (→ K práci),
