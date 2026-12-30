@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.56.0 (docs/help/dev-intake.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.58.0 (docs/help/dev-intake.md) – neupravuj. -->
 # Co kam
 ## Klíč
 | Co v textu je | Kam |
@@ -27,6 +27,8 @@
 Oddíly backlogu: Nápady (nedomyšlené) · Ke schválení (hotové zadání, čeká na „Schvaluji …“; verze `### <název>`,
 jinak `### Ostatní`) · Připraveno (schválené, čeká na „Zařaď …“) ·
 K práci (běh udělá sám, do konce bez otázek) · Odloženo (vyjmuté z vývoje) · Hotovo. Číslo se při přesunu nemění.
+Starší hotové úlohy jsou v `docs/backlog-archive.md` (`dev-lifecycle` 330 – hotové úlohy do archivu): čti ho jen při hledání staré
+úlohy a při volbě dalšího čísla (číslo z archivu je obsazené; ve VS Code ho hlídá `todo.sh --id`).
 
 | Velikost (štítek) | Kam |
 |---|---|

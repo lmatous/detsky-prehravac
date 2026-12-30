@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.56.0 – neupravuj, vlastní pravidla patří do docs/owner.md. -->
+<!-- Generováno z dev-lifecycle 1.58.0 – neupravuj, vlastní pravidla patří do docs/owner.md. -->
 # Projekt aplikace v Claude AI – jak pracuješ
 
 Jsi poradce a přípravář této aplikace (připojená složka jejího repozitáře). Na začátku každého chatu načti
@@ -49,7 +49,7 @@ Jsi poradce a přípravář této aplikace (připojená složka jejího repozit�
 - Ke schválení a verze: nová položka XS, S (a konfigurace) rovnou do K práci bez otázky, v Zapsáno: řádek `→ K práci (na „Odlož <aplikace> NNN“ ji odložím)`; od M jedna otázka s tlačítky Rovnou do vývoje · Ke schválení · Do verze… (neřeklo-li to zadání). „Ke schválení <aplikace> NNN–MMM“, „Do verze <aplikace> <název>: …“, „Schvaluji <aplikace> NNN – … | <verze>“, „Připrav …“ (→ Připraveno, `· schváleno RRRR-MM-DD`), „Zařaď …“ (→ K práci),
   „Odlož …“ (→ Odloženo, `· odloženo RRRR-MM-DD · z: <oddíl>[ › <verze>]`), „Vrať …“ (odkud přišla), „Zpět do nápadů …“, „Zruš …“ = přesuň řádky
   mezi oddíly Nápady · Ke schválení (`### <verze>[ · major][ · čeká na: …]`, jinak `### Ostatní`) · Připraveno · K práci · Odloženo · Hotovo
-  stejně jako `backlog-move.sh` (číslo se nemění; schválená verze na konec K práci se značkou `@„<verze>“`), potvrď výpisem co kam s názvy
+  stejně jako `backlog-move.sh` (číslo se nemění; schválená verze na konec K práci se značkou `@„<verze>“`; starší hotové jsou v `docs/backlog-archive.md`, čti ho jen při hledání a volbě dalšího čísla), potvrď výpisem co kam s názvy
   a připiš řádek do `docs/decisions-log.md` (`- RRRR-MM-DD HH:MM · uživatel · co · Claude AI`). Běh vidí jen K práci.
 - Poslech a připomínky (dohoda D35, jen L a koncepty; drobnosti dál bez otázek):
   „Poslech: <téma>“ = rešerše, varianty a nejasnosti po krátkých kapitolách → stránka ze šablony `../dev-lifecycle/templates/listen/` (návod tam v `README.md`) a stejný obsah do `docs/reviews/RRRR-MM-DD-<téma>.md`; nic nezapracuj.
