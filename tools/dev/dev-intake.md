@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.60.0 (docs/help/dev-intake.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.61.0 (docs/help/dev-intake.md) – neupravuj. -->
 # Co kam
 ## Klíč
 | Co v textu je | Kam |
@@ -140,7 +140,8 @@ Nezapsáno: nic
   · spěch: <blokuje | RRRR-MM-DD | jiný> · kde: <místo> · vlož: „<přesný text k vložení>“ · pak: <co bude dál> · krok: <kolik to zabere>`
   (bez spěchu = až bude chtít; tvar `dev-formats.md`, oddíl 1; `dev-lifecycle` 229 – spěch u čekající položky). Je to věta do přehledu; k ní napiš
   návod po krocích `docs/steps/NNN-short-name.md` téže aplikace (povinný u Udělat, Dodat a Vyzkoušet, jinak při víc než jednom úkonu; tvar
-  `dev-formats.md`, oddíl 17; `dev-lifecycle` 317 – podrobné kroky pro uživatele).
+  `dev-formats.md`, oddíl 17; `dev-lifecycle` 317 – podrobné kroky pro uživatele). Místo: Velín → soubor .cmd → projekt v Claude AI → Claude Code →
+  VS Code jen s větou proč (`dev-talk.md`, oddíl 4; `dev-lifecycle` 393 – kroky pro uživatele bez VS Code).
 - Hlídání cíle (`dev-lifecycle` 124 – byznys oddělení: posouzení aplikací): u nové položky od M připiš pod ni do Zapsáno jeden
   řádek `Cíl: přispívá k <cíl>` nebo `⚠ mimo cíle aplikace – <proč>` podle oddílu „Cíle a přínos“ v `docs/product/product.md`;
   neptej se, neblokuj, jen ukaž. XS a S nic; aplikace bez cílů `Cíl: cíle nejsou zapsané (Posuď <aplikace>)`.

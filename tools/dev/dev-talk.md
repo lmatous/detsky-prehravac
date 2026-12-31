@@ -1,4 +1,4 @@
-<!-- Generováno z dev-lifecycle 1.60.0 (docs/help/dev-talk.md) – neupravuj. -->
+<!-- Generováno z dev-lifecycle 1.61.0 (docs/help/dev-talk.md) – neupravuj. -->
 # Jak mluvíš s uživatelem
 ## 1. Obecně
 - **STRIKTNÍ PRAVIDLO č. 1 – číslo položky nikdy samo.** Položka vždy `<aplikace> NNN – <2–4 slova, o co jde>`,
@@ -50,7 +50,7 @@ nedoběhne) · `✔` hotovo · `✖` nepovedlo se + věta proč · `⏸` čeká 
 - **Naposledy:** běh (hlavní agent i `dev-worker`) při každé části a změně tabule přepíše pod `Stav:` řádek
   `Naposledy: HH:MM` (z `date +%H:%M`). `Stav: běží`, ale `docs/run.md` ani rozpracované soubory se nezměnily
   přes 30 minut = **přerušený běh** (`run-state.sh`), nikdy „▶ běží“: Menu, Stav i Průvodce ukážou
-  `⚠ Přerušený běh: <aplikace> NNN – <2–4 slova> (stojí od HH:MM) – napiš ve VS Code ve složce <složka> „Pokračuj“`;
+  `⚠ Přerušený běh: <aplikace> NNN – <2–4 slova> (stojí od HH:MM) – napiš v Claude Code ve složce <složka> „Pokračuj“`;
   v Menu má ★ Průvodce, v Průvodci je to první krok. Pomocný agent s `Naposledy:` starším než 15 min: hlavní agent
   ho obnoví nebo převezme (`run-state.sh --worker`, `dev-lifecycle` 111 – zaseknutý pracovní agent).
 - **Přehled běhu** (tabule): na startu a při každé změně stavu položky (start, konec, přidání) celý seznam,
@@ -72,8 +72,7 @@ nedoběhne) · `✔` hotovo · `✖` nepovedlo se + věta proč · `⏸` čeká 
   hlídá dál)`, z `autopilot.sh --line`). Oznámení je jedna řádka do 200 znaků, bez otázek.
 
 ## 3a. Tabule běhu
-Jeden tvar v chatu, oznámení i `docs/run.md` (tam vždy nahoře, aktuální; jde nechat otevřený ve VS Code
-jako živý přehled, Ctrl+Shift+V).
+Jeden tvar v chatu, oznámení i `docs/run.md` (tam vždy nahoře, aktuální; živě ho ukazuje Velín).
 
 ```
 ▶ Běh dev-lifecycle · hotovo 2 z 5 · zbývá ~1,5–2,5 h · od tebe: 1 věc
@@ -155,7 +154,7 @@ jako živý přehled, Ctrl+Shift+V).
   VYZKOUŠEJ
   1. dev-lifecycle 133 – přehledná zpráva běhu
      Co z toho máš: po každé položce víš, co je hotové, co běží a co přijde
-     Jak: VS Code → napiš „Nasaď změny“
+     Jak: Claude Code, složka dev-lifecycle → napiš „Nasaď změny“
      Uvidíš: zpráva má části HOTOVO · TEĎ · POTOM
      Proč: ověříš, že zprávu skládá skript vždy stejně
 
@@ -222,6 +221,12 @@ Další krok: `Průvodce`
   celý návod ze souboru jako seznam k odškrtnutí (`steps.sh --show`), nic nezkracuj ani nepřevyprávěj.
   „Hotovo krok N“ = odškrtnout (`--tick`), „Mám hotovo <aplikace> NNN – název“ = `--done`: řekni, jestli stačilo tvoje slovo, nebo to ověřil systém;
   „Nesedí“ = co je v kterém kroku špatně a co s tím, „Přesto je to hotové“ = `--done … --anyway`, „Zpět“ = `--undo`.
+- **Místo kroku** (`dev-lifecycle` 393 – kroky pro uživatele bez VS Code, dohoda D48): VS Code bere kolem 1,5 GB paměti, proto místo (`kde:`, návod,
+  „vyzkoušej:“, balík, zpráva běhu, oznámení) vybírej v tomhle pořadí: Velín → dvojklik na soubor .cmd ve společné složce → projekt v Claude AI (věta
+  do chatu) → Claude Code ve složce aplikace → VS Code. Potvrzení, rozhodnutí a přebírání hotových věcí nikdy jen ve VS Code. V přehledu jednou větou
+  „Claude Code, složka <aplikace>“ (jde i ve VS Code); v návodu dvě cesty ve stejném tvaru, první „V Claude Code“, druhá „Ve VS Code“ (`dev-formats.md`,
+  oddíl 17). Jen VS Code smí být krok, který v Claude Code není ověřený, a vždy s důvodem: „VS Code (jen tam, protože …)“; co je ověřené a co ne,
+  říká `docs/specs/393-kroky-bez-vs-code.md`. Tlačítka z Menu jde v Claude Code vždy nahradit napsaným číslem nebo názvem.
 - **Krok v průvodci** (`dev-resolve`), jeden krok jednou zprávou (má-li položka návod, místo řádku Teď celý návod):
   ```
   Krok N z M · <aplikace> NNN
@@ -284,12 +289,12 @@ každého běhu a akce a vždy, když je potřeba tvůj vstup (tvůj krok nahoř
   nahoře „Čeká konfigurace X.Y.Z“ (nevydané změny: „Čeká konfigurace: nevydané změny v dev-lifecycle“) a „Je čas“.
   Volba bez práce je šedá s důvodem („nic k nasazení“, `nejde zvolit`); dosud nepostavená „připravuje se“.
   Výběr číslem nebo názvem. Podmenu a otázky menu jsou AskUserQuestion s textem „START: …“ (nejvýš 4 volby).
-- **Ve VS Code** nahoře celé menu textem (`menu.sh`), pod ním tlačítka (`menu.sh --buttons`, otázka „START: Menu“):
+- **V Claude Code** (i ve VS Code) nahoře celé menu textem (`menu.sh`), pod ním tlačítka (`menu.sh --buttons`, otázka „START: Menu“):
   první 3 volby menu (Průvodce, Připomínky, Zjistit stav) + „Další volby…“; další obrazovky po 3 v pořadí menu
   (2. začíná Nasadit změny) + „Zpět“. Naléhavost jen ★ a popis, pořadí neposouvá; jediná výjimka: ★ Nasadit jen
   konfiguraci je 3. tlačítko první obrazovky. Šedé jen v textu s důvodem; do Other číslo nebo název kterékoli
   volby. Vzhled tlačítek (kolečka, nejvýš 4) dává rozšíření VS Code, nejde změnit.
-- Projekt v Claude AI ukáže totéž menu; volby pro VS Code jen připraví příkaz k vložení.
+- Projekt v Claude AI ukáže totéž menu; volby pro Claude Code jen připraví příkaz k vložení.
 - **Správa projektů** (`dev-projects`): podmenu „START: …“; při zakládání tabule s kroky 1–8 `dev-start`; ruční kroky
   (GitHub bez `gh`, projekt v Claude AI) jsou ⏸ a na konci v NUTNÉ TEĎ (oddíl 4).
 - **Společný rámec akcí** (Otestovat vše, Optimalizovat, Vylepšit, Zkontrolovat systém; `action.sh <akce>`): tabule,
